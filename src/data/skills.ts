@@ -32,8 +32,8 @@ export const skillGroups: SkillGroup[] = [
         spec: 'embedded · POSIX · libc',
         level: 4,
         evidence: [
-          { title: 'tui-without-curses', path: '/notes/tui-without-curses', kind: 'note', note: 'terminal emulator in raw C & POSIX ioctls' },
-          { title: 'esp32-registers', path: '/notes/esp32-registers', kind: 'note', note: 'bare-metal register mapping & bit manipulation' },
+          { title: 'tui-without-curses', path: '/notes/tui-without-curses/', kind: 'note', note: 'terminal emulator in raw C & POSIX ioctls' },
+          { title: 'esp32-registers', path: '/notes/esp32-registers/', kind: 'note', note: 'bare-metal register mapping & bit manipulation' },
         ],
       },
       {
@@ -41,7 +41,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'systems · tooling',
         level: 3,
         evidence: [
-          { title: 'esp32-registers', path: '/notes/esp32-registers', kind: 'note', note: 'embedded hardware register control' },
+          { title: 'esp32-registers', path: '/notes/esp32-registers/', kind: 'note', note: 'embedded hardware register control' },
         ],
       },
       {
@@ -49,7 +49,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'safe systems · CLI',
         level: 4,
         evidence: [
-          { title: 'niri-utils', path: '/projects/niri-utils', kind: 'project', note: 'IPC window helper layer for Niri Wayland compositor' },
+          { title: 'niri-utils', path: '/projects/niri-utils/', kind: 'project', note: 'IPC window helper layer for Niri Wayland compositor' },
         ],
       },
       {
@@ -57,8 +57,8 @@ export const skillGroups: SkillGroup[] = [
         spec: 'bash · awk · scripts',
         level: 4,
         evidence: [
-          { title: 'EclipseLinux', path: '/projects/eclipse-linux', kind: 'project', note: 'Dynamod custom init system & boot scripts' },
-          { title: 'dotfiles-infra', path: '/notes/dotfiles-infra', kind: 'note', note: 'declarative GNU Stow dotfiles framework' },
+          { title: 'EclipseLinux', path: '/projects/eclipse-linux/', kind: 'project', note: 'Dynamod custom init system & boot scripts' },
+          { title: 'dotfiles-infra', path: '/notes/dotfiles-infra/', kind: 'note', note: 'declarative GNU Stow dotfiles framework' },
         ],
       },
       {
@@ -66,8 +66,8 @@ export const skillGroups: SkillGroup[] = [
         spec: 'Arch · Void · init · Wayland',
         level: 4,
         evidence: [
-          { title: 'EclipseLinux', path: '/projects/eclipse-linux', kind: 'project', note: 'Void-based distribution with custom init' },
-          { title: 'why-niri', path: '/notes/why-niri', kind: 'note', note: 'Wayland scrolling compositor deep dive' },
+          { title: 'EclipseLinux', path: '/projects/eclipse-linux/', kind: 'project', note: 'Void-based distribution with custom init' },
+          { title: 'why-niri', path: '/notes/why-niri/', kind: 'note', note: 'Wayland scrolling compositor deep dive' },
         ],
       },
       {
@@ -75,7 +75,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'sockets · protocols · matrices',
         level: 3,
         evidence: [
-          { title: 'discord-matrix-bridge', path: '/projects/discord-matrix-bridge', kind: 'project', note: 'Matrix federation protocol & WebSockets' },
+          { title: 'discord-matrix-bridge', path: '/projects/discord-matrix-bridge/', kind: 'project', note: 'Matrix federation protocol & WebSockets' },
         ],
       },
     ],
@@ -91,7 +91,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'esp-idf · wifi · mqtt',
         level: 3,
         evidence: [
-          { title: 'esp32-registers', path: '/notes/esp32-registers', kind: 'note', note: 'GPIO registers & hardware timer interrupts' },
+          { title: 'esp32-registers', path: '/notes/esp32-registers/', kind: 'note', note: 'GPIO registers & hardware timer interrupts' },
         ],
       },
       {
@@ -99,7 +99,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'AVR · io · serial',
         level: 4,
         evidence: [
-          { title: 'esp32-registers', path: '/notes/esp32-registers', kind: 'note', note: 'microcontroller register-level programming' },
+          { title: 'esp32-registers', path: '/notes/esp32-registers/', kind: 'note', note: 'microcontroller register-level programming' },
         ],
       },
       { name: 'Raspberry Pi', spec: 'gpio · linux on metal', level: 3 },
@@ -108,7 +108,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'registers · interrupts',
         level: 3,
         evidence: [
-          { title: 'esp32-registers', path: '/notes/esp32-registers', kind: 'note', note: 'direct peripheral control without HAL' },
+          { title: 'esp32-registers', path: '/notes/esp32-registers/', kind: 'note', note: 'direct peripheral control without HAL' },
         ],
       },
       {
@@ -116,7 +116,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'sensors · telemetry · control',
         level: 3,
         evidence: [
-          { title: 'OpenCV-Math-Solver', path: '/projects/opencv-math-solver', kind: 'project', note: 'camera sensor stream & interactive feed' },
+          { title: 'OpenCV-Math-Solver', path: '/projects/opencv-math-solver/', kind: 'project', note: 'camera sensor stream & interactive feed' },
         ],
       },
     ],
@@ -132,8 +132,8 @@ export const skillGroups: SkillGroup[] = [
         spec: 'async · discord.py · fastapi',
         level: 5,
         evidence: [
-          { title: 'Eigen-Bot', path: '/projects/eigen-bot', kind: 'project', note: 'async community bot with dynamic plugin system' },
-          { title: 'Discord-Server-Exporter-Bot', path: '/projects/discord-server-exporter-bot', kind: 'project', note: 'async chat archiver & export pipelines' },
+          { title: 'Eigen-Bot', path: '/projects/eigen-bot/', kind: 'project', note: 'async community bot with dynamic plugin system' },
+          { title: 'Discord-Server-Exporter-Bot', path: '/projects/discord-server-exporter-bot/', kind: 'project', note: 'async chat archiver & export pipelines' },
         ],
       },
       { name: 'FastAPI', spec: 'REST · websockets', level: 4 },
@@ -143,7 +143,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'embedded datastore',
         level: 4,
         evidence: [
-          { title: 'Eigen-Bot', path: '/projects/eigen-bot', kind: 'project', note: 'server configuration & state persistence' },
+          { title: 'Eigen-Bot', path: '/projects/eigen-bot/', kind: 'project', note: 'server configuration & state persistence' },
         ],
       },
       { name: 'MongoDB', spec: 'document store', level: 3 },
@@ -152,7 +152,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'typescript · http',
         level: 3,
         evidence: [
-          { title: 'discord-matrix-bridge', path: '/projects/discord-matrix-bridge', kind: 'project', note: 'event-driven bridge server' },
+          { title: 'discord-matrix-bridge', path: '/projects/discord-matrix-bridge/', kind: 'project', note: 'event-driven bridge server' },
         ],
       },
     ],
@@ -168,7 +168,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'processing',
         level: 4,
         evidence: [
-          { title: 'Student-Performance-Predictor', path: '/projects/student-performance-predictor', kind: 'project', note: 'feature engineering & tabular data cleansing' },
+          { title: 'Student-Performance-Predictor', path: '/projects/student-performance-predictor/', kind: 'project', note: 'feature engineering & tabular data cleansing' },
         ],
       },
       {
@@ -176,7 +176,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'models · pipelines',
         level: 3,
         evidence: [
-          { title: 'Student-Performance-Predictor', path: '/projects/student-performance-predictor', kind: 'project', note: 'regression pipelines & model evaluation' },
+          { title: 'Student-Performance-Predictor', path: '/projects/student-performance-predictor/', kind: 'project', note: 'regression pipelines & model evaluation' },
         ],
       },
       {
@@ -184,7 +184,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'vision · gestures',
         level: 3,
         evidence: [
-          { title: 'OpenCV-Math-Solver', path: '/projects/opencv-math-solver', kind: 'project', note: 'real-time hand gesture tracking & OCR' },
+          { title: 'OpenCV-Math-Solver', path: '/projects/opencv-math-solver/', kind: 'project', note: 'real-time hand gesture tracking & OCR' },
         ],
       },
       {
@@ -192,7 +192,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'plots',
         level: 3,
         evidence: [
-          { title: 'Student-Performance-Predictor', path: '/projects/student-performance-predictor', kind: 'project', note: 'accuracy curves & residual distributions' },
+          { title: 'Student-Performance-Predictor', path: '/projects/student-performance-predictor/', kind: 'project', note: 'accuracy curves & residual distributions' },
         ],
       },
       { name: 'Jupyter', spec: 'notebooks', level: 3 },
@@ -209,7 +209,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'semantic · vanilla',
         level: 4,
         evidence: [
-          { title: 'Personal-Portfolio', path: '/projects/personal-portfolio', kind: 'project', note: '14-theme design system in vanilla CSS' },
+          { title: 'Personal-Portfolio', path: '/projects/personal-portfolio/', kind: 'project', note: '14-theme design system in vanilla CSS' },
         ],
       },
       {
@@ -217,7 +217,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'vanilla · node',
         level: 4,
         evidence: [
-          { title: 'discord-matrix-bridge', path: '/projects/discord-matrix-bridge', kind: 'project', note: 'strict TypeScript matrix client logic' },
+          { title: 'discord-matrix-bridge', path: '/projects/discord-matrix-bridge/', kind: 'project', note: 'strict TypeScript matrix client logic' },
         ],
       },
       {
@@ -225,7 +225,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'this site',
         level: 4,
         evidence: [
-          { title: 'Personal-Portfolio', path: '/projects/personal-portfolio', kind: 'project', note: 'Astro 5 static output with zero client JS runtime' },
+          { title: 'Personal-Portfolio', path: '/projects/personal-portfolio/', kind: 'project', note: 'Astro 5 static output with zero client JS runtime' },
         ],
       },
       {
@@ -233,7 +233,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'when asked nicely',
         level: 3,
         evidence: [
-          { title: 'CodeVerseHub-Website', path: '/projects/codeversehub-website', kind: 'project', note: 'Next.js platform for developer community' },
+          { title: 'CodeVerseHub-Website', path: '/projects/codeversehub-website/', kind: 'project', note: 'Next.js platform for developer community' },
         ],
       },
       { name: 'Web3', spec: 'wallets · dapps · solidity', level: 2 },
@@ -251,7 +251,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'github actions · pipelines',
         level: 3,
         evidence: [
-          { title: 'Personal-Portfolio', path: '/projects/personal-portfolio', kind: 'project', note: 'link integrity & static validation workflow' },
+          { title: 'Personal-Portfolio', path: '/projects/personal-portfolio/', kind: 'project', note: 'link integrity & static validation workflow' },
         ],
       },
       {
@@ -259,7 +259,7 @@ export const skillGroups: SkillGroup[] = [
         spec: 'systemd · nginx · hardening',
         level: 3,
         evidence: [
-          { title: 'EclipseLinux', path: '/projects/eclipse-linux', kind: 'project', note: 'system bootstrap & service supervisor configuration' },
+          { title: 'EclipseLinux', path: '/projects/eclipse-linux/', kind: 'project', note: 'system bootstrap & service supervisor configuration' },
         ],
       },
       { name: 'Networking (ops)', spec: 'dns · tls · reverse proxy', level: 3 },

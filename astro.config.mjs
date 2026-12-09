@@ -37,6 +37,23 @@ export default defineConfig({
     shikiConfig: {
       theme: 'github-dark',
       wrap: true,
+      // github-dark's comment grey (#6a737d) only reaches 3.05:1 against its
+      // own #24292e background. Lift it to the theme's secondary text grey so
+      // every highlighted token clears WCAG AA without changing the palette.
+      transformers: [
+        {
+          name: 'accessible-code-contrast',
+          tokens(tokens) {
+            const replace = new Map([['#6a737d', '#8b949e']]);
+            return tokens.map((line) =>
+              line.map((token) => {
+                const fixed = token.color && replace.get(token.color.toLowerCase());
+                return fixed ? { ...token, color: fixed } : token;
+              }),
+            );
+          },
+        },
+      ],
     },
   },
 });

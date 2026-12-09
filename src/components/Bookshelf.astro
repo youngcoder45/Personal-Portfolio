@@ -17,10 +17,10 @@ import { books } from '../data/books';
       Curated reading list - no algorithmic ratings or vanity metrics.
     </p>
 
-    <div class="shelf-grid" role="list">
+    <ul class="shelf-grid">
       {
         books.map((book, idx) => (
-          <article class="book-card" role="listitem" tabindex="0">
+          <li class="book-card" tabindex="0">
             <div class="book-spine" aria-hidden="true">
               <span class="book-spine-line" />
             </div>
@@ -40,10 +40,10 @@ import { books } from '../data/books';
                 <span class="book-format">shelf // permanent</span>
               </footer>
             </div>
-          </article>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </div>
 </div>
 
@@ -75,6 +75,9 @@ import { books } from '../data/books';
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
     gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
   .book-card {
@@ -206,7 +209,7 @@ import { books } from '../data/books';
 
   .book-format {
     font-family: var(--font-body);
-    opacity: 0.75;
+    color: var(--fg-faint);
   }
 
   @media (max-width: 480px) {

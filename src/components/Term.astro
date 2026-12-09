@@ -111,7 +111,20 @@ aditya@arch:~$ echo $HOME
 </div>
 
 <script>
-  import '../scripts/shell.ts';
+  // The shell bundle is ~38 KB (shell + linux emulation) and only matters once
+  // the dock is opened. Load it when the browser is idle instead of on the
+  // critical path, and force it if someone opens the panel sooner.
+  let shellLoading = false;
+  function loadShell() {
+    if (shellLoading) return;
+    shellLoading = true;
+    import('../scripts/shell.ts');
+  }
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(loadShell, { timeout: 1500 });
+  } else {
+    setTimeout(loadShell, 900);
+  }
 
   const toggle = document.getElementById('termToggle');
   const panel = document.getElementById('termPanel');
@@ -125,6 +138,7 @@ aditya@arch:~$ echo $HOME
 
   function open() {
     if (!panel || !toggle) return;
+    loadShell();
     panel.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
     toggle.setAttribute('aria-label', 'close terminal');

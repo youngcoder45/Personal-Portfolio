@@ -21,10 +21,10 @@ const COMMIT = commitRef ? commitRef.slice(0, 7) : 'dev';
 <header class="topbar">
   <div class="topbar-inner">
     <span class="brand-wrap">
-      <a class="brand" href="/" aria-label="aditya@arch ~">
-        <span class="prompt">❯</span>
+      <a class="brand" href="/" aria-label={`${identity.handle} :~$ - aditya-verma.me home`}>
+        <span class="prompt" aria-hidden="true">❯</span>
         <span>{identity.handle}</span>
-        <span class="path">:~$</span>
+        <span class="path" aria-hidden="true">:~$</span>
         <span class="cursor" aria-hidden="true"></span>
       </a>
       <span class="build-badge" title={`built from commit ${COMMIT}`}>
@@ -74,7 +74,6 @@ const COMMIT = commitRef ? commitRef.slice(0, 7) : 'dev';
           class="search-chip"
           type="button"
           title="Press Cmd+K to search"
-          aria-label="Open command palette"
         >
           <svg
             viewBox="0 0 24 24"
@@ -91,6 +90,7 @@ const COMMIT = commitRef ? commitRef.slice(0, 7) : 'dev';
             <path d="m21 21-4.3-4.3"></path>
           </svg>
           <kbd>Cmd&#8202;K</kbd>
+          <span class="sr-only"> open command palette</span>
         </button>
         <script is:inline>
           // No-JS fallback: without the module bundle the palette cannot open, so

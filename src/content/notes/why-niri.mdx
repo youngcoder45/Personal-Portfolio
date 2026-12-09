@@ -45,13 +45,54 @@ utilities can query and drive the compositor without patching it.
 
 ## Niri vs conventional tiling compositors
 
-| | Niri | Sway | Hyprland | i3 |
-| --- | --- | --- | --- | --- |
-| Layout model | Scrollable columns on a strip | Manual i3-style splits | Dynamic tiling with animations | Manual i3-style splits |
-| Display server | Wayland | Wayland | Wayland | X11 |
-| Written in | Rust | C | C++ | C |
-| Config format | KDL | i3-style config | hyprlang | i3-style config |
-| New window behaviour | Adds a column, leaves widths alone | Splits the focused container | Reflows the layout | Splits the focused container |
+<table>
+  <thead>
+    <tr>
+      <th scope="col"><span class="sr-only">Feature</span></th>
+      <th scope="col">Niri</th>
+      <th scope="col">Sway</th>
+      <th scope="col">Hyprland</th>
+      <th scope="col">i3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Layout model</th>
+      <td>Scrollable columns on a strip</td>
+      <td>Manual i3-style splits</td>
+      <td>Dynamic tiling with animations</td>
+      <td>Manual i3-style splits</td>
+    </tr>
+    <tr>
+      <th scope="row">Display server</th>
+      <td>Wayland</td>
+      <td>Wayland</td>
+      <td>Wayland</td>
+      <td>X11</td>
+    </tr>
+    <tr>
+      <th scope="row">Written in</th>
+      <td>Rust</td>
+      <td>C</td>
+      <td>C++</td>
+      <td>C</td>
+    </tr>
+    <tr>
+      <th scope="row">Config format</th>
+      <td>KDL</td>
+      <td>i3-style config</td>
+      <td>hyprlang</td>
+      <td>i3-style config</td>
+    </tr>
+    <tr>
+      <th scope="row">New window behaviour</th>
+      <td>Adds a column, leaves widths alone</td>
+      <td>Splits the focused container</td>
+      <td>Reflows the layout</td>
+      <td>Splits the focused container</td>
+    </tr>
+  </tbody>
+</table>
 
 Sway is the conservative choice: it is i3's model on Wayland and your muscle
 memory transfers immediately. Hyprland is the animated, dynamic-tiling option.

@@ -87,21 +87,20 @@ const rangeLabel =
           <span class="gh-total">{cal.total.toLocaleString('en-GB')}</span> contributions ·{' '}
           <span class="gh-range">{rangeLabel}</span>
         </p>
-        <div class="gh-cal" role="grid" aria-label="Contribution calendar" data-cal>
+        <ul class="gh-cal" aria-label="Contribution calendar" data-cal>
           {cells.map((c, i) =>
             c ? (
-              <span
+              <li
                 class="gh-cell"
                 data-level={c.level}
-                role="gridcell"
                 aria-label={dayLabel(c.date, c.count)}
                 tabindex={i === firstReal ? 0 : -1}
               />
             ) : (
-              <span class="gh-cell gh-pad" aria-hidden="true" />
+              <li class="gh-cell gh-pad" aria-hidden="true" />
             ),
           )}
-        </div>
+        </ul>
         <p class="gh-legend">
           <span>less</span>
           <span class="gh-cell" data-level="0" aria-hidden="true" />

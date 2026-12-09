@@ -1,4 +1,37 @@
-@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+/* Self-hosted latin subsets. Keeping the fonts on the same origin removes the
+   CSS -> Google Fonts CSS -> gstatic serial request chain (two extra round
+   trips before text can use the real faces) and lets the browser preload the
+   two files that matter for the first paint. */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/montserrat-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Comic Neue';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/comic-neue-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Comic Neue';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/comic-neue-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 /* ==========================================================================
    aditya-verma.me - design system
@@ -24,8 +57,8 @@
   --border-hi: #31414f;
   --fg: #c3cdd8;
   --fg-strong: #e7edf3;
-  --fg-dim: #78879b;
-  --fg-faint: #6e7c8f;
+  --fg-dim: #79889b;
+  --fg-faint: #798698;
 
   --green: #4ade80;
   --green-dim: #1c3a2a;
@@ -71,8 +104,8 @@
   --border-hi: #a89f87;
   --fg: #32373b;
   --fg-strong: #17191c;
-  --fg-dim: #736e5f;
-  --fg-faint: #736e5f;
+  --fg-dim: #666154;
+  --fg-faint: #666154;
 
   --green: #237a48;
   --green-dim: #dce9d6;
@@ -98,8 +131,8 @@
   --border-hi: #a5aebd;
   --fg: #434c5e;
   --fg-strong: #2e3440;
-  --fg-dim: #5f6779;
-  --fg-faint: #61697a;
+  --fg-dim: #575e6f;
+  --fg-faint: #575e6d;
 
   --green: #3f7d52;
   --green-dim: #dbe7e0;
@@ -126,8 +159,8 @@
   --border-hi: #565a70;
   --fg: #e6e6e9;
   --fg-strong: #f8f8f2;
-  --fg-dim: #9aa0b5;
-  --fg-faint: #8c91a5;
+  --fg-dim: #a5aabd;
+  --fg-faint: #a6aab9;
 
   --green: #50fa7b;
   --green-dim: #2a5436;
@@ -154,8 +187,8 @@
   --border-hi: #cf9e68;
   --fg: #4a3226;
   --fg-strong: #2d1b0e;
-  --fg-dim: #7f614e;
-  --fg-faint: #816451;
+  --fg-dim: #705545;
+  --fg-faint: #6e5545;
 
   --green: #3a6e4f;
   --green-dim: #e4ede0;
@@ -182,8 +215,8 @@
   --border-hi: #454b58;
   --fg: #c4cbd6;
   --fg-strong: #e2e8f0;
-  --fg-dim: #7f8998;
-  --fg-faint: #7c8694;
+  --fg-dim: #8f98a5;
+  --fg-faint: #8f98a4;
 
   --green: #6faf83;
   --green-dim: #26382c;
@@ -210,8 +243,8 @@
   --border-hi: #52399b;
   --fg: #d9ccf5;
   --fg-strong: #e0cffc;
-  --fg-dim: #8e7db8;
-  --fg-faint: #8878b1;
+  --fg-dim: #9586bd;
+  --fg-faint: #9586b9;
 
   --green: #4ade80;
   --green-dim: #2a3f30;
@@ -238,8 +271,8 @@
   --border-hi: #46564f;
   --fg: #c8d2cc;
   --fg-strong: #e3ece7;
-  --fg-dim: #7f9289;
-  --fg-faint: #76877f;
+  --fg-dim: #86988f;
+  --fg-faint: #899891;
 
   --green: #6b8f71;
   --green-dim: #243229;
@@ -266,8 +299,8 @@
   --border-hi: #30363d;
   --fg: #c5cfd9;
   --fg-strong: #dae2ea;
-  --fg-dim: #7c8794;
-  --fg-faint: #737d8a;
+  --fg-dim: #7d8894;
+  --fg-faint: #7c8692;
 
   --green: #3fb950;
   --green-dim: #1c2e21;
@@ -294,8 +327,8 @@
   --border-hi: #ab9777;
   --fg: #4a3b28;
   --fg-strong: #2d1b0e;
-  --fg-dim: #65573f;
-  --fg-faint: #74654c;
+  --fg-dim: #64563f;
+  --fg-faint: #645742;
 
   --green: #55713f;
   --green-dim: #e3e5d4;
@@ -322,8 +355,8 @@
   --border-hi: #3f3f3f;
   --fg: #dcdcdc;
   --fg-strong: #f5e942;
-  --fg-dim: #929292;
-  --fg-faint: #7b7b7b;
+  --fg-dim: #939393;
+  --fg-faint: #848484;
 
   --green: #2dd4bf;
   --green-dim: #1c322f;
@@ -350,8 +383,8 @@
   --border-hi: #4a4a4a;
   --fg: #d6cdc2;
   --fg-strong: #fed7aa;
-  --fg-dim: #948371;
-  --fg-faint: #90806e;
+  --fg-dim: #9d8e7d;
+  --fg-faint: #9c8e7d;
 
   --green: #86af6b;
   --green-dim: #2c3420;
@@ -378,8 +411,8 @@
   --border-hi: #c9ab85;
   --fg: #4a3a2c;
   --fg-strong: #2d1b0e;
-  --fg-dim: #806b59;
-  --fg-faint: #826d5c;
+  --fg-dim: #725f4f;
+  --fg-faint: #725f51;
 
   --green: #5f7d4a;
   --green-dim: #e2e6d3;
@@ -406,8 +439,8 @@
   --border-hi: #51405a;
   --fg: #d7c9b8;
   --fg-strong: #e6d5c3;
-  --fg-dim: #96816d;
-  --fg-faint: #937e6b;
+  --fg-dim: #a08d7b;
+  --fg-faint: #a08d7c;
 
   --green: #a3be8c;
   --green-dim: #2b3925;
@@ -459,6 +492,17 @@ a {
 }
 a:hover {
   color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Inline links inside body copy carry an underline so the affordance is not
+   colour alone (WCAG 1.4.1). Component links keep their own treatment. */
+p a,
+.man-sec .body a,
+.tl-body a,
+.gh-missing a,
+.p-side a,
+.ubar a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1106,7 +1150,7 @@ section {
   padding: 0.45rem 0.9rem;
   border-bottom: 1px solid var(--border);
   background: var(--bg-3);
-  color: var(--fg-faint);
+  color: var(--fg-dim);
   font-size: 0.76rem;
   user-select: none;
 }
@@ -1307,8 +1351,7 @@ section {
 }
 .tc-pill-count {
   font-size: 0.65rem;
-  color: var(--fg-dim);
-  opacity: 0.8;
+  color: var(--fg-faint);
 }
 .tc-evidence-toggle {
   margin-left: auto;
@@ -2161,8 +2204,12 @@ html.js .explorer-controls {
   font-size: 0.95rem;
   font-weight: 600;
 }
-.note-main h3 a { color: var(--fg-strong); }
-.note-main h3 a:hover { color: var(--accent); text-decoration: none; }
+.note-main h3 a {
+  color: var(--fg-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.note-main h3 a:hover { color: var(--accent); text-decoration: underline; }
 .note-main p {
   margin: 0.2rem 0 0.4rem;
   color: var(--fg-dim);
@@ -2497,6 +2544,10 @@ html.js .explorer-controls {
   text-align: left;
 }
 .prose th { background: var(--bg-3); color: var(--fg-strong); }
+.prose tbody th {
+  background: transparent;
+  font-weight: 600;
+}
 .prose hr { border: 0; border-top: 1px dashed var(--border); margin: 1.6rem 0; }
 .prose .kbd {
   border: 1px solid var(--border-hi);
@@ -3142,7 +3193,9 @@ html.js .explorer-controls {
   grid-auto-columns: 11px;
   gap: 3px;
   width: fit-content;
+  margin: 0;
   padding: 0.5rem;
+  list-style: none;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-2);
