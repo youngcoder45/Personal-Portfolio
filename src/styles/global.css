@@ -2362,7 +2362,21 @@ html.js .explorer-controls {
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
-  margin-bottom: 1.6rem;
+  margin-bottom: 0.9rem;
+}
+.hero-proof {
+  color: var(--fg-faint);
+  font-size: 0.78rem;
+  margin: 0 0 1.6rem;
+  letter-spacing: 0.01em;
+}
+.hero-proof a {
+  color: var(--fg-dim);
+  border-bottom: 1px dashed var(--border-hi);
+}
+.hero-proof a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 .btn {
   display: inline-flex;

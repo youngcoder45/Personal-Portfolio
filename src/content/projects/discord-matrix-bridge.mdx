@@ -1,6 +1,6 @@
 ---
 title: 'discord-matrix-bridge'
-blurb: 'Discord ↔ Matrix bridge bot built with Node.js and TypeScript.'
+blurb: 'A TypeScript relay that syncs messages, replies, edits and reactions between a Discord channel and a Matrix room, in both directions.'
 year: 2025
 language: 'TypeScript'
 category: 'backend'
@@ -12,25 +12,113 @@ status: 'experimental'
 org: false
 ---
 
-Fediverse-adjacent curiosity project: a **bridge** that syncs messages between a
-Discord channel and a Matrix room, in both directions. Which is really an excuse
-to study how two very different chat protocols model presence, edits and
-reactions.
+A self-hosted **relay bridge** between a Discord channel and a Matrix room. It
+is not a puppeting application-service bridge: two bot clients and a Discord
+webhook move messages both ways, with a small JSON state file keeping the two
+sides' message IDs aligned so replies, edits and reactions still match after a
+restart.
 
-```ts
-// one-way is easy; the hard part is edits/replies in flight
-matrix.on(RoomEvent.Timeline, (ev) => {
-  if (ev.getType() === 'm.room.message') relayToDiscord(bridgeMessage(ev));
-});
+I built it to learn how two chat protocols model the same conversation very
+differently - and because a Matrix room next to a Discord community is a
+surprisingly common setup.
+
+## Architecture
+
+```text
+ Discord channel  ──discord.js bot──▶  Matrix room
+       ▲                                   │
+       │        ◀──Discord webhook──       ▼
+       └──────── matrix-bot-sdk ◀──────────┘
+
+ state.json: Discord message ID ↔ Matrix event ID
 ```
 
-## Notes from the bridge
+- **Discord → Matrix:** the discord.js client listens on mapped channels; the
+  Matrix bot sends the content into the room under the sender's display name.
+- **Matrix → Discord:** matrix-bot-sdk syncs mapped rooms and posts through a
+  per-channel Discord webhook, so the Matrix sender's name and avatar survive
+  the trip.
+- **State:** `data/state.json` persists message and reaction ID mappings;
+  `data/matrix-sync.json` persists the sync token so restarts do not replay the
+  room from the beginning.
 
-- Matrix events are **stateful**; Discord messages are append-mostly. Mapping
-  edits means replaying state, not letting events fall through.
-- WebSocket reconnection makes or breaks it - exponential backoff is
-  non-negotiable.
-- Done in TypeScript because two SDKs in JavaScript would have been chaos.
+## What actually syncs
 
-It taught me more about protocol design than a month of specs. Battle scars:
-gaps in message history when the bridge breathes.
+| Event | Discord → Matrix | Matrix → Discord |
+| --- | --- | --- |
+| Message | Bot message with sender name/avatar | Webhook post with sender name/avatar |
+| Reply | Matrix rich reply | Quoted text (`>`) |
+| Edit | Matrix edit event (`(edited)`) | Webhook message edit |
+| Reaction | Unicode emoji reaction | Unicode emoji reaction |
+| Attachment | URL appended to the message | Link to `m.image` / `m.file` |
+
+## Setup requirements
+
+- **Node.js 18+** (20+ recommended), a Discord bot with **Message Content
+  Intent**, and a webhook for the target channel.
+- A dedicated Matrix bot account, its access token, and an **unencrypted**
+  Matrix room. The bridge auto-joins on invite.
+- One `mappings[]` entry per channel ↔ room pair in `config.json`, validated
+  with zod at startup:
+
+```json
+{
+  "discord": { "botToken": "..." },
+  "matrix": { "homeserverUrl": "https://matrix.org", "accessToken": "..." },
+  "bridge": {
+    "statePath": "./data/state.json",
+    "forwardEdits": true,
+    "forwardReactions": true,
+    "mappings": [
+      {
+        "discordChannelId": "123",
+        "discordWebhookUrl": "https://discord.com/api/webhooks/...",
+        "matrixRoomId": "!room:matrix.org"
+      }
+    ]
+  }
+}
+```
+
+Then `npm run dev` (or `npm run build && npm start`). Config path can be
+overridden with `CONFIG_PATH`; `config.json` and `.env` are gitignored because
+they contain live tokens.
+
+## Limitations
+
+These are design constraints, not a backlog of bugs:
+
+- **Identity is per-account on the Matrix side.** One Matrix bot account means
+  profile repointing, not per-message puppeting. Older messages can re-render
+  under the latest sender's name, and the room may flicker when several people
+  type at once. True per-message identity needs an application service.
+- **Attachments are links.** Files are not re-uploaded to either platform.
+- **Unicode reactions only.** Custom Discord emoji do not map.
+- **No E2EE.** Encrypted Matrix rooms are unsupported.
+- **History gaps are possible.** If the bridge is down, messages posted during
+  the outage are not backfilled; the next sync resumes from the stored token.
+- **It ignores its own messages** to avoid a relay loop.
+
+The README also compares this relay with `mautrix-discord` and
+`matrix-appservice-discord`, which use homeserver registration and virtual users
+to get a much more native result at the cost of a far larger deployment.
+
+## What I took away
+
+- Matrix events are stateful; Discord messages are append-mostly. Edits and
+  reactions are where that difference stops being academic.
+- WebSocket reconnection and sync-token persistence decide whether a bridge is
+  usable or just a demo.
+- Two SDKs in TypeScript is already a lot of type surface; doing this in plain
+  JavaScript would have been chaos.
+
+Source, config reference and troubleshooting live in the
+[repository](https://github.com/youngcoder45/discord-matrix-bridge). Related:
+[Discord-Server-Exporter-Bot](/projects/discord-server-exporter-bot/), which
+handles the read-only export side of Discord tooling.
+
+## Next step
+
+Replace the single bot identity with a proper application-service bridge, or at
+minimum add attachment re-upload. Neither is small, which is exactly why the
+relay stays honest about being a relay.

@@ -6,6 +6,7 @@ export const identity = {
   location: "Mumbai, India",
   tz: "UTC+05:30 (IST)",
   github: "https://github.com/youngcoder45",
+  email: "contact@aditya-verma.me",
   repo: "https://github.com/youngcoder45/Personal-Portfolio",
   issues: "https://github.com/youngcoder45/youngcoder45/issues",
   site: "https://aditya-verma.me",
@@ -122,10 +123,10 @@ export type NavItem = {
 };
 
 export const nav: NavItem[] = [
-  { id: "about", label: "whoami", path: "/about", kind: "route" },
+  { id: "about", label: "whoami", path: "/about/", kind: "route" },
   { id: "toolchain", label: "toolchain", path: "/#toolchain", kind: "anchor" },
-  { id: "projects", label: "projects", path: "/projects", kind: "route" },
-  { id: "notes", label: "notes", path: "/notes", kind: "route" },
+  { id: "projects", label: "projects", path: "/projects/", kind: "route" },
+  { id: "notes", label: "notes", path: "/notes/", kind: "route" },
   { id: "contact", label: "contact", path: "/#contact", kind: "anchor" },
 ];
 

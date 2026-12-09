@@ -1,50 +1,123 @@
 ---
-title: 'What a compositor actually is (and why I run niri)'
-description: 'Compositors, Wayland, X11, and the odd scroll-everything compositor I ended up defaulting to.'
+title: 'What is Niri? A scrollable tiling Wayland compositor'
+description: 'Niri is a scrollable tiling Wayland compositor. How its infinite strip works, how it differs from sway and Hyprland, and who actually benefits.'
 pubDate: 2026-08-22
 tags: ['linux', 'wayland', 'niri', 'compositor']
 ---
 
-People assume "Linux desktop" means a window manager. It doesn't - unless by
-"manage" you mean "*nobody answered when the app asked for pixels*". The thing
-that actually owns your screen on Wayland is a **compositor**, and it's only
-*sort of* optional.
+**Niri is a scrollable tiling Wayland compositor written in Rust.** Windows are
+columns on an infinite horizontal strip: a new window gets a new column, the
+windows already open keep their width, and you scroll sideways to reach the
+rest. Nothing reflows when a window opens.
 
-## The pipeline
+That single decision changes how a desktop feels. On i3, sway or a dynamic
+tiling compositor, opening a window resizes its neighbours and you re-learn the
+layout every time. Niri removes that negotiation. A column is a column until
+you move or resize it.
 
-Applications don't draw to your screen. They send buffers to the compositor;
-it composites them with everything else and scans them out. On X11 that flow is
-ancient and chatty. On Wayland it's a protocol with buffer-sharing and
-lease-ability (laptops: this is how smooth scrolling "just works").
+If "compositor" is the confusing word here: on Wayland, the compositor owns the
+screen. Applications send buffers to it, it composites them and scans the result
+out to the display - there is no separate window manager process arranging
+pixels behind its back. Niri is that layer *and* the window management policy.
 
-```text
- app buffer ──► compositor ──► scanout ──► GPU / display
-      ▲              │
-      └── protocol ◄─┘   (wayland: wl_surface, layer-shell, xdg-shell)
+## How scrollable tiling works
+
+- Each monitor has one strip of columns. Columns are laid out left to right.
+- Workspaces stack vertically, like a list. Switching workspace is a scroll up
+  or down, which is why it maps so well to a touchpad.
+- A new window opens as a new column. Existing columns do not shrink.
+- Floating windows are opt-in per window or per rule, not a separate layout
+  mode.
+- There is no "master/stack" or grid layout to cycle through. If you need two
+  windows side by side, scroll so they are both visible.
+
+The IPC surface is small enough to drive from a script:
+
+```bash
+niri msg outputs
+niri msg action focus-column-right
+niri msg action move-column-to-workspace 2
+niri msg action spawn -- kitty
 ```
 
-## So why niri?
+That socket is the reason [`niri-utils`](/projects/niri-utils/) exists: small
+utilities can query and drive the compositor without patching it.
 
-I tried the usual suspects - i3-with-scrollbars, sway, hyprland - and kept
-feeling like the WM was *negotiating* with me. Niri skips the negotiation by
-design: everything lives on one infinitely scrolling column. Your "workspaces"
-are vertical space; switch with two fingers.
+## Niri vs conventional tiling compositors
 
-```text
-$ niri msg action focus-column --direction down
-$ niri msg action spawn-floor --scratchpad
+| | Niri | Sway | Hyprland | i3 |
+| --- | --- | --- | --- | --- |
+| Layout model | Scrollable columns on a strip | Manual i3-style splits | Dynamic tiling with animations | Manual i3-style splits |
+| Display server | Wayland | Wayland | Wayland | X11 |
+| Written in | Rust | C | C++ | C |
+| Config format | KDL | i3-style config | hyprlang | i3-style config |
+| New window behaviour | Adds a column, leaves widths alone | Splits the focused container | Reflows the layout | Splits the focused container |
+
+Sway is the conservative choice: it is i3's model on Wayland and your muscle
+memory transfers immediately. Hyprland is the animated, dynamic-tiling option.
+Niri is the one that asks you to stop thinking in grids. None of them is
+"better"; they are different answers to "what should happen when a window
+appears?"
+
+## The trade-offs, honestly
+
+- **Great for wide screens and few windows.** Two or three columns that never
+  resize is exactly what a terminal-plus-browser-plus-editor workflow wants.
+- **Awkward for grid work.** If you need six windows visible at once, scrolling
+  is worse than a grid. Niri will not pretend otherwise.
+- **The ecosystem is smaller.** Waybar and most Wayland tools work, but scripts
+  written against sway or Hyprland IPC need a Niri equivalent. This is the gap
+  `niri-utils` fills for my own setup.
+- **Xwayland is still a crutch.** Apps that insist on X11 go through Xwayland
+  and behave like guests. Pragmatic beats pure, but it is not invisible.
+- **Client-side decorations.** Niri does not draw title bars for you; apps draw
+  their own or go without. Some toolkits handle that better than others.
+
+None of these are bugs. They are the cost of the layout model.
+
+## Configuration
+
+The config is KDL at `~/.config/niri/config.kdl`. It is short, and Niri re-reads
+it when you save it, surfacing parse errors instead of silently running the old
+file.
+
+```kdl
+// ~/.config/niri/config.kdl
+input {
+    keyboard {
+        xkb { layout "us" }
+    }
+    touchpad {
+        tap
+        natural-scroll
+    }
+}
+
+layout {
+    gaps 8
+    default-column-width { proportion 0.5; }
+}
+
+prefer-no-csd
 ```
 
-The nested-quote protocol isn't the point. The **philosophy** is: compositor
-positions windows, and config *code tells it exactly how* instead of
-negotiating a tiling arrangement.
+The `default-column-width` line is the one to tune first. Half-width columns give
+you a two-up workspace by default; a smaller proportion makes room for three.
 
-## Xwayland: the compatibility crutch
+## Who actually benefits
 
-Some apps still demand X11. Xwayland translates them into a Wayland surface.
-It works because pragmatic beats pure - same reason I keep a KDE Plasma config
-around as a Plan B.
+- Keyboard-driven developers who live in two or three windows.
+- Laptop users: the touchpad scroll maps directly onto the workspace model.
+- People who are tired of layouts reflowing while they think.
+- Tiling users who want a compositor they can script, not a desktop environment.
 
-If you're curious where "system construction" meets day-to-day Linux, the
-compositor layer is the spot. It's the graphics backend wearing a window
-manager's jacket.
+If you want a grid, a taskbar and every app pre-integrated, Niri is the wrong
+tool. If you want the compositor to stop moving your windows, it is the most
+refreshing option on Wayland right now.
+
+## Where to go next
+
+- [Niri documentation and wiki](https://github.com/YaLTeR/niri/wiki)
+- [Why dotfiles are infrastructure](/notes/dotfiles-infra/) - the config side of
+  this setup
+- [`niri-utils`](/projects/niri-utils/) - the IPC helpers I built for it

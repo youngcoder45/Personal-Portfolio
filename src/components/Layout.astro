@@ -15,6 +15,8 @@ interface Props {
   person?: boolean;
   /** show the fixed reading-progress bar on long-form pages */
   progress?: boolean;
+  /** keep a page out of the index (404, error pages) */
+  noindex?: boolean;
 }
 
 const {
@@ -23,10 +25,20 @@ const {
   path,
   person = false,
   progress = false,
+  noindex = false,
 } = Astro.props as Props;
 
 const site = (Astro.site?.toString().replace(/\/$/, '')) ?? 'https://aditya-verma.me';
-const canonical = new URL(path, Astro.site).toString();
+// Every deployed page is directory-form with a trailing slash and slashless
+// variants 301 to it. A canonical that points at the slashless variant is a
+// canonical/redirect mismatch, so normalise here instead of trusting callers.
+const canonicalPath =
+  path === '/' || /\.[a-z0-9]+$/i.test(path)
+    ? path
+    : path.endsWith('/')
+      ? path
+      : `${path}/`;
+const canonical = new URL(canonicalPath, Astro.site).toString();
 const ogImage = `${site}/og.png`;
 
 const socialUrls = socials.map((s) => s.href);
@@ -114,6 +126,8 @@ const schema = JSON.stringify({
             jobTitle: identity.title,
             url: `${site}/`,
             image: ogImage,
+            description:
+              'Aditya Verma is a systems and backend developer in Mumbai, India, working in C, Rust and Python on Linux, embedded ESP32 and open-source tooling.',
             sameAs: socialUrls,
             address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' },
             alumniOf: { '@type': 'CollegeOrUniversity', name: 'Mumbai University' },
@@ -134,10 +148,10 @@ const schema = JSON.stringify({
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="googlebot" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="googlebot" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta name="author" content={identity.name} />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
 
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)" />

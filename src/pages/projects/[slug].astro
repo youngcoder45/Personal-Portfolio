@@ -4,6 +4,7 @@ import Layout from '../../components/Layout.astro';
 import { stackLabels } from '../../data/skills';
 import { cloneCommand, relatedProjects } from '../../lib/projects';
 import { loadGitHubData, resolveStars, fetchedOn } from '../../lib/github';
+import { identity } from '../../lib/profile';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -148,6 +149,14 @@ const statusLabel: Record<string, string> = {
     )
   }
 
+  <aside class="work-cta">
+    <div>
+      <p class="work-cta-title">Working on something in this space?</p>
+      <p class="work-cta-sub">I'm open to systems, backend and embedded work, and to collaborators on Linux tooling.</p>
+    </div>
+    <a class="btn" href={`mailto:${identity.email}?subject=${encodeURIComponent(`Re: ${data.title}`)}`}>get in touch</a>
+  </aside>
+
   <p class="back-row">
     <a href="/projects/" data-projects-back>&lt; cd .. - back to projects</a>
   </p>
@@ -157,3 +166,28 @@ const statusLabel: Record<string, string> = {
   import '../../scripts/copy';
   import '../../scripts/back-filter';
 </script>
+
+<style>
+  .work-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.8rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-1);
+  }
+  .work-cta-title {
+    margin: 0 0 0.2rem;
+    color: var(--fg-strong);
+    font-weight: 600;
+  }
+  .work-cta-sub {
+    margin: 0;
+    color: var(--fg-dim);
+    font-size: 0.84rem;
+  }
+</style>

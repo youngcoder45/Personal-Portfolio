@@ -5,13 +5,14 @@ import GitHubActivity from '../components/GitHubActivity.astro';
 import Bookshelf from '../components/Bookshelf.astro';
 import { loadGitHubData } from '../lib/github';
 import { getCollection } from 'astro:content';
-import { identity, tagline } from '../lib/profile';
+import { identity, tagline, socials } from '../lib/profile';
 
 const gh = await loadGitHubData();
+const profileLinks = socials.filter((s) => ['Github', 'Linkedin', 'Email'].includes(s.label));
 const curatedStars = (await getCollection('projects')).reduce((sum, p) => sum + p.data.stars, 0);
 ---
 
-<Layout path="/about" person progress description="Education, experience and biography of Aditya Verma - electronics engineering student, AUR maintainer, and systems & backend developer in Rust, C, C++ and Python." title="Aditya Verma - Systems & Backend Developer · About">
+<Layout path="/about/" person progress description="Aditya Verma - systems and backend developer in Mumbai. Electronics engineering student, AUR maintainer and FOSS builder working in C, Rust and Python." title="Aditya Verma - Systems & Backend Developer · About">
   <nav class="crumb" aria-label="breadcrumb">
     <a href="/">~</a>
     <span>/</span>
@@ -62,6 +63,24 @@ const curatedStars = (await getCollection('projects')).reduce((sum, p) => sum + 
               Maintains <b>@TheCodeVerseHub</b>, an open community that builds and ships software
               together. Learns by doing: <i>{tagline.join(' ')}</i>. Long-term: <b>AI × embedded</b>,
               useful software, and giving back to FOSS.
+            </p>
+          </div>
+        </section>
+
+        <section class="man-sec">
+          <h3>ACHIEVEMENTS</h3>
+          <div class="body">
+            <p>
+              <b>AUR maintainer</b> (2026 - present) - packaging and maintaining
+              packages for the Arch User Repository.
+            </p>
+            <p>
+              <b>niri-utils</b> - author and maintainer of Rust IPC tooling for the
+              Niri Wayland compositor.
+            </p>
+            <p>
+              <b>Founder, TheCodeVerseHub</b> - an open community that builds and
+              ships software together.
             </p>
           </div>
         </section>
@@ -174,7 +193,21 @@ const curatedStars = (await getCollection('projects')).reduce((sum, p) => sum + 
     <GitHubActivity data={gh} curatedStars={curatedStars} />
   </Section>
 
-  <Section index="06" title="contact" path="{{ identity.github }}">
+  <Section index="06" title="contact" path={identity.github}>
+    <p style="color:var(--fg-dim);font-size:.86rem">
+      Open to backend, systems and embedded work, and to collaborators on Linux
+      tooling. Professional contact is email; GitHub and LinkedIn are the
+      verifiable profiles.
+    </p>
+    <ul class="profiles">
+      {profileLinks.map((s) => (
+        <li>
+          <a href={s.href} target={s.href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener noreferrer">
+            {s.label} <span aria-hidden="true">↗</span> <span class="hint">{s.hint}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
     <p style="color:var(--fg-dim);font-size:.86rem">
       &gt;_ want the short version? Run <code style="color:var(--cyan)">man aditya</code> in the
       terminal on the <a href="/">index page</a>, or skip ahead to
@@ -234,5 +267,29 @@ const curatedStars = (await getCollection('projects')).reduce((sum, p) => sum + 
   .tl-body p {
     margin: 0.35rem 0;
     line-height: 1.6;
+  }
+  .profiles {
+    list-style: none;
+    margin: 0 0 1.2rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.55rem;
+  }
+  .profiles a {
+    display: block;
+    border: 1px solid var(--border);
+    background: var(--bg-2);
+    border-radius: var(--radius);
+    padding: 0.6rem 0.8rem;
+    color: var(--fg-strong);
+    font-size: 0.86rem;
+  }
+  .profiles a:hover {
+    border-color: var(--accent);
+  }
+  .profiles .hint {
+    color: var(--fg-dim);
+    font-size: 0.78rem;
   }
 </style>

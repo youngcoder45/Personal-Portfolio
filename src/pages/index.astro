@@ -11,7 +11,7 @@ import Environment from '../components/home/Environment.astro';
 import Contact from '../components/home/Contact.astro';
 import GitHub from '../components/home/GitHub.astro';
 import { enabledSections, type SectionId } from '../data/sections';
-import { identity, tagline } from '../lib/profile';
+import { identity, tagline, githubStats } from '../lib/profile';
 
 const sectionComponents: Record<SectionId, typeof ManPage> = {
   about: ManPage,
@@ -35,16 +35,20 @@ const sectionComponents: Record<SectionId, typeof ManPage> = {
       Aditya <span class="ac">Verma</span>
     </h1>
     <p class="hero-sub">
-      <b>{identity.title}</b> - lives at the boundary between <b>software and silicon</b>.
-      Writes <b>C</b>, <b>C++</b>, <b>Rust</b> and <b>Python</b>. Tinkerers with ESP32s,
-      Arduinos and Raspberry Pis. Breathes Linux. Maintains
-      <a href="https://github.com/TheCodeVerseHub" target="_blank" rel="noopener noreferrer">@TheCodeVerseHub</a>.
+      <b>{identity.title}</b> in Mumbai - <b>C</b>, <b>Rust</b> and <b>Python</b> at
+      the software/silicon boundary. I build Linux and Wayland tooling, flash
+      ESP32 firmware, and package FOSS for Arch. Currently maintaining
+      <a href="/projects/niri-utils/">niri-utils</a>, a Rust IPC layer for the
+      Niri compositor.
     </p>
     <div class="hero-cta">
-      <a class="btn primary" href="#projects">ls ./projects</a>
-      <a class="btn" href={identity.discord} target="_blank" rel="noopener noreferrer">Join My community</a>
-      <a class="btn" href={`https://github.com/${identity.handle}`} target="_blank" rel="noopener noreferrer">github.com/{identity.handle}</a>
+      <a class="btn primary" href="#projects">see projects</a>
+      <a class="btn" href={`mailto:${identity.email}`}>hire / collaborate</a>
+      <a class="btn" href={identity.github} target="_blank" rel="noopener noreferrer">github.com/{identity.handle}</a>
     </div>
+    <p class="hero-proof">
+      AUR maintainer · founder of <a href="https://github.com/TheCodeVerseHub" target="_blank" rel="noopener noreferrer">@TheCodeVerseHub</a> · {githubStats.publicRepos} public repos · Mumbai, IST
+    </p>
     <div class="rail" aria-hidden="true">
       {tagline.map((t, i) => (
         <span class="r"><b>{t}</b>{i < tagline.length - 1 ? ' ·' : ''}</span>
