@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { identity, socials, paletteLinks } from '../lib/profile';
 import TopBar from './TopBar.astro';
 import FooterBar from './FooterBar.astro';
+import RetroBadges from './RetroBadges.astro';
 import BootScreen from './BootScreen.astro';
 import ReadingProgress from './ReadingProgress.astro';
 
@@ -211,6 +212,7 @@ const schema = JSON.stringify({
     <main id="main-content" tabindex="-1">
       <div class="page">
         <slot />
+        <RetroBadges />
       </div>
     </main>
     <FooterBar />
