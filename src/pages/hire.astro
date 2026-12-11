@@ -1,0 +1,66 @@
+---
+import Layout from '../components/Layout.astro';
+import Section from '../components/Section.astro';
+import { identity } from '../lib/profile';
+import { hireOfferings } from '../data/extra';
+---
+
+<Layout
+  path="/hire/"
+  title="Hire & Collaborate · Aditya Verma"
+  description="Work with Aditya Verma on Rust/C CLI tooling, ESP32 embedded prototypes, Python backends, and Linux infra."
+>
+  <nav class="crumb" aria-label="breadcrumb">
+    <a href="/">~</a>
+    <span>/</span>
+    <span class="cw">hire</span>
+  </nav>
+
+  <h1 class="sr-only">Hire &amp; Collaborate · {identity.name}</h1>
+
+  <Section index="01" title="availability" path="~/etc/aditya/hire.conf">
+    <div class="win">
+      <div class="win-bar">
+        <span class="dot r" aria-hidden="true"></span>
+        <span class="dot a" aria-hidden="true"></span>
+        <span class="dot g" aria-hidden="true"></span>
+        <span class="title">open for collaborations &amp; internships</span>
+        <span class="meta">IST · UTC+05:30</span>
+      </div>
+      <div class="win-body">
+        <p class="lead-line">
+          I build and ship systems-level CLI tools, embedded ESP32 prototypes, async Python/TypeScript backends, and Linux packaging.
+        </p>
+        <p class="dim-line">
+          Usually replies within 24 hours. Before messaging, check my <a href="/pings/">ping policy</a>.
+        </p>
+        <div class="hero-cta" style="margin-top:1rem">
+          <a class="btn primary" href={`mailto:${identity.email}?subject=Collaboration%20%2F%20Project%20Inquiry`}>Email me</a>
+          <a class="btn" href="/resume.pdf" download="Aditya-Verma-Resume.pdf">Download Résumé (PDF)</a>
+          <a class="btn" href={identity.discord} target="_blank" rel="noopener noreferrer">Discord Community</a>
+          <a class="btn" href={identity.issues} target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section index="02" title="what i build" path="~/services/*">
+    <div class="dir-grid">
+      {hireOfferings.map((item) => (
+        <article class="win dir-card">
+          <div class="win-bar">
+            <span class="dot r" aria-hidden="true"></span>
+            <span class="dot a" aria-hidden="true"></span>
+            <span class="dot g" aria-hidden="true"></span>
+            <span class="title">{item.title}</span>
+            <span class="meta">{item.turnaround}</span>
+          </div>
+          <div class="win-body">
+            <p class="dim-line" style="margin-bottom:.45rem"><code>{item.stack}</code></p>
+            <p>{item.summary}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+</Layout>

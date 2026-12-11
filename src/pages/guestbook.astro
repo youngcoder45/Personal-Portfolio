@@ -1,0 +1,163 @@
+---
+import Layout from '../components/Layout.astro';
+import Section from '../components/Section.astro';
+import { identity } from '../lib/profile';
+
+const seedEntries = [
+  {
+    name: 'aditya@arch',
+    date: 'boot',
+    msg: 'welcome to the terminal guestbook. leave a local note below, or sign permanently via GitHub Issues.',
+  },
+  {
+    name: '@TheCodeVerseHub',
+    date: 'v1.0',
+    msg: 'ship code, break things, read the datasheet twice before flashing.',
+  },
+];
+---
+
+<Layout
+  path="/guestbook/"
+  title="Guestbook · Aditya Verma"
+  description="Old-web terminal guestbook for aditya-verma.me. Leave a note locally or sign permanently via GitHub."
+>
+  <nav class="crumb" aria-label="breadcrumb">
+    <a href="/">~</a>
+    <span>/</span>
+    <span class="cw">guestbook</span>
+  </nav>
+
+  <h1 class="sr-only">Guestbook · {identity.name}</h1>
+
+  <Section index="01" title="guestbook" path="~/var/log/guestbook.log">
+    <div class="win">
+      <div class="win-bar">
+        <span class="dot r" aria-hidden="true"></span>
+        <span class="dot a" aria-hidden="true"></span>
+        <span class="dot g" aria-hidden="true"></span>
+        <span class="title">old-web terminal guestbook</span>
+        <span class="meta" id="gbCount">2 entries</span>
+      </div>
+      <div class="win-body">
+        <p class="lead-line">
+          Passing through? Leave a handle and a one-liner. Local notes save in your browser immediately; permanent public signatures go through GitHub Issues.
+        </p>
+
+        <form class="guestbook-form" id="gbForm">
+          <div class="gb-inputs">
+            <label class="sr-only" for="gbName">Handle or name</label>
+            <input id="gbName" name="name" type="text" maxlength="32" placeholder="handle / name" required />
+            <label class="sr-only" for="gbMsg">Message</label>
+            <input id="gbMsg" name="msg" type="text" maxlength="200" placeholder="one-line note (max 200 chars)" required />
+          </div>
+          <div class="gb-actions">
+            <button class="btn primary" type="submit">sign locally</button>
+            <a
+              class="btn"
+              id="gbGithubLink"
+              href={`${identity.issues}/new?title=Guestbook%20signature&body=Handle%3A%20%0AMessage%3A%20`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              sign via GitHub ↗
+            </a>
+          </div>
+        </form>
+
+        <div class="gb-log" id="gbLog" aria-live="polite">
+          {seedEntries.map((e) => (
+            <div class="gb-entry">
+              <div class="gb-meta">
+                <strong class="gb-author">{e.name}</strong>
+                <span class="gb-date">{e.date}</span>
+              </div>
+              <p class="gb-text">{e.msg}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </Section>
+</Layout>
+
+<script is:inline>
+  (function () {
+    var KEY = 'aditya_guestbook_v1';
+    var form = document.getElementById('gbForm');
+    var nameInput = document.getElementById('gbName');
+    var msgInput = document.getElementById('gbMsg');
+    var log = document.getElementById('gbLog');
+    var countEl = document.getElementById('gbCount');
+    if (!form || !nameInput || !msgInput || !log) return;
+
+    function loadSaved() {
+      try {
+        var raw = localStorage.getItem(KEY);
+        var parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function renderSaved() {
+      var existing = log.querySelectorAll('[data-local="1"]');
+      for (var i = 0; i < existing.length; i++) existing[i].remove();
+
+      var items = loadSaved();
+      for (var j = items.length - 1; j >= 0; j--) {
+        var item = items[j];
+        var row = document.createElement('div');
+        row.className = 'gb-entry';
+        row.setAttribute('data-local', '1');
+
+        var meta = document.createElement('div');
+        meta.className = 'gb-meta';
+
+        var strong = document.createElement('strong');
+        strong.className = 'gb-author';
+        strong.textContent = item.name;
+
+        var date = document.createElement('span');
+        date.className = 'gb-date';
+        date.textContent = item.date + ' · local';
+
+        meta.appendChild(strong);
+        meta.appendChild(date);
+
+        var p = document.createElement('p');
+        p.className = 'gb-text';
+        p.textContent = item.msg;
+
+        row.appendChild(meta);
+        row.appendChild(p);
+        log.insertBefore(row, log.firstChild);
+      }
+      if (countEl) {
+        countEl.textContent = String(2 + items.length) + ' entries';
+      }
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = String(nameInput.value || '').trim().slice(0, 32);
+      var msg = String(msgInput.value || '').trim().slice(0, 200);
+      if (!name || !msg) return;
+
+      var items = loadSaved();
+      var now = new Date();
+      var stamp = now.toISOString().slice(0, 10);
+      items.push({ name: name, msg: msg, date: stamp });
+      try {
+        localStorage.setItem(KEY, JSON.stringify(items.slice(-20)));
+      } catch (err) {
+        // ignore storage quota errors
+      }
+      msgInput.value = '';
+      renderSaved();
+    });
+
+    renderSaved();
+  })();
+</script>

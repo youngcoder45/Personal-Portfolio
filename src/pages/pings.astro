@@ -1,0 +1,52 @@
+---
+import Layout from '../components/Layout.astro';
+import Section from '../components/Section.astro';
+import { identity } from '../lib/profile';
+import { pingRules } from '../data/extra';
+---
+
+<Layout
+  path="/pings/"
+  title="Ping Policy · Aditya Verma"
+  description="How to message Aditya Verma effectively — preferred channels, response times, and nohello etiquette."
+>
+  <nav class="crumb" aria-label="breadcrumb">
+    <a href="/">~</a>
+    <span>/</span>
+    <span class="cw">pings</span>
+  </nav>
+
+  <h1 class="sr-only">Ping Policy · {identity.name}</h1>
+
+  <Section index="01" title="ping policy" path="~/etc/aditya/pings.policy">
+    <div class="win">
+      <div class="win-bar">
+        <span class="dot r" aria-hidden="true"></span>
+        <span class="dot a" aria-hidden="true"></span>
+        <span class="dot g" aria-hidden="true"></span>
+        <span class="title">interrupt queue etiquette</span>
+        <span class="meta">IST · UTC+05:30</span>
+      </div>
+      <div class="win-body">
+        <p class="lead-line">
+          Your message lands in an async inbox queue. Help me help you faster by sending complete context upfront.
+        </p>
+
+        <div class="kv-list" style="margin-top:1rem">
+          {pingRules.map((rule) => (
+            <div class="kv-row">
+              <span class="kv-key">{rule.title}</span>
+              <span class="kv-val">{rule.body}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="hero-cta" style="margin-top:1.2rem">
+          <a class="btn primary" href={`mailto:${identity.email}`}>Send email</a>
+          <a class="btn" href={identity.issues} target="_blank" rel="noopener noreferrer">Open GitHub Issue</a>
+          <a class="btn" href="/hire/">Hire / Collaborate</a>
+        </div>
+      </div>
+    </div>
+  </Section>
+</Layout>

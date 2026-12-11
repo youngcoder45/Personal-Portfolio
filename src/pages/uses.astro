@@ -1,0 +1,67 @@
+---
+import Layout from '../components/Layout.astro';
+import Section from '../components/Section.astro';
+import { identity, neofetch } from '../lib/profile';
+import { usesCategories } from '../data/extra';
+---
+
+<Layout
+  path="/uses/"
+  title="Uses · Aditya Verma"
+  description="Hardware, Linux distributions, niri Wayland setup, editors, and embedded boards Aditya Verma builds with."
+>
+  <nav class="crumb" aria-label="breadcrumb">
+    <a href="/">~</a>
+    <span>/</span>
+    <span class="cw">uses</span>
+  </nav>
+
+  <h1 class="sr-only">Uses · {identity.name}</h1>
+
+  <Section index="01" title="uses" path="/proc/aditya/uses">
+    <div class="win">
+      <div class="win-bar">
+        <span class="dot r" aria-hidden="true"></span>
+        <span class="dot a" aria-hidden="true"></span>
+        <span class="dot g" aria-hidden="true"></span>
+        <span class="title">what i build and ship with</span>
+        <span class="meta">{neofetch.label}</span>
+      </div>
+      <div class="win-body">
+        <p class="lead-line">
+          A living inventory of my OS, Wayland compositor, editors, embedded boards, and self-hosted stack.
+        </p>
+        <p class="dim-line">
+          See also: <a href="/notes/why-niri/">why niri</a> ·
+          <a href="/notes/dotfiles-infra/">dotfiles infra</a> ·
+          <a href="/#toolchain">interactive toolchain</a>
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  {usesCategories.map((cat, idx) => (
+    <Section index={String(idx + 2).padStart(2, '0')} title={cat.title.toLowerCase()} path={cat.path}>
+      <div class="win">
+        <div class="win-bar">
+          <span class="dot r" aria-hidden="true"></span>
+          <span class="dot a" aria-hidden="true"></span>
+          <span class="dot g" aria-hidden="true"></span>
+          <span class="title">{cat.title}</span>
+          <span class="meta">{cat.items.length} entries</span>
+        </div>
+        <div class="kv-list uses-list">
+          {cat.items.map((item) => (
+            <div class="kv-row">
+              <span class="kv-key">{item.name}</span>
+              <span class="kv-val">
+                <span>{item.detail}</span>
+                {item.note && <span class="dim"> · {item.note}</span>}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Section>
+  ))}
+</Layout>

@@ -1,0 +1,191 @@
+---
+import Layout from '../components/Layout.astro';
+import Section from '../components/Section.astro';
+import { identity } from '../lib/profile';
+import { getCollection } from 'astro:content';
+
+const projectsCount = (await getCollection('projects')).length;
+const notesCount = (await getCollection('notes')).filter((n) => !n.data.draft).length;
+
+const commitRef =
+  process.env.COMMIT_REF ||
+  process.env.GITHUB_SHA ||
+  process.env.CF_PAGES_COMMIT_SHA ||
+  '';
+const commit = commitRef ? commitRef.slice(0, 7) : 'dev';
+
+const endpoints = [
+  { label: 'Home (/)', path: '/' },
+  { label: 'Projects (/projects/)', path: '/projects/' },
+  { label: 'Notes (/notes/)', path: '/notes/' },
+  { label: 'RSS Feed (/rss.xml)', path: '/rss.xml' },
+  { label: 'Sitemap (/sitemap-index.xml)', path: '/sitemap-index.xml' },
+];
+---
+
+<Layout
+  path="/status/"
+  title="Status · Aditya Verma"
+  description="Live client-side endpoint checks, build telemetry, and browser diagnostics for aditya-verma.me."
+>
+  <nav class="crumb" aria-label="breadcrumb">
+    <a href="/">~</a>
+    <span>/</span>
+    <span class="cw">status</span>
+  </nav>
+
+  <h1 class="sr-only">Status · {identity.name}</h1>
+
+  <Section index="01" title="live status" path="/proc/aditya/status">
+    <div class="win">
+      <div class="win-bar">
+        <span class="dot r" aria-hidden="true"></span>
+        <span class="dot a" aria-hidden="true"></span>
+        <span class="dot g" aria-hidden="true"></span>
+        <span class="title">self-origin endpoint probes</span>
+        <span class="meta" id="statusOverall">probing…</span>
+      </div>
+      <div class="win-body">
+        <p class="lead-line">
+          No third-party status widget — every row below is probed live by your browser against this site's own static origin.
+        </p>
+
+        <div class="status-list" id="statusList">
+          {endpoints.map((ep) => (
+            <div class="status-row" data-probe={ep.path}>
+              <span class="st-name"><a href={ep.path}>{ep.label}</a></span>
+              <span class="st-state">checking…</span>
+              <span class="st-rtt">-- ms</span>
+            </div>
+          ))}
+        </div>
+
+        <div style="margin-top:1rem">
+          <button class="btn" id="reprobeBtn" type="button">re-run probes</button>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section index="02" title="build & runtime" path="~/var/log/build.info">
+    <div class="win">
+      <div class="win-bar">
+        <span class="dot r" aria-hidden="true"></span>
+        <span class="dot a" aria-hidden="true"></span>
+        <span class="dot g" aria-hidden="true"></span>
+        <span class="title">static build telemetry</span>
+        <span class="meta">commit {commit}</span>
+      </div>
+      <div class="kv-list">
+        <div class="kv-row">
+          <span class="kv-key">Build commit</span>
+          <span class="kv-val"><code>{commit}</code></span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Content index</span>
+          <span class="kv-val">{projectsCount} projects · {notesCount} field notes</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Active theme</span>
+          <span class="kv-val" id="stTheme">default</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Storage</span>
+          <span class="kv-val" id="stStorage">checking…</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">IST Clock</span>
+          <span class="kv-val" id="stClock">--:--:--</span>
+        </div>
+      </div>
+    </div>
+  </Section>
+</Layout>
+
+<script is:inline>
+  (function () {
+    var rows = document.querySelectorAll('[data-probe]');
+    var overall = document.getElementById('statusOverall');
+    var reprobeBtn = document.getElementById('reprobeBtn');
+
+    function runProbes() {
+      if (overall) overall.textContent = 'probing…';
+      var pending = rows.length;
+      var okCount = 0;
+
+      rows.forEach(function (row) {
+        var url = row.getAttribute('data-probe');
+        var stateEl = row.querySelector('.st-state');
+        var rttEl = row.querySelector('.st-rtt');
+        if (!url || !stateEl || !rttEl) return;
+
+        stateEl.textContent = 'checking…';
+        stateEl.className = 'st-state';
+        var t0 = performance.now();
+
+        fetch(url, { method: 'HEAD', cache: 'no-store' })
+          .then(function (res) {
+            var dt = Math.round(performance.now() - t0);
+            rttEl.textContent = dt + ' ms';
+            if (res.ok) {
+              okCount++;
+              stateEl.textContent = 'operational (' + res.status + ')';
+              stateEl.className = 'st-state ok';
+            } else {
+              stateEl.textContent = 'http ' + res.status;
+              stateEl.className = 'st-state warn';
+            }
+          })
+          .catch(function () {
+            rttEl.textContent = '-- ms';
+            stateEl.textContent = 'unreachable';
+            stateEl.className = 'st-state err';
+          })
+          .finally(function () {
+            pending--;
+            if (pending === 0 && overall) {
+              overall.textContent = okCount + '/' + rows.length + ' operational';
+            }
+          });
+      });
+    }
+
+    var themeEl = document.getElementById('stTheme');
+    if (themeEl) {
+      themeEl.textContent = document.documentElement.getAttribute('data-theme') || 'dark (default)';
+    }
+
+    var storageEl = document.getElementById('stStorage');
+    if (storageEl) {
+      try {
+        localStorage.setItem('__probe', '1');
+        localStorage.removeItem('__probe');
+        storageEl.textContent = 'localStorage available';
+      } catch (e) {
+        storageEl.textContent = 'localStorage restricted';
+      }
+    }
+
+    var clockEl = document.getElementById('stClock');
+    if (clockEl) {
+      var updateClock = function () {
+        try {
+          clockEl.textContent = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour12: false,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+          }).format(new Date()) + ' IST';
+        } catch (e) {
+          clockEl.textContent = new Date().toTimeString().slice(0, 8);
+        }
+      };
+      updateClock();
+      setInterval(updateClock, 1000);
+    }
+
+    reprobeBtn?.addEventListener('click', runProbes);
+    runProbes();
+  })();
+</script>

@@ -1,0 +1,127 @@
+---
+import Layout from '../components/Layout.astro';
+import Section from '../components/Section.astro';
+import { identity } from '../lib/profile';
+import { nowData } from '../data/extra';
+import { books } from '../data/books';
+import { getCollection } from 'astro:content';
+
+const recentNotes = (await getCollection('notes'))
+  .filter((n) => !n.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<Layout
+  path="/now/"
+  title="Now · Aditya Verma"
+  description="What Aditya Verma is currently building, studying, and exploring in Mumbai (IST)."
+>
+  <nav class="crumb" aria-label="breadcrumb">
+    <a href="/">~</a>
+    <span>/</span>
+    <span class="cw">now</span>
+  </nav>
+
+  <h1 class="sr-only">Now · {identity.name}</h1>
+
+  <Section index="01" title="now" path="~/var/run/aditya/now.md">
+    <div class="win">
+      <div class="win-bar">
+        <span class="dot r" aria-hidden="true"></span>
+        <span class="dot a" aria-hidden="true"></span>
+        <span class="dot g" aria-hidden="true"></span>
+        <span class="title">/now · live snapshot</span>
+        <span class="meta">updated {nowData.updated}</span>
+      </div>
+      <div class="win-body">
+        <p class="lead-line">{nowData.headline}</p>
+        <p class="dim-line">
+          <span class="k">location:</span> {nowData.location} ·
+          <a href="/pings/">ping policy</a> ·
+          <a href="/status/">site status</a>
+        </p>
+
+        <div class="kv-list">
+          {nowData.focus.map((item) => (
+            <div class="kv-row">
+              <span class="kv-key">{item.label}</span>
+              <span class="kv-val">
+                {item.href ? (
+                  item.href.startsWith('http') ? (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer">{item.value}</a>
+                  ) : (
+                    <a href={item.href}>{item.value}</a>
+                  )
+                ) : (
+                  item.value
+                )}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section index="02" title="explorations" path="~/dev/scratch/todo.txt">
+    <div class="win">
+      <div class="win-bar">
+        <span class="dot r" aria-hidden="true"></span>
+        <span class="dot a" aria-hidden="true"></span>
+        <span class="dot g" aria-hidden="true"></span>
+        <span class="title">active rabbit holes</span>
+        <span class="meta">~/{identity.handle}</span>
+      </div>
+      <div class="win-body">
+        <ul class="term-list">
+          {nowData.explorations.map((line) => (
+            <li><span class="nl" aria-hidden="true">❯</span> {line}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section index="03" title="reading & notes" path="~/library/queue">
+    <div class="split-cards">
+      <div class="win">
+        <div class="win-bar">
+          <span class="dot r" aria-hidden="true"></span>
+          <span class="dot a" aria-hidden="true"></span>
+          <span class="dot g" aria-hidden="true"></span>
+          <span class="title">bookshelf</span>
+          <span class="meta"><a href="/about/">all {books.length} →</a></span>
+        </div>
+        <div class="win-body">
+          <ul class="term-list">
+            {books.slice(0, 3).map((b) => (
+              <li>
+                <b>{b.title}</b> <span class="dim">— {b.author}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="win">
+        <div class="win-bar">
+          <span class="dot r" aria-hidden="true"></span>
+          <span class="dot a" aria-hidden="true"></span>
+          <span class="dot g" aria-hidden="true"></span>
+          <span class="title">latest field notes</span>
+          <span class="meta"><a href="/notes/">all notes →</a></span>
+        </div>
+        <div class="win-body">
+          <ul class="term-list">
+            {recentNotes.map((n) => (
+              <li>
+                <a href={`/notes/${n.id}/`}>{n.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </Section>
+</Layout>
