@@ -110,6 +110,12 @@ const helpCmd: Cmd = () => [
   { text: '  notes         technical notes', cls: 'dim' },
   { text: '  neofetch      reprint system info', cls: 'dim' },
   { text: '  env           current rig', cls: 'dim' },
+  { text: '  now           what i am doing right now', cls: 'dim' },
+  { text: '  uses          hardware, OS, editors & stack', cls: 'dim' },
+  { text: '  hire          availability, services & résumé', cls: 'dim' },
+  { text: '  pings         ping policy & response SLA', cls: 'dim' },
+  { text: '  guestbook     terminal guestbook', cls: 'dim' },
+  { text: '  status        live site probes & telemetry', cls: 'dim' },
   { text: '  contact       find me elsewhere', cls: 'dim' },
   { text: '  date   echo   arch', cls: 'dim' },
   { text: '  clear         wipe the screen', cls: 'dim' },
@@ -219,6 +225,22 @@ function run(cmd: string, args: string[]): { rows: CmdOut; cls?: string } | null
     case 'social':
     case 'matrix':
       return { rows: contactCmd(args) };
+    case 'now':
+      return { rows: [{ text: 'open /now/ → current focus, builds & reading', href: '/now/' }] };
+    case 'uses':
+      return { rows: [{ text: 'open /uses/ → Arch, niri, kitty, ESP32 & toolchain', href: '/uses/' }] };
+    case 'resume':
+    case 'cv':
+      return { rows: [{ text: 'download /resume.pdf → Aditya Verma résumé', href: '/resume.pdf' }] };
+    case 'hire':
+      return { rows: [{ text: 'open /hire/ → systems, embedded & backend collaborations', href: '/hire/' }] };
+    case 'pings':
+    case 'nohello':
+      return { rows: [{ text: 'open /pings/ → interrupt queue & ping policy', href: '/pings/' }] };
+    case 'guestbook':
+      return { rows: [{ text: 'open /guestbook/ → leave a note in the terminal guestbook', href: '/guestbook/' }] };
+    case 'status':
+      return { rows: [{ text: 'open /status/ → live self-origin probes & build telemetry', href: '/status/' }] };
     case 'date':
       return { rows: dateCmd(args) };
     case 'echo':

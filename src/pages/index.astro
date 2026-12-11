@@ -42,12 +42,14 @@ const sectionComponents: Record<SectionId, typeof ManPage> = {
       Niri compositor.
     </p>
     <div class="hero-cta">
-      <a class="btn primary" href="#projects">see projects</a>
-      <a class="btn" href={`mailto:${identity.email}`}>hire / collaborate</a>
+      <a class="btn primary" href="#projects">See Projects</a>
+      <a class="btn" href="/now/">/now</a>
+      <a class="btn" href="/uses/">/uses</a>
+      <a class="btn" href="/hire/">Hire Me</a>
       <a class="btn" href={identity.github} target="_blank" rel="noopener noreferrer">github.com/{identity.handle}</a>
     </div>
     <p class="hero-proof">
-      AUR maintainer · founder of <a href="https://github.com/TheCodeVerseHub" target="_blank" rel="noopener noreferrer">@TheCodeVerseHub</a> · {githubStats.publicRepos} public repos · Mumbai, IST
+      AUR maintainer · founder of <a href="https://github.com/TheCodeVerseHub" target="_blank" rel="noopener noreferrer">@TheCodeVerseHub</a> · {githubStats.publicRepos} public repos · <a href="/status/">status: operational</a> · Mumbai, IST
     </p>
     <div class="rail" aria-hidden="true">
       {tagline.map((t, i) => (
@@ -71,4 +73,3 @@ const sectionComponents: Record<SectionId, typeof ManPage> = {
 <script>
   import '../scripts/toolchain';
 </script>
-

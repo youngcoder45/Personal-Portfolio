@@ -1,6 +1,7 @@
 ---
 import Section from '../Section.astro';
 import { identity, socials } from '../../lib/profile';
+import { directoryPages } from '../../data/extra';
 import type { PortfolioSection } from '../../data/sections';
 
 interface Props {
@@ -38,6 +39,17 @@ const { section } = Astro.props as Props;
     &gt;_ open for: systems &amp; embedded internships · FOSS collabs · “help i bricked my ESP32” –
     reach me via <a href={identity.issues} target="_blank" rel="noopener noreferrer">github issues</a> or the
     <a href="https://github.com/TheCodeVerseHub" target="_blank" rel="noopener noreferrer">CodeVerseHub</a> community.
-    Replies land in the inbox interrupt queue (usually &lt; 24h).
+    Replies land in the inbox interrupt queue (usually &lt; 24h — see <a href="/pings/">ping policy</a>).
   </p>
+
+  <div class="dir-strip" aria-label="site directory">
+    <div class="dir-strip-head">~/index · more pages</div>
+    <div class="dir-strip-links">
+      {directoryPages.map((d) => (
+        <a class="dir-chip" href={d.path} title={d.desc}>
+          <span class="nl">&gt;_</span> {d.label}
+        </a>
+      ))}
+    </div>
+  </div>
 </Section>

@@ -124,9 +124,11 @@ export type NavItem = {
 
 export const nav: NavItem[] = [
   { id: "about", label: "whoami", path: "/about/", kind: "route" },
-  { id: "toolchain", label: "toolchain", path: "/#toolchain", kind: "anchor" },
+  { id: "now", label: "now", path: "/now/", kind: "route" },
+  { id: "uses", label: "uses", path: "/uses/", kind: "route" },
   { id: "projects", label: "projects", path: "/projects/", kind: "route" },
   { id: "notes", label: "notes", path: "/notes/", kind: "route" },
+  { id: "hire", label: "hire", path: "/hire/", kind: "route" },
   { id: "contact", label: "contact", path: "/#contact", kind: "anchor" },
 ];
 
