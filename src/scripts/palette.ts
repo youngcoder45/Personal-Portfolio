@@ -264,7 +264,7 @@ export function initCommandPalette(): void {
     } else if (name === 'copy') {
       void navigator.clipboard?.writeText(window.location.href).catch(() => undefined);
     } else if (name === 'cycle-theme') {
-      const current = document.documentElement.dataset.theme ?? 'dark';
+      const current = document.documentElement.dataset.theme ?? 'paper';
       const idx = themes.findIndex((t) => t.id === current);
       const next = themes[(idx + 1) % themes.length];
       applyTheme(next.id);
