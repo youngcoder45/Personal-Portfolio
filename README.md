@@ -13,13 +13,13 @@ Terminal-flavoured personal website and digital garden for **Aditya Verma** (`yo
 - **Interactive Shell (`aditya-shell`):** Floating terminal dock supporting `help`, `whoami`, `neofetch`, `env`, `now`, `uses`, `hireme`, `pings`, `guestbook`, `status`, `snake`, `open <page>`, and POSIX-style commands.
 - **Command Palette (`Cmd+K` / `Ctrl+K`):** Fuzzy search across all pages, projects, field notes, social links, theme cycling, and easter eggs.
 - **Pages & Content:**
-  - `/` — Hero, `man aditya`, interactive toolchain, featured projects, recent notes, `/proc/aditya/environ`, GitHub activity, and contact directory
-  - `/about/` — Long-form `man(1)` datasheet, education, experience, and bookshelf
-  - `/now/` — Living snapshot of current builds, explorations, and reading
-  - `/uses/` — OS (`Arch Linux`, `Void / EclipseLinux`), `niri` Wayland setup, editors, and hardware (`ESP32`, `Arduino`, `Raspberry Pi`)
-  - `/projects/` & `/notes/` — Filterable MDX collections with syntax highlighting (`Shiki`) and RSS feed (`/rss.xml`)
-  - `/hire/` & `/pings/` — Collaboration offerings, downloadable résumé (`/resume.pdf`), and async ping policy
-  - `/guestbook/` & `/status/` — Local/GitHub terminal guestbook and live self-origin endpoint probes
+  - `/` - Hero, `man aditya`, interactive toolchain, featured projects, recent notes, `/proc/aditya/environ`, GitHub activity, and contact directory
+  - `/about/` - Long-form `man(1)` datasheet, education, experience, and bookshelf
+  - `/now/` - Living snapshot of current builds, explorations, and reading
+  - `/uses/` - OS (`Arch Linux`, `Void / EclipseLinux`), `niri` Wayland setup, editors, and hardware (`ESP32`, `Arduino`, `Raspberry Pi`)
+  - `/projects/` & `/notes/` - Filterable MDX collections with syntax highlighting (`Shiki`) and RSS feed (`/rss.xml`)
+  - `/hire/` & `/pings/` - Collaboration offerings, downloadable résumé (`/resume.pdf`), and async ping policy
+  - `/guestbook/` & `/status/` - Local/GitHub terminal guestbook and live self-origin endpoint probes
 - **88×31 Retro Badges & Snake:** Self-contained SVG web badges at the bottom of the page, including a playable `~/games/snake.tty` modal.
 
 ---
@@ -65,11 +65,11 @@ src/
 
 ## CI/CD & Deployment
 
-- **CI (`.github/workflows/ci.yml`):** Runs on every push and pull request to `main` — executes `astro check`, `astro build`, and `check:links` on Node 20.
+- **CI (`.github/workflows/ci.yml`):** Runs on every push and pull request to `main` - executes `astro check`, `astro build`, and `check:links` on Node 20.
 - **Hosting (Netlify):** Configured via [netlify.toml](netlify.toml) (`npm run build` → `dist/`), enforcing strict CSP headers (`default-src 'self'`), `X-Frame-Options: DENY`, and immutable caching on `/_astro/*` and `/fonts/*`.
 
 ---
 
 ## License
 
-MIT — see [LICENSE.txt](LICENSE.txt).
+MIT - see [LICENSE.txt](LICENSE.txt).
