@@ -2,7 +2,7 @@ export type SearchItem = {
   label: string;
   icon: string;
   href?: string;
-  action?: 'view-source' | 'copy' | 'open-rss' | 'cycle-theme';
+  action?: 'view-source' | 'copy' | 'open-rss' | 'cycle-theme' | 'play-snake' | 'open-terminal';
   /** extra haystack fields for fuzzy matching (stack, tags, category, ...) */
   keywords?: string[];
 };
@@ -28,6 +28,8 @@ export const SEARCH_GROUPS: SearchGroup[] = [
       { label: 'Guestbook', icon: 'dir', href: '/guestbook/', keywords: ['sign', 'messages'] },
       { label: 'Status · live telemetry', icon: 'terminal', href: '/status/', keywords: ['health', 'uptime', 'latency'] },
       { label: 'Environment · current rig', icon: 'dir', href: '/#environment' },
+      { label: 'GitHub Activity', icon: 'github', href: '/#github', keywords: ['repos', 'commits', 'stats'] },
+      { label: 'Download Résumé (PDF)', icon: 'file', href: '/resume.pdf', keywords: ['cv', 'pdf', 'resume'] },
       { label: 'Contact', icon: 'dir', href: '/#contact' },
       { label: 'RSS feed', icon: 'rss', href: '/rss.xml' },
     ],
@@ -35,6 +37,8 @@ export const SEARCH_GROUPS: SearchGroup[] = [
   {
     title: 'Actions',
     items: [
+      { label: 'Play Snake · hidden game', icon: 'terminal', action: 'play-snake', keywords: ['snake', 'game', 'arcade'] },
+      { label: 'Open Interactive Terminal', icon: 'terminal', action: 'open-terminal', keywords: ['shell', 'tty', 'cli'] },
       { label: 'View Source', icon: 'terminal', action: 'view-source' },
       { label: 'Copy page URL', icon: 'copy', action: 'copy' },
       { label: 'Open RSS feed', icon: 'rss', href: '/rss.xml' },

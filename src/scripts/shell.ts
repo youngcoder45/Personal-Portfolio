@@ -6,6 +6,7 @@
  */
 import { identity, neofetch, rig, socials, tagline } from '../lib/profile';
 import { skillGroups } from '../data/skills';
+import { hireOfferings, nowData, pingRules, usesCategories } from '../data/extra';
 import { linuxHelp, runLinux } from './linux';
 
 type Row = { text: string; cls?: string; href?: string; title?: string };
@@ -112,10 +113,12 @@ const helpCmd: Cmd = () => [
   { text: '  env           current rig', cls: 'dim' },
   { text: '  now           what i am doing right now', cls: 'dim' },
   { text: '  uses          hardware, OS, editors & stack', cls: 'dim' },
-  { text: '  hire          availability, services & résumé', cls: 'dim' },
+  { text: '  hireme        availability, services & résumé', cls: 'dim' },
   { text: '  pings         ping policy & response SLA', cls: 'dim' },
   { text: '  guestbook     terminal guestbook', cls: 'dim' },
   { text: '  status        live site probes & telemetry', cls: 'dim' },
+  { text: '  snake         play hidden snake game', cls: 'dim' },
+  { text: '  open <page>   navigate (about, now, uses, projects, notes, hire, pings, guestbook, status, rss, resume)', cls: 'dim' },
   { text: '  contact       find me elsewhere', cls: 'dim' },
   { text: '  date   echo   arch', cls: 'dim' },
   { text: '  clear         wipe the screen', cls: 'dim' },
@@ -195,6 +198,77 @@ const contactCmd: Cmd = () => {
   return rows;
 };
 
+const PAGE_ROUTES: Record<string, string> = {
+  home: '/',
+  about: '/about/',
+  whoami: '/about/',
+  now: '/now/',
+  uses: '/uses/',
+  projects: '/projects/',
+  notes: '/notes/',
+  hire: '/hire/',
+  hireme: '/hire/',
+  pings: '/pings/',
+  nohello: '/pings/',
+  guestbook: '/guestbook/',
+  status: '/status/',
+  rss: '/rss.xml',
+  resume: '/resume.pdf',
+  cv: '/resume.pdf',
+  toolchain: '/#toolchain',
+  environment: '/#environment',
+  activity: '/#github',
+  contact: '/#contact',
+};
+
+const openCmd: Cmd = (args) => {
+  const target = (args[0] ?? '').toLowerCase().replace(/^\/+|\/+$/g, '');
+  if (!target) {
+    return [
+      { cls: 'dim', text: 'usage: open <page>  (available: ' + Object.keys(PAGE_ROUTES).join(', ') + ')' },
+    ];
+  }
+  const dest = PAGE_ROUTES[target];
+  if (!dest) {
+    return [
+      { cls: 'err', text: `open: unknown route '${target}'` },
+      { cls: 'dim', text: 'try: ' + Object.keys(PAGE_ROUTES).join(', ') },
+    ];
+  }
+  window.location.assign(dest);
+  return [{ text: `navigating to ${dest} ...`, cls: 'ok' }];
+};
+
+const nowCmd: Cmd = () => [
+  { text: `now (${nowData.updated}) · ${nowData.location}`, cls: 'lbl' },
+  nowData.headline,
+  ...nowData.focus.slice(0, 3).map((f) => ({ text: `  ${f.label.padEnd(14)} ${f.value}`, cls: 'dim' })),
+  { text: '→ open /now/ for full snapshot', href: '/now/' },
+];
+
+const usesCmd: Cmd = () => [
+  { text: 'rig & software stack:', cls: 'lbl' },
+  ...usesCategories.map((c) => ({
+    text: `  ${c.title.padEnd(20)} ${c.items.map((i) => i.name).join(' · ')}`,
+    cls: 'dim',
+  })),
+  { text: '→ open /uses/ for full inventory', href: '/uses/' },
+];
+
+const hireCmd: Cmd = () => [
+  { text: 'open for systems, embedded & backend collaborations (IST · <24h reply)', cls: 'lbl' },
+  ...hireOfferings.map((o) => ({ text: `  ${o.title.padEnd(28)} ${o.stack}`, cls: 'dim' })),
+  { text: `  email     ${identity.email}`, href: `mailto:${identity.email}` },
+  { text: '  résumé    /resume.pdf', href: '/resume.pdf' },
+  { text: '→ open /hire/ for details', href: '/hire/' },
+];
+
+const pingsCmd: Cmd = () => [
+  { text: 'ping policy (async interrupt queue):', cls: 'lbl' },
+  ...pingRules.map((r) => ({ text: `  • ${r.title}`, cls: 'dim' })),
+  { text: '→ open /pings/ for full policy', href: '/pings/' },
+];
+
 const dateCmd: Cmd = () => [new Date().toString()];
 
 function run(cmd: string, args: string[]): { rows: CmdOut; cls?: string } | null {
@@ -225,22 +299,33 @@ function run(cmd: string, args: string[]): { rows: CmdOut; cls?: string } | null
     case 'social':
     case 'matrix':
       return { rows: contactCmd(args) };
+    case 'home':
+      return { rows: [{ text: 'open / → home', href: '/' }] };
     case 'now':
-      return { rows: [{ text: 'open /now/ → current focus, builds & reading', href: '/now/' }] };
+      return { rows: nowCmd(args) };
     case 'uses':
-      return { rows: [{ text: 'open /uses/ → Arch, niri, kitty, ESP32 & toolchain', href: '/uses/' }] };
+      return { rows: usesCmd(args) };
     case 'resume':
     case 'cv':
       return { rows: [{ text: 'download /resume.pdf → Aditya Verma résumé', href: '/resume.pdf' }] };
     case 'hire':
-      return { rows: [{ text: 'open /hire/ → systems, embedded & backend collaborations', href: '/hire/' }] };
+    case 'hireme':
+      return { rows: hireCmd(args) };
     case 'pings':
     case 'nohello':
-      return { rows: [{ text: 'open /pings/ → interrupt queue & ping policy', href: '/pings/' }] };
+      return { rows: pingsCmd(args) };
     case 'guestbook':
       return { rows: [{ text: 'open /guestbook/ → leave a note in the terminal guestbook', href: '/guestbook/' }] };
     case 'status':
       return { rows: [{ text: 'open /status/ → live self-origin probes & build telemetry', href: '/status/' }] };
+    case 'rss':
+      return { rows: [{ text: 'open /rss.xml → RSS 2.0 feed', href: '/rss.xml' }] };
+    case 'open':
+      return { rows: openCmd(args) };
+    case 'snake':
+    case 'play-snake':
+      window.dispatchEvent(new CustomEvent('aditya:open-snake'));
+      return { rows: [{ text: 'launching ~/games/snake.tty ... (use arrows/WASD)', cls: 'ok' }] };
     case 'date':
       return { rows: dateCmd(args) };
     case 'echo':

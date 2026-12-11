@@ -172,12 +172,14 @@
       </svg>
     </a>
 
-    <!-- status: 200 -->
-    <a class="b88-wrap" href="/status/" aria-label="Live site status" title="Live self-origin site probes">
+    <!-- kde -->
+    <a class="b88-wrap" href="https://kde.org/" target="_blank" rel="noopener noreferrer" aria-label="KDE Community" title="KDE Plasma & FOSS">
       <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#0b140f" stroke="#22c55e"></rect>
-        <text x="44" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="8.5" font-weight="700" fill="#4ade80">status: 200</text>
-        <text x="44" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7" fill="#8b93a1">live probes</text>
+        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#0d1824" stroke="#1d99f3"></rect>
+        <circle cx="14" cy="15.5" r="5.5" fill="none" stroke="#1d99f3" stroke-width="1.3"></circle>
+        <text x="14" y="18.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="8.5" font-weight="700" fill="#1d99f3">K</text>
+        <text x="53" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="9" font-weight="700" fill="#e0f2fe">kde</text>
+        <text x="53" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7" fill="#38bdf8">plasma + qt</text>
       </svg>
     </a>
 
@@ -316,6 +318,7 @@
     }
 
     openBtn.addEventListener('click', openSnake);
+    window.addEventListener('aditya:open-snake', openSnake);
     closeBtn?.addEventListener('click', closeSnake);
     restartBtn?.addEventListener('click', resetGame);
     modal.addEventListener('click', function (e) {

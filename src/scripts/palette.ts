@@ -268,6 +268,10 @@ export function initCommandPalette(): void {
       const idx = themes.findIndex((t) => t.id === current);
       const next = themes[(idx + 1) % themes.length];
       applyTheme(next.id);
+    } else if (name === 'play-snake') {
+      window.dispatchEvent(new CustomEvent('aditya:open-snake'));
+    } else if (name === 'open-terminal') {
+      document.getElementById('termToggle')?.click();
     }
   }
 
