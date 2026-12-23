@@ -1,6 +1,24 @@
 {
   "bookmarks": [
     {
+      "id": "antiwebslop",
+      "title": "Anti Web Slop",
+      "url": "https://antiwebslop.com/en",
+      "domain": "antiwebslop.com",
+      "note": "A bookmark for more distinctive web design.",
+      "tags": ["web", "design", "inspiration"],
+      "date": "2026-12-24"
+    },
+    {
+      "id": "artcraft-apps",
+      "title": "ArtCraft Apps",
+      "url": "https://getartcraft.com/apps",
+      "domain": "getartcraft.com",
+      "note": "Open-source creative apps built in Rust, covering image editing, illustration, audio, video and more.",
+      "tags": ["rust", "foss", "creative"],
+      "date": "2026-12-24"
+    },
+    {
       "id": "splitmysong",
       "title": "SplitMySong",
       "url": "https://www.splitmysong.com/",
