@@ -17,6 +17,7 @@
  *   with a "curated" label.
  */
 import { identity } from './profile';
+import snapshot from '../data/github.json';
 
 export type CalDay = { date: string; count: number; level: number };
 
@@ -28,6 +29,15 @@ export type ContributionCalendar = {
   end: string;
 };
 
+export type NewRepo = {
+  date: string;
+  name: string;
+  stars: number;
+  url?: string;
+  description?: string;
+  language?: string;
+};
+
 export type GitHubData = {
   fetchedAt: string;
   source: 'token' | 'public';
@@ -35,7 +45,49 @@ export type GitHubData = {
   /** Star counts keyed by `owner/repo`. */
   repoStars: Record<string, number>;
   calendar: ContributionCalendar | null;
+  /** Newest public repos, used for the small repo strip under the grid. */
+  newRepos?: NewRepo[];
 };
+
+type SnapshotShape = {
+  fetchedAt: string;
+  profile?: { publicRepos?: number };
+  totalContributions?: number;
+  calendar?: ContributionCalendar | null;
+  newRepos?: NewRepo[];
+  repoStars?: Record<string, number>;
+};
+
+const BUNDLED = snapshot as unknown as SnapshotShape;
+
+/** Local snapshot checked into src/data/github.json. Keeps the grid and repo
+ * stars alive when a build has no token and no network. */
+function bundledData(): GitHubData | null {
+  if (!BUNDLED.calendar) return null;
+  return {
+    fetchedAt: BUNDLED.fetchedAt,
+    source: 'public',
+    publicRepos:
+      typeof BUNDLED.profile?.publicRepos === 'number' ? BUNDLED.profile.publicRepos : null,
+    repoStars: BUNDLED.repoStars ?? {},
+    calendar: BUNDLED.calendar,
+    newRepos: BUNDLED.newRepos ?? [],
+  };
+}
+
+/** Merge live data over the bundled snapshot, filling gaps only. */
+function withBundled(data: GitHubData | null): GitHubData | null {
+  const bundled = bundledData();
+  if (!bundled) return data;
+  if (!data) return bundled;
+  return {
+    ...data,
+    publicRepos: data.publicRepos ?? bundled.publicRepos,
+    repoStars: { ...bundled.repoStars, ...data.repoStars },
+    calendar: data.calendar ?? bundled.calendar,
+    newRepos: data.newRepos?.length ? data.newRepos : bundled.newRepos,
+  };
+}
 
 const OWNER = identity.handle; // 'youngcoder45'
 const ORGS = ['TheCodeVerseHub'];
@@ -226,7 +278,7 @@ let memo: Promise<GitHubData | null> | null = null;
 
 async function load(): Promise<GitHubData | null> {
   const cached = await readCache();
-  if (cached && Date.now() - Date.parse(cached.fetchedAt) < CACHE_TTL_MS) return cached;
+  if (cached && Date.now() - Date.parse(cached.fetchedAt) < CACHE_TTL_MS) return withBundled(cached);
 
   const authToken = token();
   try {
@@ -235,13 +287,15 @@ async function load(): Promise<GitHubData | null> {
       fetchPublicRepos(authToken),
       fetchCalendar(authToken),
     ]);
-    const data: GitHubData = {
+    const base: GitHubData = {
       fetchedAt: new Date().toISOString(),
       source: authToken ? 'token' : 'public',
       publicRepos,
       repoStars,
       calendar,
+      newRepos: bundledData()?.newRepos,
     };
+    const data = withBundled(base) ?? base;
     await writeCache(data);
     console.log(
       `[github] fetched ${Object.keys(repoStars).length} repo star counts via ${authToken ? 'token' : 'anonymous'} API; calendar: ${calendar ? 'ok' : 'unavailable'}`,
@@ -251,7 +305,7 @@ async function load(): Promise<GitHubData | null> {
     console.warn(
       `[github] fetch failed (${err instanceof Error ? err.message : String(err)}); using ${cached ? 'stale cache' : 'authored fallbacks'}`,
     );
-    return cached ?? null;
+    return withBundled(cached);
   }
 }
 

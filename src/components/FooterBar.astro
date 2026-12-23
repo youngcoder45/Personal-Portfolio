@@ -38,6 +38,11 @@ const asOf = stars.live ? fetchedOn(gh) : 'November 2026';
         <span class="box amber">IST</span>
         <span id="ubarClock" class="clock">--:--:--</span>
       </span>
+      <span class="u sponsor">
+        <a href="/sponsor/" title="Sponsor my open-source work via UPI — 100 rupees per month">
+          <span class="box sponsor-box" aria-hidden="true">♥</span> be a sponsor
+        </a>
+      </span>
     </div>
   </div>
   <script is:inline>
@@ -62,3 +67,17 @@ const asOf = stars.live ? fetchedOn(gh) : 'November 2026';
     })();
   </script>
 </footer>
+
+<style>
+  .ubar .u.sponsor a {
+    color: var(--amber);
+    font-weight: 600;
+  }
+  .ubar .u.sponsor a:hover {
+    color: var(--fg-strong);
+  }
+  .ubar .u .box.sponsor-box {
+    color: var(--amber);
+    border-color: color-mix(in srgb, var(--amber) 45%, var(--border));
+  }
+</style>

@@ -1,8 +1,35 @@
 ---
 import { books } from '../data/books';
+
+const asset = (p?: string) => (!p ? '' : p.startsWith('http') || p.startsWith('/') ? p : `/${p}`);
+const textOn = (hex?: string) => {
+  if (!hex) return '#f4f1ea';
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex);
+  if (!m) return '#f4f1ea';
+  const n = parseInt(m[1], 16);
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return lum > 0.6 ? '#12151a' : '#f4f1ea';
+};
+const first = books[0];
+const payload = books.map((b) => ({
+  id: b.id,
+  title: b.title,
+  author: b.author,
+  year: b.year,
+  category: b.category,
+  tag: b.tag,
+  note: b.note,
+  color: b.color ?? '#888888',
+  spineColor: b.spineColor ?? '#333333',
+  cover: asset(b.cover),
+  status: b.status ?? 'read',
+}));
 ---
 
-<div class="shelf">
+<div class="shelf win">
   <div class="win-bar">
     <span class="dot r" aria-hidden="true"></span>
     <span class="dot a" aria-hidden="true"></span>
@@ -13,208 +40,320 @@ import { books } from '../data/books';
 
   <div class="shelf-body">
     <p class="shelf-note">
-      <span aria-hidden="true">＄</span> <code>cat ~/reading/shelf.tsv</code> · physical & digital volumes revisited often.
-      Curated reading list - no algorithmic ratings or vanity metrics.
+      <span aria-hidden="true">＄</span> <code>cat ~/reading/shelf.tsv</code> · physical &amp; digital volumes revisited often.
+      Spine colours and covers come from the real editions. Click a spine to open it.
     </p>
 
-    <ul class="shelf-grid">
+    <ul class="bs-row" data-bs-row>
       {
         books.map((book, idx) => (
-          <li class="book-card" tabindex="0">
-            <div class="book-spine" aria-hidden="true">
-              <span class="book-spine-line" />
-            </div>
-            <div class="book-content">
-              <header class="book-header">
-                <span class="book-vol">vol.{String(idx + 1).padStart(2, '0')}</span>
-                <span class="book-tag">{book.tag}</span>
-                <span class="book-year">{book.year}</span>
-              </header>
-
-              <h3 class="book-title">{book.title}</h3>
-              <p class="book-author">by <span>{book.author}</span></p>
-              <p class="book-note">{book.note}</p>
-
-              <footer class="book-footer" aria-hidden="true">
-                <span class="book-cat">{book.category}</span>
-                <span class="book-format">shelf // permanent</span>
-              </footer>
-            </div>
+          <li class="bs-item">
+            <button
+              class="bs-spine"
+              type="button"
+              data-bs-index={idx}
+              aria-expanded={idx === 0 ? 'true' : 'false'}
+              aria-label={`Open ${book.title} by ${book.author}`}
+              style={`--spine:${book.spineColor ?? '#333333'};--spine-fg:${textOn(book.spineColor)};--bcol:${book.color ?? 'var(--accent)'}`}
+            >
+              {book.cover && <img class="bs-thumb" src={asset(book.cover)} alt="" loading="lazy" />}
+              <span class="bs-spine-vol">vol.{String(idx + 1).padStart(2, '0')}</span>
+              <span class="bs-spine-title">{book.title}</span>
+              <span class="bs-spine-author">{book.author}</span>
+            </button>
           </li>
         ))
       }
     </ul>
+
+    <article class="bs-detail" data-bs-detail aria-live="polite">
+      {
+        first && (
+          <>
+            <div class="bs-cover">
+              {first.cover && (
+                <img src={asset(first.cover)} alt={`${first.title} cover`} loading="lazy" data-bs-cover />
+              )}
+            </div>
+            <div class="bs-info">
+              <div class="bs-meta">
+                <span class="bs-tag" data-bs-tag>{first.tag}</span>
+                <span data-bs-year>{first.year}</span>
+                <span data-bs-cat>{first.category}</span>
+              </div>
+              <h3 data-bs-title>{first.title}</h3>
+              <p class="bs-author">by <span data-bs-author>{first.author}</span></p>
+              <p class="bs-note" data-bs-note>{first.note}</p>
+            </div>
+          </>
+        )
+      }
+    </article>
   </div>
 </div>
 
+<script type="application/json" id="bs-data" set:html={JSON.stringify(payload)} />
+
+<script>
+  const row = document.querySelector<HTMLElement>('[data-bs-row]');
+  const dataEl = document.getElementById('bs-data');
+  const detail = document.querySelector<HTMLElement>('[data-bs-detail]');
+  if (row && dataEl && detail) {
+    type Item = {
+      id: string;
+      title: string;
+      author: string;
+      year: number;
+      category: string;
+      tag: string;
+      note: string;
+      color: string;
+      spineColor: string;
+      cover: string;
+      status: string;
+    };
+    let list: Item[] = [];
+    try {
+      list = JSON.parse(dataEl.textContent || '[]') as Item[];
+    } catch {
+      list = [];
+    }
+    const spell = detail.children;
+    const cover = detail.querySelector<HTMLImageElement>('[data-bs-cover]');
+    const title = detail.querySelector<HTMLElement>('[data-bs-title]');
+    const author = detail.querySelector<HTMLElement>('[data-bs-author]');
+    const note = detail.querySelector<HTMLElement>('[data-bs-note]');
+    const tag = detail.querySelector<HTMLElement>('[data-bs-tag]');
+    const year = detail.querySelector<HTMLElement>('[data-bs-year]');
+    const cat = detail.querySelector<HTMLElement>('[data-bs-cat]');
+    const buttons = Array.from(row.querySelectorAll<HTMLButtonElement>('[data-bs-index]'));
+    const open = (idx: number) => {
+      const book = list[idx];
+      if (!book) return;
+      buttons.forEach((b, i) => b.setAttribute('aria-expanded', i === idx ? 'true' : 'false'));
+      if (cover) {
+        if (book.cover) {
+          cover.src = book.cover;
+          cover.alt = `${book.title} cover`;
+          cover.hidden = false;
+        } else {
+          cover.hidden = true;
+        }
+      }
+      if (title) title.textContent = book.title;
+      if (author) author.textContent = book.author;
+      if (note) note.textContent = book.note;
+      if (tag) tag.textContent = book.tag;
+      if (year) year.textContent = String(book.year);
+      if (cat) cat.textContent = book.category;
+      const coverBox = detail.querySelector<HTMLElement>('.bs-cover');
+      if (coverBox) coverBox.style.setProperty('--bcol', book.color);
+      detail.style.setProperty('--bcol', book.color);
+      detail.animate?.(
+        [
+          { opacity: 0.35, transform: 'translateY(4px)' },
+          { opacity: 1, transform: 'translateY(0)' },
+        ],
+        { duration: 180, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+      );
+      void spell;
+    };
+    buttons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => open(idx));
+    });
+  }
+</script>
+
 <style>
   .shelf {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--bg-1);
-    overflow: hidden;
     margin-top: 0.5rem;
   }
-
   .shelf-body {
     padding: 1.1rem;
   }
-
   .shelf-note {
     color: var(--fg-dim);
     font-size: 0.82rem;
     margin: 0 0 1.1rem;
     line-height: 1.5;
   }
-
   .shelf-note code {
     color: var(--accent);
   }
-
-  .shelf-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 1rem;
+  .bs-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.55rem;
     list-style: none;
-    margin: 0;
-    padding: 0;
+    margin: 0 0 1rem;
+    padding: 0.7rem 0.4rem 0.8rem;
+    overflow-x: auto;
+    border-bottom: 2px solid var(--border-hi);
+    background: repeating-linear-gradient(180deg, transparent 0 26px, color-mix(in srgb, var(--border) 30%, transparent) 26px 27px);
   }
-
-  .book-card {
-    display: flex;
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+  .bs-item {
+    flex: 0 0 auto;
+  }
+  .bs-spine {
     position: relative;
-    overflow: hidden;
-    transition: border-color var(--transition), transform var(--transition);
-  }
-
-  .book-card:hover,
-  .book-card:focus-visible {
-    border-color: var(--accent);
-    outline: none;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .book-card:hover {
-      transform: translateY(-2px);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .book-card:hover {
-      transform: none;
-    }
-  }
-
-  .book-spine {
-    width: 0.45rem;
-    background: var(--bg-3);
-    border-right: 1px solid var(--border);
-    flex-shrink: 0;
-    display: flex;
-    align-items: stretch;
-  }
-
-  .book-spine-line {
-    width: 100%;
-    background: var(--accent);
-    opacity: 0.55;
-    transition: opacity var(--transition);
-  }
-
-  .book-card:hover .book-spine-line,
-  .book-card:focus-visible .book-spine-line {
-    opacity: 1;
-  }
-
-  .book-content {
-    flex: 1;
-    padding: 0.95rem 1.05rem;
     display: flex;
     flex-direction: column;
-    min-width: 0;
-  }
-
-  .book-header {
-    display: flex;
     align-items: center;
-    gap: 0.6rem;
-    font-size: 0.72rem;
-    color: var(--fg-dim);
-    margin-bottom: 0.45rem;
+    justify-content: space-between;
+    gap: 0.4rem;
+    width: 54px;
+    height: 205px;
+    padding: 0.55rem 0.2rem;
+    border: 1px solid color-mix(in srgb, var(--spine) 60%, #000);
+    border-radius: 2px 2px 1px 1px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent 28%, rgba(255, 255, 255, 0.12) 55%, rgba(0, 0, 0, 0.34)), var(--spine);
+    color: var(--spine-fg);
+    cursor: pointer;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.28);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
   }
-
-  .book-vol {
+  .bs-thumb {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.22;
+    mix-blend-mode: luminosity;
+    pointer-events: none;
+  }
+  .bs-spine > span {
+    position: relative;
+    z-index: 1;
+  }
+  .bs-spine-vol {
     font-family: var(--font-body);
-    color: var(--accent);
-    letter-spacing: 0.05em;
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+    opacity: 0.8;
   }
-
-  .book-tag {
-    background: var(--bg-3);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 0.05rem 0.4rem;
-    color: var(--green);
-    font-size: 0.68rem;
+  .bs-spine-title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.78rem;
+    line-height: 1.15;
+    max-height: 118px;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
-
-  .book-year {
-    margin-left: auto;
-    font-variant-numeric: tabular-nums;
+  .bs-spine-author {
+    font-family: var(--font-body);
+    font-size: 0.52rem;
+    letter-spacing: 0.03em;
+    opacity: 0.85;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
-
-  .book-title {
-    margin: 0 0 0.2rem;
-    font-size: 1.02rem;
+  .bs-spine:hover,
+  .bs-spine:focus-visible {
+    transform: translateY(-6px);
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 12px 22px rgba(0, 0, 0, 0.38);
+  }
+  .bs-spine[aria-expanded='true'] {
+    transform: translateY(-9px);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent), 0 12px 22px rgba(0, 0, 0, 0.38);
+  }
+  .bs-detail {
+    --bcol: var(--accent);
+    display: grid;
+    grid-template-columns: 128px 1fr;
+    gap: 1.2rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--bcol);
+    border-radius: var(--radius);
+    background: var(--bg-2);
+  }
+  .bs-cover {
+    width: 128px;
+    aspect-ratio: 3 / 4.2;
+    border-radius: 2px;
+    background: var(--bg-3);
+    overflow: hidden;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  }
+  .bs-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .bs-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    color: var(--fg-dim);
+    margin-bottom: 0.4rem;
+  }
+  .bs-tag {
+    color: var(--green);
+    border: 1px solid var(--border);
+    background: var(--bg-3);
+    border-radius: var(--radius);
+    padding: 0.05rem 0.4rem;
+  }
+  .bs-info h3 {
+    margin: 0 0 0.15rem;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
     color: var(--fg-strong);
-    font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.3;
   }
-
-  .book-author {
-    margin: 0 0 0.55rem;
+  .bs-author {
+    margin: 0 0 0.6rem;
     font-size: 0.8rem;
     color: var(--fg-dim);
   }
-
-  .book-author span {
+  .bs-author span {
     color: var(--fg);
   }
-
-  .book-note {
-    margin: 0 0 0.85rem;
-    font-size: 0.82rem;
-    line-height: 1.5;
+  .bs-note {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.55;
     color: var(--fg);
-    flex: 1;
   }
-
-  .book-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px dashed var(--border);
-    padding-top: 0.5rem;
-    font-size: 0.68rem;
-    color: var(--fg-dim);
+  @media (max-width: 540px) {
+    .bs-detail {
+      grid-template-columns: 84px 1fr;
+      gap: 0.85rem;
+    }
+    .bs-cover {
+      width: 84px;
+    }
+    .bs-spine {
+      width: 46px;
+      height: 178px;
+    }
+    .bs-spine-title {
+      max-height: 96px;
+      font-size: 0.7rem;
+    }
   }
-
-  .book-cat {
-    color: var(--fg-dim);
-  }
-
-  .book-format {
-    font-family: var(--font-body);
-    color: var(--fg-faint);
-  }
-
-  @media (max-width: 480px) {
-    .shelf-grid {
-      grid-template-columns: 1fr;
+  @media (prefers-reduced-motion: reduce) {
+    .bs-spine,
+    .bs-spine:hover,
+    .bs-spine[aria-expanded='true'] {
+      transform: none;
+      transition: none;
     }
   }
 </style>

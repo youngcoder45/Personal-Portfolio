@@ -132,6 +132,9 @@ export const directoryPages = [
   { label: '~/uses', path: '/uses/', desc: 'OS, niri Wayland rice, editors, and hardware boards' },
   { label: '~/hire', path: '/hire/', desc: 'Systems, embedded, and backend collaborations + résumé' },
   { label: '~/pings', path: '/pings/', desc: 'Ping policy — how to reach me & get a fast reply' },
+  { label: '~/bookmarks', path: '/bookmarks/', desc: 'Tools and sites I keep coming back to, with tags' },
+  { label: '~/components', path: '/components/', desc: 'Interactive widgets used on this site + 21st.dev picks' },
+  { label: '~/sponsor', path: '/sponsor/', desc: 'Sponsor my open-source work — 100 rupees per month via UPI' },
   { label: '~/guestbook', path: '/guestbook/', desc: 'Old-web terminal guestbook & community sign-in' },
   { label: '~/status', path: '/status/', desc: 'Live client-side site & telemetry diagnostics' },
 ] as const;

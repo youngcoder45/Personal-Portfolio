@@ -1,0 +1,40 @@
+{
+  "bookmarks": [
+    {
+      "id": "splitmysong",
+      "title": "SplitMySong",
+      "url": "https://www.splitmysong.com/",
+      "domain": "splitmysong.com",
+      "note": "AI stem separator. Split any song into drums, vocals, bass, guitar, piano and more, then mix the parts in the browser.",
+      "tags": ["audio", "ai", "music"],
+      "date": "2026-12-23"
+    },
+    {
+      "id": "things-workshop",
+      "title": "Things Workshop",
+      "url": "https://www.things-workshop.com/explore/",
+      "domain": "things-workshop.com",
+      "note": "Pick a machine and look inside. Interactive 3D models of engines, gears, turbines and other machines, with sources.",
+      "tags": ["3d", "learning", "engineering"],
+      "date": "2026-12-23"
+    },
+    {
+      "id": "learn-arduino",
+      "title": "Learn Arduino",
+      "url": "https://learn-arduino-red.vercel.app/",
+      "domain": "learn-arduino-red.vercel.app",
+      "note": "Interactive 3D Arduino lessons for beginners. Wire LEDs, buttons, sensors and motors, run code, and watch it work.",
+      "tags": ["arduino", "embedded", "learning"],
+      "date": "2026-12-23"
+    },
+    {
+      "id": "animejs",
+      "title": "Anime.js",
+      "url": "https://animejs.com/",
+      "domain": "animejs.com",
+      "note": "Fast, lightweight JavaScript animation engine for web interfaces and motion experiments.",
+      "tags": ["javascript", "animation", "library"],
+      "date": "2026-12-23"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+---
+import Layout from '../components/Layout.astro';
+import Section from '../components/Section.astro';
+import Bookmarks from '../components/Bookmarks.astro';
+import { identity } from '../lib/profile';
+import data from '../data/bookmarks.json';
+
+const count = data.bookmarks.length;
+---
+
+<Layout
+  path="/bookmarks/"
+  title="Bookmarks · Aditya Verma"
+  description="Tools, references and sites Aditya Verma keeps coming back to: audio, embedded hardware, 3D learning and web animation."
+>
+  <nav class="crumb" aria-label="breadcrumb">
+    <a href="/">~</a>
+    <span>/</span>
+    <span class="cw">bookmarks</span>
+  </nav>
+
+  <h1 class="sr-only">Bookmarks · {identity.name}</h1>
+
+  <Section index="01" title="bookmarks" path="~/.config/aditya/bookmarks.json">
+    <div class="win">
+      <div class="win-bar">
+        <span class="dot r" aria-hidden="true"></span>
+        <span class="dot a" aria-hidden="true"></span>
+        <span class="dot g" aria-hidden="true"></span>
+        <span class="title">~/bookmarks</span>
+        <span class="meta">{count} saved links</span>
+      </div>
+      <div class="win-body">
+        <p class="lead-line">
+          Tools and sites I keep coming back to. Filter by tag, or open any card in a new tab.
+        </p>
+        <Bookmarks filterable />
+      </div>
+    </div>
+  </Section>
+</Layout>

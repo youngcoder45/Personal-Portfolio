@@ -1,0 +1,150 @@
+---
+import data from '../data/certifications.json';
+
+const certs = data.certifications;
+const monthYear = (value: string) => {
+  const m = /^(\d{4})-(\d{2})/.exec(value);
+  if (!m) return value;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, 1));
+  return d.toLocaleString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+};
+const initials = (issuer: string) =>
+  issuer
+    .replace(/[^a-zA-Z ]/g, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? '')
+    .join('');
+---
+
+<ul class="cert-grid">
+  {
+    certs.map((c) => (
+      <li>
+        <article class="cert-card">
+          <span class="cert-icon" aria-hidden="true">{initials(c.issuer)}</span>
+          <div class="cert-head">
+            <h3 class="cert-title">{c.title}</h3>
+            <p class="cert-issuer">{c.issuer}</p>
+          </div>
+          <dl class="cert-meta">
+            <div>
+              <dt>issued</dt>
+              <dd>{monthYear(c.date)}</dd>
+            </div>
+            {c.credentialId && (
+              <div>
+                <dt>credential</dt>
+                <dd class="cert-id">{c.credentialId}</dd>
+              </div>
+            )}
+          </dl>
+          {c.url ? (
+            <a class="cert-link" href={c.url} target="_blank" rel="noopener noreferrer">
+              verify credential <span aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            <span class="cert-link cert-link-off">no public link</span>
+          )}
+        </article>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .cert-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 0.8rem;
+  }
+  .cert-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    height: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-2);
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .cert-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .cert-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border-hi);
+    border-radius: var(--radius);
+    background: var(--bg-3);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .cert-title {
+    margin: 0 0 0.15rem;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--fg-strong);
+  }
+  .cert-issuer {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--accent);
+  }
+  .cert-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+  }
+  .cert-meta dt {
+    color: var(--fg-faint);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.6rem;
+  }
+  .cert-meta dd {
+    margin: 0;
+    color: var(--fg-dim);
+  }
+  .cert-id {
+    font-family: var(--font-mono);
+    word-break: break-all;
+  }
+  .cert-link {
+    margin-top: auto;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--fg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--border-hi);
+  }
+  .cert-link:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+  .cert-link-off {
+    color: var(--fg-faint);
+    text-decoration: none;
+    cursor: default;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cert-card:hover {
+      transform: none;
+    }
+  }
+</style>

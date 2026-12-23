@@ -1,0 +1,209 @@
+---
+import data from '../data/bookmarks.json';
+
+interface Props {
+  limit?: number;
+  filterable?: boolean;
+}
+
+const { limit, filterable = false } = Astro.props as Props;
+const all = data.bookmarks;
+const list = typeof limit === 'number' ? all.slice(0, limit) : all;
+const tags = Array.from(new Set(all.flatMap((b) => b.tags)));
+const hue = (s: string) => [...s].reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
+---
+
+{
+  filterable && (
+    <div class="bm-filters" role="group" aria-label="Filter bookmarks by tag">
+      <button class="bm-filter is-on" type="button" data-bm-filter="all">all</button>
+      {tags.map((t) => (
+        <button class="bm-filter" type="button" data-bm-filter={t}>{t}</button>
+      ))}
+    </div>
+  )
+}
+
+<ul class="bm-grid" data-bm-grid>
+  {
+    list.map((b) => (
+      <li>
+        <a
+          class="bm-card"
+          href={b.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-bm-tags={b.tags.join(' ')}
+        >
+          <span class="bm-icon" aria-hidden="true" style={`--bm-h:${hue(b.domain)}`}>
+            {b.title.slice(0, 2).toUpperCase()}
+          </span>
+          <span class="bm-body">
+            <span class="bm-top">
+              <span class="bm-title">{b.title}</span>
+              <span class="bm-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="bm-domain">{b.domain}</span>
+            <span class="bm-note">{b.note}</span>
+            <span class="bm-tags">
+              {b.tags.map((t) => (
+                <span class="bm-tag">#{t}</span>
+              ))}
+            </span>
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+{
+  filterable && (
+    <script is:inline>
+      (function () {
+        var filters = document.querySelectorAll('[data-bm-filter]');
+        var grid = document.querySelector('[data-bm-grid]');
+        if (!filters.length || !grid) return;
+        filters.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var tag = btn.getAttribute('data-bm-filter');
+            filters.forEach(function (b) {
+              b.classList.toggle('is-on', b === btn);
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+            grid.querySelectorAll('[data-bm-tags]').forEach(function (card) {
+              var list = (card.getAttribute('data-bm-tags') || '').split(' ');
+              card.parentElement.hidden = !(tag === 'all' || list.indexOf(tag) !== -1);
+            });
+          });
+        });
+      })();
+    </script>
+  )
+}
+
+<style>
+  .bm-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.9rem;
+  }
+  .bm-filter {
+    padding: 0.22rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-2);
+    color: var(--fg-dim);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), color var(--transition-fast);
+  }
+  .bm-filter:hover,
+  .bm-filter.is-on {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .bm-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 0.8rem;
+  }
+  .bm-card {
+    display: flex;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-2);
+    color: var(--fg);
+    text-decoration: none;
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  }
+  .bm-card:hover,
+  .bm-card:focus-visible {
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+    outline: none;
+    transform: translateY(-2px);
+  }
+  .bm-icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid color-mix(in srgb, hsl(var(--bm-h) 65% 60%) 55%, var(--border));
+    border-radius: var(--radius);
+    background: color-mix(in srgb, hsl(var(--bm-h) 65% 50%) 16%, var(--bg-3));
+    color: hsl(var(--bm-h) 75% 68%);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .bm-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 0.15rem;
+  }
+  .bm-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .bm-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--fg-strong);
+    line-height: 1.3;
+  }
+  .bm-arrow {
+    color: var(--fg-faint);
+    font-size: 0.8rem;
+  }
+  .bm-card:hover .bm-arrow {
+    color: var(--accent);
+  }
+  .bm-domain {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--accent);
+    word-break: break-all;
+  }
+  .bm-note {
+    margin: 0.25rem 0 0.4rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--fg-dim);
+  }
+  .bm-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: auto;
+  }
+  .bm-tag {
+    font-family: var(--font-body);
+    font-size: 0.64rem;
+    color: var(--fg-faint);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.03rem 0.35rem;
+    background: var(--bg-3);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bm-card:hover,
+    .bm-card:focus-visible {
+      transform: none;
+    }
+  }
+</style>

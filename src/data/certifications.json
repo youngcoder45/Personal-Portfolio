@@ -1,0 +1,40 @@
+{
+  "certifications": [
+    {
+      "id": "mongodb-genai-badge",
+      "title": "Deploying and Evaluating GenAI Apps Learning Badge Path",
+      "issuer": "MongoDB",
+      "domain": "learn.mongodb.com",
+      "date": "2026-10",
+      "url": "https://learn.mongodb.com/c/o8HoJEy9QA2_IbQ8neHRSA",
+      "credentialId": "MDB8kxztd64c7"
+    },
+    {
+      "id": "matlab-onramp",
+      "title": "MATLAB Onramp",
+      "issuer": "MathWorks",
+      "domain": "matlabacademy.mathworks.com",
+      "date": "2026-10",
+      "url": "https://matlabacademy.mathworks.com/progress/share/certificate.html?id=2f5d5955-a683-46a4-9c03-2ed034fd8658",
+      "credentialId": "2f5d5955-a683-46a4-9c03-2ed034fd8658"
+    },
+    {
+      "id": "tcs-ion-presentation-skills",
+      "title": "Presentation Skills",
+      "issuer": "TCS iON",
+      "domain": "tcsion.com",
+      "date": "2026-10",
+      "url": "",
+      "credentialId": "66756-34102374-1016"
+    },
+    {
+      "id": "google-intro-generative-ai",
+      "title": "Introduction to Generative AI",
+      "issuer": "Google Cloud Security",
+      "domain": "skills.google",
+      "date": "2025-07",
+      "url": "https://skills.google/public_profiles/5d324baa-5fb5-48cc-8fed-2f4467820e8e",
+      "credentialId": ""
+    }
+  ]
+}

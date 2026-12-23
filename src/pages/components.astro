@@ -1,0 +1,148 @@
+---
+import Layout from '../components/Layout.astro';
+import Section from '../components/Section.astro';
+import { identity } from '../lib/profile';
+import data from '../data/components.json';
+
+const site = data.components.filter((c) => c.origin === 'site');
+const external = data.components.filter((c) => c.origin !== 'site');
+---
+
+<Layout
+  path="/components/"
+  title="Components · Aditya Verma"
+  description="Interactive components used on aditya-verma.me, plus hand-picked components from 21st.dev with source and demo links."
+>
+  <nav class="crumb" aria-label="breadcrumb">
+    <a href="/">~</a>
+    <span>/</span>
+    <span class="cw">components</span>
+  </nav>
+
+  <h1 class="sr-only">Components · {identity.name}</h1>
+
+  <Section index="01" title="components" path="~/src/components/*">
+    <div class="win">
+      <div class="win-bar">
+        <span class="dot r" aria-hidden="true"></span>
+        <span class="dot a" aria-hidden="true"></span>
+        <span class="dot g" aria-hidden="true"></span>
+        <span class="title">component registry</span>
+        <span class="meta">{data.components.length} entries</span>
+      </div>
+      <div class="win-body">
+        <p class="lead-line">
+          Widgets that power this site, plus a few components from 21st.dev that fit the terminal look.
+          Every entry links to its source and a live demo.
+        </p>
+        <p class="dim-line">
+          Built with vanilla Astro components and CSS variables. No client framework.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section index="02" title="used on this site" path="~/components/site/*">
+    <ul class="comp-grid">
+      {site.map((c) => (
+        <li>
+          <article class="win comp-card">
+            <div class="win-bar">
+              <span class="dot r" aria-hidden="true"></span>
+              <span class="dot a" aria-hidden="true"></span>
+              <span class="dot g" aria-hidden="true"></span>
+              <span class="title">{c.title}</span>
+              <span class="meta">{c.category}</span>
+            </div>
+            <div class="win-body">
+              <p class="comp-sum">{c.summary}</p>
+              <div class="comp-links">
+                <a class="btn" href={c.demoUrl}>demo</a>
+                {c.sourceUrl && (
+                  <a class="btn" href={c.sourceUrl} target="_blank" rel="noopener noreferrer">
+                    source ↗
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section index="03" title="from 21st.dev" path="~/components/registry/21st.dev.json">
+    <ul class="comp-grid">
+      {external.map((c) => (
+        <li>
+          <article class="win comp-card">
+            <div class="win-bar">
+              <span class="dot r" aria-hidden="true"></span>
+              <span class="dot a" aria-hidden="true"></span>
+              <span class="dot g" aria-hidden="true"></span>
+              <span class="title">{c.title}</span>
+              <span class="meta">{c.category}</span>
+            </div>
+            <div class="win-body">
+              <p class="comp-sum">{c.summary}</p>
+              {'author' in c && c.author && <p class="comp-author">by {c.author}</p>}
+              <div class="comp-links">
+                <a class="btn" href={c.demoUrl} target="_blank" rel="noopener noreferrer">
+                  preview ↗
+                </a>
+                <a class="btn" href={c.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  source ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </Section>
+</Layout>
+
+<style>
+  .comp-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 0.9rem;
+  }
+  .comp-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .comp-card .win-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+  }
+  .comp-sum {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--fg);
+  }
+  .comp-author {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--fg-faint);
+  }
+  .comp-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: auto;
+    padding-top: 0.35rem;
+  }
+  .comp-links .btn {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.55rem;
+  }
+</style>

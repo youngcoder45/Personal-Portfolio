@@ -3,6 +3,7 @@ import Layout from '../components/Layout.astro';
 import Section from '../components/Section.astro';
 import GitHubActivity from '../components/GitHubActivity.astro';
 import Bookshelf from '../components/Bookshelf.astro';
+import Certifications from '../components/Certifications.astro';
 import { loadGitHubData } from '../lib/github';
 import { getCollection } from 'astro:content';
 import { identity, tagline, socials } from '../lib/profile';
@@ -185,15 +186,34 @@ const curatedStars = (await getCollection('projects')).reduce((sum, p) => sum + 
     </div>
   </Section>
 
-  <Section index="04" title="reading" path="~/.local/share/aditya/bookshelf.db">
+  <Section id="certifications" index="04" title="certifications" path="~/certs/*.badge">
+    <div class="win">
+      <div class="win-bar">
+        <span class="dot r" aria-hidden="true"></span>
+        <span class="dot a" aria-hidden="true"></span>
+        <span class="dot g" aria-hidden="true"></span>
+        <span class="title">verified certificates &amp; badges</span>
+        <span class="meta">from LinkedIn</span>
+      </div>
+      <div class="win-body">
+        <p class="dim-line" style="margin-bottom:.9rem">
+          A few certifications from my <a href="https://www.linkedin.com/in/youngcoder45/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>.
+          Each card links to the original credential when one is public.
+        </p>
+        <Certifications />
+      </div>
+    </div>
+  </Section>
+
+  <Section index="05" title="reading" path="~/.local/share/aditya/bookshelf.db">
     <Bookshelf />
   </Section>
 
-  <Section index="05" title="activity" path="~/var/log/gh-activity.log">
+  <Section index="06" title="activity" path="~/var/log/gh-activity.log">
     <GitHubActivity data={gh} curatedStars={curatedStars} />
   </Section>
 
-  <Section index="06" title="contact" path={identity.github}>
+  <Section index="07" title="contact" path={identity.github}>
     <p style="color:var(--fg-dim);font-size:.86rem">
       Open to backend, systems and embedded work, and to collaborators on Linux
       tooling. Professional contact is email; GitHub and LinkedIn are the

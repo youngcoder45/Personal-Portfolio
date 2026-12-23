@@ -1,0 +1,126 @@
+{
+  "components": [
+    {
+      "id": "terminal",
+      "title": "Interactive Terminal",
+      "summary": "A tiny in-page shell with real commands, history, tab completion and a help menu.",
+      "category": "Site original",
+      "origin": "site",
+      "sourceUrl": "https://github.com/youngcoder45/Personal-Portfolio/blob/main/src/components/Term.astro",
+      "demoUrl": "/"
+    },
+    {
+      "id": "command-palette",
+      "title": "Command Palette",
+      "summary": "Keyboard-first fuzzy search over pages, projects, notes and links. Opens with Cmd/Ctrl+K or /.",
+      "category": "Site original",
+      "origin": "site",
+      "sourceUrl": "https://github.com/youngcoder45/Personal-Portfolio/blob/main/src/scripts/palette.ts",
+      "demoUrl": "/"
+    },
+    {
+      "id": "theme-picker",
+      "title": "14-Theme Switcher",
+      "summary": "CSS-variable colour themes with a swatch menu and saved preference in localStorage.",
+      "category": "Site original",
+      "origin": "site",
+      "sourceUrl": "https://github.com/youngcoder45/Personal-Portfolio/blob/main/src/scripts/theme.ts",
+      "demoUrl": "/"
+    },
+    {
+      "id": "github-heatmap",
+      "title": "GitHub Contribution Grid",
+      "summary": "Contribution calendar with real daily counts, hover tooltip, keyboard arrows and streak stats.",
+      "category": "Site original",
+      "origin": "site",
+      "sourceUrl": "https://github.com/youngcoder45/Personal-Portfolio/blob/main/src/components/GitHubActivity.astro",
+      "demoUrl": "/#github"
+    },
+    {
+      "id": "bookshelf",
+      "title": "Interactive Bookshelf",
+      "summary": "Standing book spines with real cover colours and images. Click a spine to open the cover and note.",
+      "category": "Site original",
+      "origin": "site",
+      "sourceUrl": "https://github.com/youngcoder45/Personal-Portfolio/blob/main/src/components/Bookshelf.astro",
+      "demoUrl": "/about/"
+    },
+    {
+      "id": "project-explorer",
+      "title": "Project Explorer",
+      "summary": "Filterable project list grouped by year with live link previews.",
+      "category": "Site original",
+      "origin": "site",
+      "sourceUrl": "https://github.com/youngcoder45/Personal-Portfolio/blob/main/src/components/ProjectExplorer.astro",
+      "demoUrl": "/projects/"
+    },
+    {
+      "id": "retro-badges",
+      "title": "88x31 Badge Wall + Snake",
+      "summary": "Old-web 88x31 badge wall. One badge opens a small playable Snake game.",
+      "category": "Site original",
+      "origin": "site",
+      "sourceUrl": "https://github.com/youngcoder45/Personal-Portfolio/blob/main/src/components/RetroBadges.astro",
+      "demoUrl": "/"
+    },
+    {
+      "id": "section-rail",
+      "title": "Section Rail",
+      "summary": "Fixed side index that tracks the current homepage section as you scroll.",
+      "category": "Site original",
+      "origin": "site",
+      "sourceUrl": "https://github.com/youngcoder45/Personal-Portfolio/blob/main/src/components/SectionRail.astro",
+      "demoUrl": "/"
+    },
+    {
+      "id": "spotlight-card",
+      "title": "Spotlight Card",
+      "summary": "A card that follows the cursor with a soft spotlight glow.",
+      "category": "Card / Hover",
+      "origin": "21st.dev",
+      "author": "Hossain Jahed",
+      "sourceUrl": "https://21st.dev/@jahed/components/spotlight-card",
+      "demoUrl": "https://21st.dev/@jahed/components/spotlight-card"
+    },
+    {
+      "id": "border-beam",
+      "title": "Animated Border Beam",
+      "summary": "A beam of light that travels around the border of a card or panel.",
+      "category": "Motion / Border",
+      "origin": "21st.dev",
+      "author": "Dillion Verma · Magic UI",
+      "sourceUrl": "https://21st.dev/@dillionverma/components/border-beam",
+      "demoUrl": "https://21st.dev/@dillionverma/components/border-beam"
+    },
+    {
+      "id": "marquee",
+      "title": "Marquee",
+      "summary": "Accessible scrolling marquee for logos, quotes or cards. Pauses on hover.",
+      "category": "Motion / Scroller",
+      "origin": "21st.dev",
+      "author": "Dice UI",
+      "sourceUrl": "https://21st.dev/@diceui/components/marquee",
+      "demoUrl": "https://21st.dev/@diceui/components/marquee"
+    },
+    {
+      "id": "gradient-shimmer",
+      "title": "Gradient Shimmer Text",
+      "summary": "Zero-dependency text shimmer that sweeps a gradient highlight across text.",
+      "category": "Text / Motion",
+      "origin": "21st.dev",
+      "author": "zanwei",
+      "sourceUrl": "https://21st.dev/@zanwei/components/gradient-shimmer",
+      "demoUrl": "https://21st.dev/@zanwei/components/gradient-shimmer"
+    },
+    {
+      "id": "3d-marquee",
+      "title": "3D Marquee",
+      "summary": "A perspective marquee that tilts a row of cards in 3D space.",
+      "category": "Motion / 3D",
+      "origin": "21st.dev",
+      "author": "Manu Arora",
+      "sourceUrl": "https://21st.dev/@manuarora700/components/3d-marquee",
+      "demoUrl": "https://21st.dev/@manuarora700/components/3d-marquee"
+    }
+  ]
+}

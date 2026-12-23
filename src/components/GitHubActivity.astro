@@ -2,10 +2,10 @@
 /**
  * GitHub activity - contribution calendar + repo stats, server-rendered.
  *
- * The calendar only renders when the build fetched one (a GITHUB_TOKEN was
- * present); otherwise an explicit unavailability note is shown instead of
- * zeros. Every stat is labelled with its origin ("fetched" vs "curated");
- * fetched and manual values are never blended silently.
+ * The calendar uses the build-time fetch when a GITHUB_TOKEN was present,
+ * otherwise the bundled snapshot in src/data/github.json. Every day cell
+ * carries its real contribution count; hovering or arrow-keying a cell shows
+ * the count and date in a gliding tooltip.
  */
 import type { GitHubData } from '../lib/github';
 import { fetchedOn } from '../lib/github';
@@ -26,6 +26,7 @@ const starsTotal = data
   : null;
 
 const cur = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' });
 function dayLabel(date: string, count: number): string {
   let when = date;
   try {
@@ -36,7 +37,7 @@ function dayLabel(date: string, count: number): string {
   return count === 0 ? `no contributions on ${when}` : `${count} contribution${count === 1 ? '' : 's'} on ${when}`;
 }
 
-// flatten weeks into weekday-aligned rows of cells
+// flatten weeks into weekday-aligned cells
 type Cell = { date: string; count: number; level: number } | null;
 const cells: Cell[] = [];
 if (cal) {
@@ -52,6 +53,60 @@ const rangeLabel =
   cal?.start && cal?.end
     ? `${cur.format(new Date(`${cal.start}T00:00:00Z`))} → ${cur.format(new Date(`${cal.end}T00:00:00Z`))}`
     : null;
+
+// stats: total, current streak, longest streak, best day
+const days = cal ? cal.weeks.flat().filter((d) => d.date) : [];
+const typedDays = days as { date: string; count: number; level: number }[];
+const total = cal ? cal.total || typedDays.reduce((sum, d) => sum + d.count, 0) : 0;
+const activeDays = typedDays.filter((d) => d.count > 0).length;
+let currentStreak = 0;
+for (let i = typedDays.length - 1; i >= 0; i--) {
+  if (typedDays[i].count > 0) currentStreak++;
+  else if (currentStreak === 0 && i === typedDays.length - 1) continue;
+  else break;
+}
+let longestStreak = 0;
+let run = 0;
+for (const d of typedDays) {
+  if (d.count > 0) {
+    run++;
+    if (run > longestStreak) longestStreak = run;
+  } else run = 0;
+}
+const best = typedDays.reduce(
+  (acc, d) => (d.count > acc.count ? d : acc),
+  { date: '', count: 0, level: 0 },
+);
+let bestLabel = '—';
+if (best.date) {
+  try {
+    bestLabel = `${cur.format(new Date(`${best.date}T00:00:00Z`))} · ${best.count}`;
+  } catch {
+    bestLabel = `${best.date} · ${best.count}`;
+  }
+}
+
+// month labels positioned over the week columns
+type MonthLabel = { col: number; label: string };
+const monthLabels: MonthLabel[] = [];
+if (cal) {
+  let lastKey = '';
+  cal.weeks.forEach((week, col) => {
+    const probe = week[Math.min(3, week.length - 1)] ?? week[0];
+    if (!probe?.date) return;
+    const date = new Date(`${probe.date}T00:00:00Z`);
+    const key = `${date.getUTCFullYear()}-${date.getUTCMonth()}`;
+    if (key !== lastKey) {
+      const prev = monthLabels[monthLabels.length - 1];
+      if (!prev || col - prev.col >= 2) {
+        monthLabels.push({ col, label: monthFmt.format(date) });
+        lastKey = key;
+      }
+    }
+  });
+}
+const weekCount = cal?.weeks.length ?? 0;
+const newRepos = data?.newRepos?.slice(0, 5) ?? [];
 ---
 
 <div class="gh-activity">
@@ -73,6 +128,27 @@ const rangeLabel =
       </span>
       <span class="gh-src">{starsTotal !== null ? `fetched${asOf ? ` ${asOf}` : ''}` : 'curated'}</span>
     </div>
+    {
+      cal && (
+        <>
+          <div class="gh-stat" role="listitem">
+            <span class="gh-k">contributions · last year</span>
+            <span class="gh-v"><span aria-hidden="true">∿</span> {total.toLocaleString('en-GB')}</span>
+            <span class="gh-src">{activeDays} active days</span>
+          </div>
+          <div class="gh-stat" role="listitem">
+            <span class="gh-k">current streak</span>
+            <span class="gh-v"><span aria-hidden="true">⚡</span> {currentStreak} {currentStreak === 1 ? 'day' : 'days'}</span>
+            <span class="gh-src">longest {longestStreak} days</span>
+          </div>
+          <div class="gh-stat" role="listitem">
+            <span class="gh-k">best day</span>
+            <span class="gh-v"><span aria-hidden="true">▲</span> {best.count}</span>
+            <span class="gh-src">{bestLabel}</span>
+          </div>
+        </>
+      )
+    }
     <div class="gh-stat" role="listitem">
       <span class="gh-k">org</span>
       <span class="gh-v"><span aria-hidden="true">◈</span> TheCodeVerseHub</span>
@@ -84,23 +160,39 @@ const rangeLabel =
     cal ? (
       <div class="gh-cal-wrap">
         <p class="gh-sum">
-          <span class="gh-total">{cal.total.toLocaleString('en-GB')}</span> contributions ·{' '}
+          <span class="gh-total">{total.toLocaleString('en-GB')}</span> contributions ·{' '}
           <span class="gh-range">{rangeLabel}</span>
+          {asOf && <span class="gh-range"> · fetched {asOf}</span>}
         </p>
-        <ul class="gh-cal" aria-label="Contribution calendar" data-cal>
-          {cells.map((c, i) =>
-            c ? (
-              <li
-                class="gh-cell"
-                data-level={c.level}
-                aria-label={dayLabel(c.date, c.count)}
-                tabindex={i === firstReal ? 0 : -1}
-              />
-            ) : (
-              <li class="gh-cell gh-pad" aria-hidden="true" />
-            ),
-          )}
-        </ul>
+        <div class="gh-scroll">
+          <div class="gh-grid-wrap" data-gh-wrap>
+            <div class="gh-months" aria-hidden="true" style={`grid-template-columns: repeat(${weekCount}, 11px)`}>
+              {monthLabels.map((m) => <span style={`grid-column:${m.col + 1}`}>{m.label}</span>)}
+            </div>
+            <div class="gh-grid-row">
+              <div class="gh-weekdays" aria-hidden="true">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <ul class="gh-cal" aria-label="Contribution calendar" data-cal>
+                {cells.map((c, i) =>
+                  c ? (
+                    <li
+                      class="gh-cell"
+                      data-level={c.level}
+                      data-date={c.date}
+                      data-count={c.count}
+                      aria-label={dayLabel(c.date, c.count)}
+                      tabindex={i === firstReal ? 0 : -1}
+                    />
+                  ) : (
+                    <li class="gh-cell gh-pad" aria-hidden="true" />
+                  ),
+                )}
+              </ul>
+            </div>
+            <div class="gh-tip" data-gh-tip aria-hidden="true"></div>
+          </div>
+        </div>
         <p class="gh-legend">
           <span>less</span>
           <span class="gh-cell" data-level="0" aria-hidden="true" />
@@ -109,16 +201,36 @@ const rangeLabel =
           <span class="gh-cell" data-level="3" aria-hidden="true" />
           <span class="gh-cell" data-level="4" aria-hidden="true" />
           <span>more</span>
+          <span class="gh-hint">· hover or use arrow keys for daily counts</span>
         </p>
         <p id="gh-readout" class="gh-readout" aria-live="polite">
-          Use arrow keys to inspect days.
+          Hover a day or use arrow keys to inspect it.
         </p>
+        {
+          newRepos.length > 0 && (
+            <div class="gh-repos" aria-label="Recently created repositories">
+              <span class="gh-repos-label">new repos</span>
+              {newRepos.map((repo) => (
+                <a
+                  class="gh-repo"
+                  href={repo.url ?? `https://github.com/youngcoder45/${repo.name}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={repo.description || repo.name}
+                >
+                  <span aria-hidden="true">+</span> {repo.name}
+                  {repo.stars > 0 && <span class="gh-repo-stars">★ {repo.stars}</span>}
+                </a>
+              ))}
+            </div>
+          )
+        }
       </div>
     ) : (
       <p class="gh-missing" role="note">
         <span aria-hidden="true">∅</span> contribution calendar unavailable - it needs a{' '}
-        <code>GITHUB_TOKEN</code> at build time. Every figure above is labelled with its
-        origin; nothing here is padded with zeros.
+        <code>GITHUB_TOKEN</code> at build time or a bundled snapshot. Every figure above is labelled with
+        its origin; nothing here is padded with zeros.
       </p>
     )
   }
@@ -127,8 +239,50 @@ const rangeLabel =
 <script>
   const grid = document.querySelector<HTMLElement>('[data-cal]');
   const readout = document.getElementById('gh-readout');
+  const wrap = document.querySelector<HTMLElement>('[data-gh-wrap]');
+  const tip = document.querySelector<HTMLElement>('[data-gh-tip]');
   if (grid && readout) {
-    const cells = Array.from(grid.querySelectorAll<HTMLElement>('.gh-cell[data-level]'));
+    const cells = Array.from(grid.querySelectorAll<HTMLElement>('.gh-cell[data-date]'));
+    const fmt = new Intl.DateTimeFormat('en-GB', {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC',
+    });
+    const labelOf = (cell: HTMLElement): string => {
+      const count = Number(cell.dataset.count || '0');
+      const date = cell.dataset.date || '';
+      let when = date;
+      try {
+        when = fmt.format(new Date(`${date}T00:00:00Z`));
+      } catch {
+        /* keep raw */
+      }
+      const unit = count === 1 ? 'contribution' : 'contributions';
+      return `${count} ${unit} · ${when}`;
+    };
+    const show = (cell: HTMLElement) => {
+      const text = labelOf(cell);
+      readout.textContent = text;
+      if (tip && wrap) {
+        const cr = cell.getBoundingClientRect();
+        const wr = wrap.getBoundingClientRect();
+        tip.textContent = text;
+        const half = (tip.offsetWidth || 160) / 2 + 8;
+        const center = cr.left - wr.left + cr.width / 2;
+        tip.style.left = `${Math.max(half, Math.min(wr.width - half, center))}px`;
+        tip.style.top = `${cr.top - wr.top - 6}px`;
+        tip.classList.add('is-on');
+        tip.setAttribute('aria-hidden', 'false');
+      }
+    };
+    const hide = () => {
+      if (tip) {
+        tip.classList.remove('is-on');
+        tip.setAttribute('aria-hidden', 'true');
+      }
+    };
     const current = cells.findIndex((c) => c.tabIndex === 0);
     const select = (i: number) => {
       if (cells.length === 0) return;
@@ -137,9 +291,19 @@ const rangeLabel =
       if (prev) prev.tabIndex = -1;
       cells[idx].tabIndex = 0;
       cells[idx].focus();
-      const label = cells[idx].getAttribute('aria-label');
-      if (label) readout.textContent = label;
+      show(cells[idx]);
     };
+    grid.addEventListener('mouseover', (event) => {
+      const target = (event.target as Element).closest<HTMLElement>('.gh-cell[data-date]');
+      if (target) show(target);
+    });
+    grid.addEventListener('mouseleave', () => {
+      if (!grid.contains(document.activeElement)) hide();
+    });
+    grid.addEventListener('focusin', (event) => {
+      const target = (event.target as Element).closest<HTMLElement>('.gh-cell[data-date]');
+      if (target) show(target);
+    });
     grid.addEventListener('keydown', (e) => {
       const active = cells.findIndex((c) => c === document.activeElement);
       if (active === -1) return;
@@ -155,9 +319,162 @@ const rangeLabel =
         select(cells.length - 1);
       }
     });
-    if (current !== -1) {
-      const label = cells[current]?.getAttribute('aria-label');
-      if (label) readout.textContent = label;
-    }
   }
 </script>
+
+<style>
+  .gh-scroll {
+    overflow-x: auto;
+    padding-bottom: 0.15rem;
+  }
+  .gh-grid-wrap {
+    position: relative;
+    width: max-content;
+    padding: 2.35rem 0.5rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-2);
+  }
+  .gh-cal {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+    gap: 3px;
+  }
+  .gh-months {
+    position: absolute;
+    top: 0.45rem;
+    left: calc(0.5rem + 25px);
+    display: grid;
+    gap: 3px;
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    color: var(--fg-faint);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .gh-grid-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .gh-weekdays {
+    display: grid;
+    grid-template-rows: repeat(7, 11px);
+    gap: 3px;
+    width: 19px;
+    font-family: var(--font-body);
+    font-size: 0.58rem;
+    line-height: 11px;
+    color: var(--fg-faint);
+  }
+  .gh-weekdays span {
+    visibility: hidden;
+  }
+  .gh-weekdays span:nth-child(1),
+  .gh-weekdays span:nth-child(3),
+  .gh-weekdays span:nth-child(5),
+  .gh-weekdays span:nth-child(7) {
+    visibility: visible;
+  }
+  .gh-cell {
+    transition: transform 0.12s ease, outline-color 0.12s ease;
+  }
+  .gh-cell[data-date] {
+    cursor: crosshair;
+  }
+  .gh-cell[data-date]:hover {
+    transform: scale(1.25);
+    outline: 1px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .gh-tip {
+    position: absolute;
+    z-index: 5;
+    transform: translate(-50%, -100%) scale(0.96);
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--border-hi);
+    border-radius: var(--radius);
+    background: var(--bg-3);
+    color: var(--fg-strong);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    box-shadow: var(--shadow);
+    transition: left 0.14s cubic-bezier(0.16, 1, 0.3, 1), top 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.12s ease, transform 0.12s ease;
+  }
+  .gh-tip.is-on {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+  .gh-tip::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 7px;
+    height: 7px;
+    transform: translate(-50%, -55%) rotate(45deg);
+    background: var(--bg-3);
+    border-right: 1px solid var(--border-hi);
+    border-bottom: 1px solid var(--border-hi);
+  }
+  .gh-legend {
+    flex-wrap: wrap;
+  }
+  .gh-hint {
+    color: var(--fg-faint);
+    margin-left: 0.35rem;
+  }
+  .gh-repos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.15rem;
+  }
+  .gh-repos-label {
+    font-family: var(--font-body);
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+    color: var(--fg-faint);
+    text-transform: uppercase;
+  }
+  .gh-repo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-2);
+    color: var(--fg);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-decoration: none;
+    transition: border-color var(--transition-fast), color var(--transition-fast);
+  }
+  .gh-repo:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .gh-repo > span[aria-hidden] {
+    color: var(--green);
+  }
+  .gh-repo-stars {
+    color: var(--amber);
+    font-size: 0.66rem;
+  }
+  @media (max-width: 640px) {
+    .gh-stat {
+      min-width: 132px;
+      flex: 1 1 132px;
+    }
+  }
+</style>

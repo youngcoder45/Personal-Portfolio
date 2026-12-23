@@ -1,0 +1,2789 @@
+{
+  "fetchedAt": "2026-12-23T18:05:21.840Z",
+  "source": "public",
+  "profile": {
+    "login": "youngcoder45",
+    "publicRepos": 54,
+    "followers": 112,
+    "following": 292
+  },
+  "totalContributions": 1760,
+  "calendar": {
+    "start": "2025-12-21",
+    "end": "2026-12-23",
+    "weeks": [
+      [
+        {
+          "date": "2025-12-21",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2025-12-22",
+          "count": 4,
+          "level": 1
+        },
+        {
+          "date": "2025-12-23",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2025-12-24",
+          "count": 2,
+          "level": 1
+        },
+        {
+          "date": "2025-12-25",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2025-12-26",
+          "count": 10,
+          "level": 1
+        },
+        {
+          "date": "2025-12-27",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2025-12-28",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2025-12-29",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2025-12-30",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2025-12-31",
+          "count": 5,
+          "level": 1
+        },
+        {
+          "date": "2026-01-01",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-01-02",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-01-03",
+          "count": 9,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-01-04",
+          "count": 14,
+          "level": 1
+        },
+        {
+          "date": "2026-01-05",
+          "count": 4,
+          "level": 1
+        },
+        {
+          "date": "2026-01-06",
+          "count": 2,
+          "level": 1
+        },
+        {
+          "date": "2026-01-07",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-01-08",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-01-09",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-01-10",
+          "count": 6,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-01-11",
+          "count": 17,
+          "level": 2
+        },
+        {
+          "date": "2026-01-12",
+          "count": 13,
+          "level": 1
+        },
+        {
+          "date": "2026-01-13",
+          "count": 7,
+          "level": 1
+        },
+        {
+          "date": "2026-01-14",
+          "count": 6,
+          "level": 1
+        },
+        {
+          "date": "2026-01-15",
+          "count": 23,
+          "level": 2
+        },
+        {
+          "date": "2026-01-16",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-01-17",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-01-18",
+          "count": 4,
+          "level": 1
+        },
+        {
+          "date": "2026-01-19",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-01-20",
+          "count": 19,
+          "level": 2
+        },
+        {
+          "date": "2026-01-21",
+          "count": 4,
+          "level": 1
+        },
+        {
+          "date": "2026-01-22",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-01-23",
+          "count": 5,
+          "level": 1
+        },
+        {
+          "date": "2026-01-24",
+          "count": 11,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-01-25",
+          "count": 5,
+          "level": 1
+        },
+        {
+          "date": "2026-01-26",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-01-27",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-01-28",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-01-29",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-01-30",
+          "count": 2,
+          "level": 1
+        },
+        {
+          "date": "2026-01-31",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-02-01",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-02-02",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-02-03",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-02-04",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-02-05",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-02-06",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-02-07",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-02-08",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-02-09",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-02-10",
+          "count": 4,
+          "level": 1
+        },
+        {
+          "date": "2026-02-11",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-02-12",
+          "count": 8,
+          "level": 1
+        },
+        {
+          "date": "2026-02-13",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-02-14",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-02-15",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-02-16",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-02-17",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-02-18",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-02-19",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-02-20",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-02-21",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-02-22",
+          "count": 4,
+          "level": 1
+        },
+        {
+          "date": "2026-02-23",
+          "count": 8,
+          "level": 1
+        },
+        {
+          "date": "2026-02-24",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-02-25",
+          "count": 5,
+          "level": 1
+        },
+        {
+          "date": "2026-02-26",
+          "count": 14,
+          "level": 1
+        },
+        {
+          "date": "2026-02-27",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-02-28",
+          "count": 2,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-03-01",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-03-02",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-03-03",
+          "count": 13,
+          "level": 1
+        },
+        {
+          "date": "2026-03-04",
+          "count": 9,
+          "level": 1
+        },
+        {
+          "date": "2026-03-05",
+          "count": 20,
+          "level": 2
+        },
+        {
+          "date": "2026-03-06",
+          "count": 28,
+          "level": 2
+        },
+        {
+          "date": "2026-03-07",
+          "count": 3,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-03-08",
+          "count": 5,
+          "level": 1
+        },
+        {
+          "date": "2026-03-09",
+          "count": 7,
+          "level": 1
+        },
+        {
+          "date": "2026-03-10",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-03-11",
+          "count": 8,
+          "level": 1
+        },
+        {
+          "date": "2026-03-12",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-03-13",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-03-14",
+          "count": 5,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-03-15",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-03-16",
+          "count": 14,
+          "level": 1
+        },
+        {
+          "date": "2026-03-17",
+          "count": 4,
+          "level": 1
+        },
+        {
+          "date": "2026-03-18",
+          "count": 5,
+          "level": 1
+        },
+        {
+          "date": "2026-03-19",
+          "count": 10,
+          "level": 1
+        },
+        {
+          "date": "2026-03-20",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-03-21",
+          "count": 2,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-03-22",
+          "count": 14,
+          "level": 1
+        },
+        {
+          "date": "2026-03-23",
+          "count": 6,
+          "level": 1
+        },
+        {
+          "date": "2026-03-24",
+          "count": 10,
+          "level": 1
+        },
+        {
+          "date": "2026-03-25",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-03-26",
+          "count": 18,
+          "level": 2
+        },
+        {
+          "date": "2026-03-27",
+          "count": 18,
+          "level": 2
+        },
+        {
+          "date": "2026-03-28",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-03-29",
+          "count": 26,
+          "level": 2
+        },
+        {
+          "date": "2026-03-30",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-03-31",
+          "count": 15,
+          "level": 1
+        },
+        {
+          "date": "2026-04-01",
+          "count": 11,
+          "level": 1
+        },
+        {
+          "date": "2026-04-02",
+          "count": 9,
+          "level": 1
+        },
+        {
+          "date": "2026-04-03",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-04-04",
+          "count": 1,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-04-05",
+          "count": 26,
+          "level": 2
+        },
+        {
+          "date": "2026-04-06",
+          "count": 11,
+          "level": 1
+        },
+        {
+          "date": "2026-04-07",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-04-08",
+          "count": 16,
+          "level": 2
+        },
+        {
+          "date": "2026-04-09",
+          "count": 9,
+          "level": 1
+        },
+        {
+          "date": "2026-04-10",
+          "count": 2,
+          "level": 1
+        },
+        {
+          "date": "2026-04-11",
+          "count": 6,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-04-12",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-04-13",
+          "count": 11,
+          "level": 1
+        },
+        {
+          "date": "2026-04-14",
+          "count": 4,
+          "level": 1
+        },
+        {
+          "date": "2026-04-15",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-04-16",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-04-17",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-04-18",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-04-19",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-04-20",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-04-21",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-04-22",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-04-23",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-04-24",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-04-25",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-04-26",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-04-27",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-04-28",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-04-29",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-04-30",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-01",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-05-02",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-05-03",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-04",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-05",
+          "count": 2,
+          "level": 1
+        },
+        {
+          "date": "2026-05-06",
+          "count": 7,
+          "level": 1
+        },
+        {
+          "date": "2026-05-07",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-08",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-09",
+          "count": 19,
+          "level": 2
+        }
+      ],
+      [
+        {
+          "date": "2026-05-10",
+          "count": 12,
+          "level": 1
+        },
+        {
+          "date": "2026-05-11",
+          "count": 9,
+          "level": 1
+        },
+        {
+          "date": "2026-05-12",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-13",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-14",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-15",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-16",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-05-17",
+          "count": 4,
+          "level": 1
+        },
+        {
+          "date": "2026-05-18",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-19",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-20",
+          "count": 12,
+          "level": 1
+        },
+        {
+          "date": "2026-05-21",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-05-22",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-23",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-05-24",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-25",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-26",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-27",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-28",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-29",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-05-30",
+          "count": 1,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-05-31",
+          "count": 6,
+          "level": 1
+        },
+        {
+          "date": "2026-06-01",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-02",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-03",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-04",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-05",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-06",
+          "count": 11,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-06-07",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-08",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-06-09",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-10",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-11",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-12",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-13",
+          "count": 1,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-06-14",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-15",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-16",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-17",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-18",
+          "count": 8,
+          "level": 1
+        },
+        {
+          "date": "2026-06-19",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-06-20",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-06-21",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-22",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-23",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-24",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-25",
+          "count": 6,
+          "level": 1
+        },
+        {
+          "date": "2026-06-26",
+          "count": 5,
+          "level": 1
+        },
+        {
+          "date": "2026-06-27",
+          "count": 9,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-06-28",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-29",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-06-30",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-07-01",
+          "count": 5,
+          "level": 1
+        },
+        {
+          "date": "2026-07-02",
+          "count": 17,
+          "level": 2
+        },
+        {
+          "date": "2026-07-03",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-07-04",
+          "count": 1,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-07-05",
+          "count": 5,
+          "level": 1
+        },
+        {
+          "date": "2026-07-06",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-07-07",
+          "count": 12,
+          "level": 1
+        },
+        {
+          "date": "2026-07-08",
+          "count": 13,
+          "level": 1
+        },
+        {
+          "date": "2026-07-09",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-07-10",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-07-11",
+          "count": 1,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-07-12",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-07-13",
+          "count": 28,
+          "level": 2
+        },
+        {
+          "date": "2026-07-14",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-07-15",
+          "count": 16,
+          "level": 2
+        },
+        {
+          "date": "2026-07-16",
+          "count": 12,
+          "level": 1
+        },
+        {
+          "date": "2026-07-17",
+          "count": 12,
+          "level": 1
+        },
+        {
+          "date": "2026-07-18",
+          "count": 2,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-07-19",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-07-20",
+          "count": 7,
+          "level": 1
+        },
+        {
+          "date": "2026-07-21",
+          "count": 5,
+          "level": 1
+        },
+        {
+          "date": "2026-07-22",
+          "count": 6,
+          "level": 1
+        },
+        {
+          "date": "2026-07-23",
+          "count": 12,
+          "level": 1
+        },
+        {
+          "date": "2026-07-24",
+          "count": 5,
+          "level": 1
+        },
+        {
+          "date": "2026-07-25",
+          "count": 1,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-07-26",
+          "count": 6,
+          "level": 1
+        },
+        {
+          "date": "2026-07-27",
+          "count": 5,
+          "level": 1
+        },
+        {
+          "date": "2026-07-28",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-07-29",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-07-30",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-07-31",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-08-01",
+          "count": 18,
+          "level": 2
+        }
+      ],
+      [
+        {
+          "date": "2026-08-02",
+          "count": 7,
+          "level": 1
+        },
+        {
+          "date": "2026-08-03",
+          "count": 8,
+          "level": 1
+        },
+        {
+          "date": "2026-08-04",
+          "count": 9,
+          "level": 1
+        },
+        {
+          "date": "2026-08-05",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-08-06",
+          "count": 4,
+          "level": 1
+        },
+        {
+          "date": "2026-08-07",
+          "count": 10,
+          "level": 1
+        },
+        {
+          "date": "2026-08-08",
+          "count": 12,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-08-09",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-08-10",
+          "count": 6,
+          "level": 1
+        },
+        {
+          "date": "2026-08-11",
+          "count": 18,
+          "level": 2
+        },
+        {
+          "date": "2026-08-12",
+          "count": 17,
+          "level": 2
+        },
+        {
+          "date": "2026-08-13",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-08-14",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-08-15",
+          "count": 8,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-08-16",
+          "count": 5,
+          "level": 1
+        },
+        {
+          "date": "2026-08-17",
+          "count": 22,
+          "level": 2
+        },
+        {
+          "date": "2026-08-18",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-08-19",
+          "count": 10,
+          "level": 1
+        },
+        {
+          "date": "2026-08-20",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-08-21",
+          "count": 15,
+          "level": 1
+        },
+        {
+          "date": "2026-08-22",
+          "count": 14,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-08-23",
+          "count": 2,
+          "level": 1
+        },
+        {
+          "date": "2026-08-24",
+          "count": 12,
+          "level": 1
+        },
+        {
+          "date": "2026-08-25",
+          "count": 6,
+          "level": 1
+        },
+        {
+          "date": "2026-08-26",
+          "count": 30,
+          "level": 2
+        },
+        {
+          "date": "2026-08-27",
+          "count": 17,
+          "level": 2
+        },
+        {
+          "date": "2026-08-28",
+          "count": 9,
+          "level": 1
+        },
+        {
+          "date": "2026-08-29",
+          "count": 29,
+          "level": 2
+        }
+      ],
+      [
+        {
+          "date": "2026-08-30",
+          "count": 10,
+          "level": 1
+        },
+        {
+          "date": "2026-08-31",
+          "count": 6,
+          "level": 1
+        },
+        {
+          "date": "2026-09-01",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-02",
+          "count": 4,
+          "level": 1
+        },
+        {
+          "date": "2026-09-03",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-04",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-05",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-09-06",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-07",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-08",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-09",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-10",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-11",
+          "count": 4,
+          "level": 1
+        },
+        {
+          "date": "2026-09-12",
+          "count": 1,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-09-13",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-09-14",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-15",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-09-16",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-17",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-18",
+          "count": 14,
+          "level": 1
+        },
+        {
+          "date": "2026-09-19",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-09-20",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-21",
+          "count": 8,
+          "level": 1
+        },
+        {
+          "date": "2026-09-22",
+          "count": 4,
+          "level": 1
+        },
+        {
+          "date": "2026-09-23",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-24",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-25",
+          "count": 20,
+          "level": 2
+        },
+        {
+          "date": "2026-09-26",
+          "count": 55,
+          "level": 4
+        }
+      ],
+      [
+        {
+          "date": "2026-09-27",
+          "count": 40,
+          "level": 3
+        },
+        {
+          "date": "2026-09-28",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-09-29",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-30",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-01",
+          "count": 5,
+          "level": 1
+        },
+        {
+          "date": "2026-10-02",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-03",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-10-04",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-05",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-06",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-07",
+          "count": 5,
+          "level": 1
+        },
+        {
+          "date": "2026-10-08",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-10-09",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-10-10",
+          "count": 10,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-10-11",
+          "count": 5,
+          "level": 1
+        },
+        {
+          "date": "2026-10-12",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-13",
+          "count": 2,
+          "level": 1
+        },
+        {
+          "date": "2026-10-14",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-10-15",
+          "count": 5,
+          "level": 1
+        },
+        {
+          "date": "2026-10-16",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-17",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-10-18",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-19",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-20",
+          "count": 10,
+          "level": 1
+        },
+        {
+          "date": "2026-10-21",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-22",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-23",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-24",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-10-25",
+          "count": 11,
+          "level": 1
+        },
+        {
+          "date": "2026-10-26",
+          "count": 10,
+          "level": 1
+        },
+        {
+          "date": "2026-10-27",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-10-28",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-10-29",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-30",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-31",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-11-01",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-02",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-11-03",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-04",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-05",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-06",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-07",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-11-08",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-09",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-10",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-11-11",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-11-12",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-11-13",
+          "count": 4,
+          "level": 1
+        },
+        {
+          "date": "2026-11-14",
+          "count": 6,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-11-15",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-16",
+          "count": 2,
+          "level": 1
+        },
+        {
+          "date": "2026-11-17",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-18",
+          "count": 8,
+          "level": 1
+        },
+        {
+          "date": "2026-11-19",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-11-20",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-21",
+          "count": 20,
+          "level": 2
+        }
+      ],
+      [
+        {
+          "date": "2026-11-22",
+          "count": 13,
+          "level": 1
+        },
+        {
+          "date": "2026-11-23",
+          "count": 9,
+          "level": 1
+        },
+        {
+          "date": "2026-11-24",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-11-25",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-26",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-27",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-11-28",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-11-29",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-12-01",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-12-02",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 17,
+          "level": 2
+        },
+        {
+          "date": "2026-12-04",
+          "count": 1,
+          "level": 1
+        },
+        {
+          "date": "2026-12-05",
+          "count": 0,
+          "level": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-12-06",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-12-07",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-12-08",
+          "count": 12,
+          "level": 1
+        },
+        {
+          "date": "2026-12-09",
+          "count": 3,
+          "level": 1
+        },
+        {
+          "date": "2026-12-10",
+          "count": 8,
+          "level": 1
+        },
+        {
+          "date": "2026-12-11",
+          "count": 14,
+          "level": 1
+        },
+        {
+          "date": "2026-12-12",
+          "count": 1,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-12-13",
+          "count": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-12-14",
+          "count": 46,
+          "level": 4
+        },
+        {
+          "date": "2026-12-15",
+          "count": 39,
+          "level": 3
+        },
+        {
+          "date": "2026-12-16",
+          "count": 7,
+          "level": 1
+        },
+        {
+          "date": "2026-12-17",
+          "count": 7,
+          "level": 1
+        },
+        {
+          "date": "2026-12-18",
+          "count": 2,
+          "level": 1
+        },
+        {
+          "date": "2026-12-19",
+          "count": 2,
+          "level": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-12-20",
+          "count": 13,
+          "level": 1
+        },
+        {
+          "date": "2026-12-21",
+          "count": 10,
+          "level": 1
+        },
+        {
+          "date": "2026-12-22",
+          "count": 61,
+          "level": 4
+        },
+        {
+          "date": "2026-12-23",
+          "count": 13,
+          "level": 1
+        }
+      ]
+    ]
+  },
+  "newRepos": [
+    {
+      "date": "2026-12-23",
+      "name": "jiwa",
+      "stars": 0,
+      "url": "https://github.com/youngcoder45/jiwa",
+      "description": "Just say “Hey Jiwa.” An open-source ChatGPT Skydive alternative for Windows and Mac. Open apps, click buttons and arrange windows by voice in Hindi, English or Hinglish.",
+      "language": "JavaScript"
+    },
+    {
+      "date": "2026-12-22",
+      "name": "Sunhelm",
+      "stars": 1,
+      "url": "https://github.com/youngcoder45/Sunhelm",
+      "description": "Sunhelm is a small 2D pixel-art platformer made with Godot 4.7. Guide the knight across platforms, collect coins, and avoid patrolling slimes",
+      "language": "GDScript"
+    },
+    {
+      "date": "2026-12-22",
+      "name": "QuotaWatch",
+      "stars": 1,
+      "url": "https://github.com/youngcoder45/QuotaWatch",
+      "description": "Self-hostable monitor for AI provider rate limits, quotas, API-key balances and spend. ",
+      "language": "TypeScript"
+    },
+    {
+      "date": "2026-12-22",
+      "name": "After-the-Tone",
+      "stars": 1,
+      "url": "https://github.com/youngcoder45/After-the-Tone",
+      "description": "A 5-case browser mystery game. Explore recovered phones belonging to people who disappeared from contact, uncover the evidence across their apps, and decide how to respond.",
+      "language": "TypeScript"
+    },
+    {
+      "date": "2026-12-21",
+      "name": "Algo_website",
+      "stars": 1,
+      "url": "https://github.com/youngcoder45/Algo_website",
+      "description": "",
+      "language": "TypeScript"
+    },
+    {
+      "date": "2026-12-20",
+      "name": "hollow-meridian",
+      "stars": 0,
+      "url": "https://github.com/youngcoder45/hollow-meridian",
+      "description": "Sekiro-style posture combat in a Dota-style isometric arena, rebuilt from the original single-file prototype into a properly organised, better-looking web game.",
+      "language": "JavaScript"
+    },
+    {
+      "date": "2026-12-17",
+      "name": "plasma-panel-colorizer",
+      "stars": 0,
+      "url": "https://github.com/youngcoder45/plasma-panel-colorizer",
+      "description": "Latte-Dock and WM status bar customization for the KDE Plasma panels",
+      "language": "QML"
+    },
+    {
+      "date": "2026-12-11",
+      "name": "nsjail",
+      "stars": 0,
+      "url": "https://github.com/youngcoder45/nsjail",
+      "description": "A lightweight process isolation tool that utilizes Linux namespaces, cgroups, rlimits and seccomp-bpf syscall filters, leveraging the Kafel BPF language for enhanced security.",
+      "language": ""
+    }
+  ],
+  "repoStars": {
+    "youngcoder45/jiwa": 0,
+    "youngcoder45/Sunhelm": 1,
+    "youngcoder45/QuotaWatch": 1,
+    "youngcoder45/After-the-Tone": 1,
+    "youngcoder45/Algo_website": 1,
+    "youngcoder45/Personal-Portfolio": 6,
+    "youngcoder45/Nusty": 2,
+    "youngcoder45/hollow-meridian": 0,
+    "youngcoder45/plasma-panel-colorizer": 0,
+    "youngcoder45/youngcoder45": 5,
+    "youngcoder45/WSL": 0,
+    "youngcoder45/SiteSentry": 1,
+    "youngcoder45/luciole": 0,
+    "youngcoder45/nsjail": 0,
+    "youngcoder45/flatman": 1,
+    "youngcoder45/kandil": 0,
+    "youngcoder45/ghost": 1,
+    "youngcoder45/whatsie": 1,
+    "youngcoder45/developer-portfolios": 0,
+    "youngcoder45/Vidya": 3,
+    "youngcoder45/Mensinator": 1,
+    "youngcoder45/fuzz-wall": 10,
+    "youngcoder45/KillSwitch": 0,
+    "youngcoder45/New-Niri-minimal-dots": 74,
+    "youngcoder45/discord-bot-in-rust": 2,
+    "youngcoder45/Inuitoko": 5,
+    "youngcoder45/discord-matrix-bridge": 1,
+    "youngcoder45/Discord-bot-in-Python": 6,
+    "youngcoder45/youngcoder45.github.io": 1,
+    "youngcoder45/Discord-Server-Exporter-Bot": 3,
+    "youngcoder45/Student-Performance-Predictor": 17,
+    "youngcoder45/.github": 0,
+    "youngcoder45/OpenCV-Math-Solver": 6,
+    "youngcoder45/editor-configs": 0,
+    "youngcoder45/Suspect-Game-In-Py": 0,
+    "youngcoder45/niri-utils": 18,
+    "youngcoder45/svc_intercom": 1,
+    "youngcoder45/My-Linux-Wallpapers": 15,
+    "youngcoder45/foundry": 1,
+    "youngcoder45/The-Online-Rubiks-Cube": 1,
+    "youngcoder45/Book-Portfolio": 2,
+    "youngcoder45/Projectfusion-Warpzones": 1,
+    "youngcoder45/Convit-Discord-Bot": 3,
+    "youngcoder45/Noctalia-Niri-Dotfiles": 2,
+    "youngcoder45/Ascendancy-Plugin-for-Minecraft": 1,
+    "youngcoder45/My-KDE-Dotfiles": 36,
+    "youngcoder45/StudyTaskManagement": 1,
+    "youngcoder45/Eigen-bot-In-Python": 4,
+    "youngcoder45/MC_Error.me": 0,
+    "youngcoder45/Gemispace-Social-media": 2,
+    "youngcoder45/ML-projects-in-python": 2,
+    "youngcoder45/Cool-Python-Games": 1,
+    "youngcoder45/PacMan-Game": 1,
+    "youngcoder45/Super-Mario-Game": 1
+  },
+  "repos": [
+    {
+      "name": "jiwa",
+      "fullName": "youngcoder45/jiwa",
+      "url": "https://github.com/youngcoder45/jiwa",
+      "description": "Just say “Hey Jiwa.” An open-source ChatGPT Skydive alternative for Windows and Mac. Open apps, click buttons and arrange windows by voice in Hindi, English or Hinglish.",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-12-23",
+      "pushedAt": "2026-12-23",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "Sunhelm",
+      "fullName": "youngcoder45/Sunhelm",
+      "url": "https://github.com/youngcoder45/Sunhelm",
+      "description": "Sunhelm is a small 2D pixel-art platformer made with Godot 4.7. Guide the knight across platforms, collect coins, and avoid patrolling slimes",
+      "language": "GDScript",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2026-12-22",
+      "pushedAt": "2026-12-22",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "QuotaWatch",
+      "fullName": "youngcoder45/QuotaWatch",
+      "url": "https://github.com/youngcoder45/QuotaWatch",
+      "description": "Self-hostable monitor for AI provider rate limits, quotas, API-key balances and spend. ",
+      "language": "TypeScript",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2026-12-22",
+      "pushedAt": "2026-12-22",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "After-the-Tone",
+      "fullName": "youngcoder45/After-the-Tone",
+      "url": "https://github.com/youngcoder45/After-the-Tone",
+      "description": "A 5-case browser mystery game. Explore recovered phones belonging to people who disappeared from contact, uncover the evidence across their apps, and decide how to respond.",
+      "language": "TypeScript",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2026-12-22",
+      "pushedAt": "2026-12-22",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "Algo_website",
+      "fullName": "youngcoder45/Algo_website",
+      "url": "https://github.com/youngcoder45/Algo_website",
+      "description": "",
+      "language": "TypeScript",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2026-12-21",
+      "pushedAt": "2026-12-21",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "Personal-Portfolio",
+      "fullName": "youngcoder45/Personal-Portfolio",
+      "url": "https://github.com/youngcoder45/Personal-Portfolio",
+      "description": "Personal developer portfolio showcasing projects, skills, and contact details.",
+      "language": "Astro",
+      "stars": 6,
+      "forks": 0,
+      "createdAt": "2025-05-22",
+      "pushedAt": "2026-12-21",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "Nusty",
+      "fullName": "youngcoder45/Nusty",
+      "url": "https://github.com/youngcoder45/Nusty",
+      "description": "Nusty - A Simple Notes taking App Made in Rust",
+      "language": "Rust",
+      "stars": 2,
+      "forks": 0,
+      "createdAt": "2026-12-10",
+      "pushedAt": "2026-12-20",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "hollow-meridian",
+      "fullName": "youngcoder45/hollow-meridian",
+      "url": "https://github.com/youngcoder45/hollow-meridian",
+      "description": "Sekiro-style posture combat in a Dota-style isometric arena, rebuilt from the original single-file prototype into a properly organised, better-looking web game.",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-12-20",
+      "pushedAt": "2026-12-20",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "plasma-panel-colorizer",
+      "fullName": "youngcoder45/plasma-panel-colorizer",
+      "url": "https://github.com/youngcoder45/plasma-panel-colorizer",
+      "description": "Latte-Dock and WM status bar customization for the KDE Plasma panels",
+      "language": "QML",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-12-17",
+      "pushedAt": "2026-12-19",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "youngcoder45",
+      "fullName": "youngcoder45/youngcoder45",
+      "url": "https://github.com/youngcoder45/youngcoder45",
+      "description": "Personal GitHub profile repository showcasing projects, open-source contributions, technical interests, and development journey.",
+      "language": "",
+      "stars": 5,
+      "forks": 0,
+      "createdAt": "2022-02-15",
+      "pushedAt": "2026-12-19",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "WSL",
+      "fullName": "youngcoder45/WSL",
+      "url": "https://github.com/youngcoder45/WSL",
+      "description": "Windows Subsystem for Linux",
+      "language": "C++",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-12-11",
+      "pushedAt": "2026-12-18",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "SiteSentry",
+      "fullName": "youngcoder45/SiteSentry",
+      "url": "https://github.com/youngcoder45/SiteSentry",
+      "description": "Multimodal Site Inspection & Material Verification Agent",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2026-12-03",
+      "pushedAt": "2026-12-17",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "luciole",
+      "fullName": "youngcoder45/luciole",
+      "url": "https://github.com/youngcoder45/luciole",
+      "description": "A smooth, native Wayland file manager. Fast previews, tabs, split view and Miller columns.",
+      "language": "C++",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-12-11",
+      "pushedAt": "2026-12-17",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "nsjail",
+      "fullName": "youngcoder45/nsjail",
+      "url": "https://github.com/youngcoder45/nsjail",
+      "description": "A lightweight process isolation tool that utilizes Linux namespaces, cgroups, rlimits and seccomp-bpf syscall filters, leveraging the Kafel BPF language for enhanced security.",
+      "language": "",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-12-11",
+      "pushedAt": "2026-12-16",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "flatman",
+      "fullName": "youngcoder45/flatman",
+      "url": "https://github.com/youngcoder45/flatman",
+      "description": "A terminal user interface (TUI) for managing Flatpak applications.",
+      "language": "C",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2026-08-14",
+      "pushedAt": "2026-12-16",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "kandil",
+      "fullName": "youngcoder45/kandil",
+      "url": "https://github.com/youngcoder45/kandil",
+      "description": "A fast, good-looking launcher for KDE Plasma 6, built on KRunner",
+      "language": "QML",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-11-23",
+      "pushedAt": "2026-12-15",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "ghost",
+      "fullName": "youngcoder45/ghost",
+      "url": "https://github.com/youngcoder45/ghost",
+      "description": "A git hosting platform",
+      "language": "TypeScript",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2026-09-21",
+      "pushedAt": "2026-12-13",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "whatsie",
+      "fullName": "youngcoder45/whatsie",
+      "url": "https://github.com/youngcoder45/whatsie",
+      "description": "Feature rich WhatsApp Client for Desktop Linux ",
+      "language": "C++",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2026-11-10",
+      "pushedAt": "2026-12-08",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "developer-portfolios",
+      "fullName": "youngcoder45/developer-portfolios",
+      "url": "https://github.com/youngcoder45/developer-portfolios",
+      "description": "A list of developer portfolios for your inspiration",
+      "language": "",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-11-27",
+      "pushedAt": "2026-11-27",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "Vidya",
+      "fullName": "youngcoder45/Vidya",
+      "url": "https://github.com/youngcoder45/Vidya",
+      "description": "A scalable, multi-tenant School ERP platform for managing students, attendance, fees, announcements, and school operations from a unified mobile-first system. Go + PostgreSQL backend, Flutter app.",
+      "language": "Go",
+      "stars": 3,
+      "forks": 0,
+      "createdAt": "2026-08-15",
+      "pushedAt": "2026-11-24",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "Mensinator",
+      "fullName": "youngcoder45/Mensinator",
+      "url": "https://github.com/youngcoder45/Mensinator",
+      "description": "Privacy-focused open-source period tracking app with customizable symptoms, cycle predictions, offline-first design, and zero data collection.",
+      "language": "Kotlin",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2026-03-25",
+      "pushedAt": "2026-11-21",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "fuzz-wall",
+      "fullName": "youngcoder45/fuzz-wall",
+      "url": "https://github.com/youngcoder45/fuzz-wall",
+      "description": "A minimal fuzzel-based wallpaper picker for Wayland and X11, supports swaybg, swww, feh, nitrogen and more.",
+      "language": "Shell",
+      "stars": 10,
+      "forks": 1,
+      "createdAt": "2026-05-10",
+      "pushedAt": "2026-11-21",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "KillSwitch",
+      "fullName": "youngcoder45/KillSwitch",
+      "url": "https://github.com/youngcoder45/KillSwitch",
+      "description": "An esoteric programming language built to break LLMs and coding agents. ",
+      "language": "",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-11-02",
+      "pushedAt": "2026-11-11",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "New-Niri-minimal-dots",
+      "fullName": "youngcoder45/New-Niri-minimal-dots",
+      "url": "https://github.com/youngcoder45/New-Niri-minimal-dots",
+      "description": "New Dotfiles for my niri config, future updates will be there, just open an issue",
+      "language": "Lua",
+      "stars": 74,
+      "forks": 8,
+      "createdAt": "2026-01-03",
+      "pushedAt": "2026-10-15",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "discord-bot-in-rust",
+      "fullName": "youngcoder45/discord-bot-in-rust",
+      "url": "https://github.com/youngcoder45/discord-bot-in-rust",
+      "description": "A Normal Discord Bot Made in Rust. This bot is only for learning purposes it may have random features.",
+      "language": "Rust",
+      "stars": 2,
+      "forks": 0,
+      "createdAt": "2026-09-12",
+      "pushedAt": "2026-09-12",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "Inuitoko",
+      "fullName": "youngcoder45/Inuitoko",
+      "url": "https://github.com/youngcoder45/Inuitoko",
+      "description": "A simple Discord Economy Bot",
+      "language": "Python",
+      "stars": 5,
+      "forks": 0,
+      "createdAt": "2026-08-12",
+      "pushedAt": "2026-08-30",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "discord-matrix-bridge",
+      "fullName": "youngcoder45/discord-matrix-bridge",
+      "url": "https://github.com/youngcoder45/discord-matrix-bridge",
+      "description": "Discord ↔ Matrix bridge bot built with Node.js and TypeScript for syncing messages between servers and rooms.",
+      "language": "TypeScript",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2026-05-17",
+      "pushedAt": "2026-08-15",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "Discord-bot-in-Python",
+      "fullName": "youngcoder45/Discord-bot-in-Python",
+      "url": "https://github.com/youngcoder45/Discord-bot-in-Python",
+      "description": "Main Moderation Bot for @thecodeversehub Discord Server with 2.5K members",
+      "language": "Python",
+      "stars": 6,
+      "forks": 4,
+      "createdAt": "2025-08-04",
+      "pushedAt": "2026-08-10",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "youngcoder45.github.io",
+      "fullName": "youngcoder45/youngcoder45.github.io",
+      "url": "https://github.com/youngcoder45/youngcoder45.github.io",
+      "description": "My Home Page",
+      "language": "HTML",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2026-07-20",
+      "pushedAt": "2026-07-20",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "Discord-Server-Exporter-Bot",
+      "fullName": "youngcoder45/Discord-Server-Exporter-Bot",
+      "url": "https://github.com/youngcoder45/Discord-Server-Exporter-Bot",
+      "description": "Export every piece of information available through the Discord API about a Discord server into structured files for analysis by AI models (ChatGPT, Claude, Gemini, DeepSeek) or human review.",
+      "language": "Python",
+      "stars": 3,
+      "forks": 1,
+      "createdAt": "2026-06-27",
+      "pushedAt": "2026-06-27",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "Student-Performance-Predictor",
+      "fullName": "youngcoder45/Student-Performance-Predictor",
+      "url": "https://github.com/youngcoder45/Student-Performance-Predictor",
+      "description": "An end-to-end Machine Learning project that predicts student academic performance using data preprocessing, feature engineering, model training, and a Streamlit-based interactive web application.",
+      "language": "Python",
+      "stars": 17,
+      "forks": 4,
+      "createdAt": "2026-06-25",
+      "pushedAt": "2026-06-25",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": ".github",
+      "fullName": "youngcoder45/.github",
+      "url": "https://github.com/youngcoder45/.github",
+      "description": "Default community health files, issue forms, pull request templates, and contributor guidelines used across all repositories owned by @youngcoder45",
+      "language": "",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-06-06",
+      "pushedAt": "2026-06-06",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "OpenCV-Math-Solver",
+      "fullName": "youngcoder45/OpenCV-Math-Solver",
+      "url": "https://github.com/youngcoder45/OpenCV-Math-Solver",
+      "description": "Real-time gesture-controlled math solver built with OpenCV and MediaPipe, allowing users to create and evaluate mathematical expressions using hand gestures and a webcam.",
+      "language": "Python",
+      "stars": 6,
+      "forks": 0,
+      "createdAt": "2025-06-22",
+      "pushedAt": "2026-03-26",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "editor-configs",
+      "fullName": "youngcoder45/editor-configs",
+      "url": "https://github.com/youngcoder45/editor-configs",
+      "description": "Personal development environment configurations for VS Code and Zed, designed for a fast, consistent, and distraction-free coding workflow across machines.",
+      "language": "",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-03-23",
+      "pushedAt": "2026-03-23",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "Suspect-Game-In-Py",
+      "fullName": "youngcoder45/Suspect-Game-In-Py",
+      "url": "https://github.com/youngcoder45/Suspect-Game-In-Py",
+      "description": "This is a Simple Fun based game Created completely in Python.",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2025-07-20",
+      "pushedAt": "2026-03-21",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "niri-utils",
+      "fullName": "youngcoder45/niri-utils",
+      "url": "https://github.com/youngcoder45/niri-utils",
+      "description": " A minimal, modular enhancement layer for the Niri Wayland compositor.",
+      "language": "Rust",
+      "stars": 18,
+      "forks": 1,
+      "createdAt": "2026-03-18",
+      "pushedAt": "2026-03-20",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "svc_intercom",
+      "fullName": "youngcoder45/svc_intercom",
+      "url": "https://github.com/youngcoder45/svc_intercom",
+      "description": "Adds per world broadcasts of voice or file to Simple Voice Chat",
+      "language": "Java",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2026-03-09",
+      "pushedAt": "2026-03-11",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "My-Linux-Wallpapers",
+      "fullName": "youngcoder45/My-Linux-Wallpapers",
+      "url": "https://github.com/youngcoder45/My-Linux-Wallpapers",
+      "description": "Wallpapers for my linux setup",
+      "language": "",
+      "stars": 15,
+      "forks": 1,
+      "createdAt": "2026-03-11",
+      "pushedAt": "2026-03-11",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "foundry",
+      "fullName": "youngcoder45/foundry",
+      "url": "https://github.com/youngcoder45/foundry",
+      "description": "A CLI-based project manager for much better development flow.",
+      "language": "Go",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2026-03-05",
+      "pushedAt": "2026-03-05",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "The-Online-Rubiks-Cube",
+      "fullName": "youngcoder45/The-Online-Rubiks-Cube",
+      "url": "https://github.com/youngcoder45/The-Online-Rubiks-Cube",
+      "description": "A small interactive 3D cube demo built with HTML, JavaScript and styles (Sass). The project renders a rotating cube effect and includes subtle UI/visual polish.",
+      "language": "JavaScript",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2026-03-05",
+      "pushedAt": "2026-03-05",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "Book-Portfolio",
+      "fullName": "youngcoder45/Book-Portfolio",
+      "url": "https://github.com/youngcoder45/Book-Portfolio",
+      "description": " A 3D, book-style version of my personal portfolio, built with HTML, CSS, and a small amount of vanilla JavaScript. Each \"page\" showcases a different part of my profile: introduction, experience, services, skills, featured project, and a contact form.",
+      "language": "HTML",
+      "stars": 2,
+      "forks": 0,
+      "createdAt": "2026-03-05",
+      "pushedAt": "2026-03-05",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "Projectfusion-Warpzones",
+      "fullName": "youngcoder45/Projectfusion-Warpzones",
+      "url": "https://github.com/youngcoder45/Projectfusion-Warpzones",
+      "description": "A 1.21.11 paper plugin for my SCP roleplay server for creating non-traditional elevators.",
+      "language": "Java",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2026-03-04",
+      "pushedAt": "2026-03-05",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "Convit-Discord-Bot",
+      "fullName": "youngcoder45/Convit-Discord-Bot",
+      "url": "https://github.com/youngcoder45/Convit-Discord-Bot",
+      "description": "An indie game discord bot which based on economy and minigames.",
+      "language": "Python",
+      "stars": 3,
+      "forks": 0,
+      "createdAt": "2025-12-31",
+      "pushedAt": "2026-01-03",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "Noctalia-Niri-Dotfiles",
+      "fullName": "youngcoder45/Noctalia-Niri-Dotfiles",
+      "url": "https://github.com/youngcoder45/Noctalia-Niri-Dotfiles",
+      "description": "Dotfiles for my niri configration with Noctalia Shell",
+      "language": "QML",
+      "stars": 2,
+      "forks": 1,
+      "createdAt": "2025-12-14",
+      "pushedAt": "2025-12-17",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "Ascendancy-Plugin-for-Minecraft",
+      "fullName": "youngcoder45/Ascendancy-Plugin-for-Minecraft",
+      "url": "https://github.com/youngcoder45/Ascendancy-Plugin-for-Minecraft",
+      "description": "A mystical plugin for Minecraft which adds magic, perma-death, relics and rituals.",
+      "language": "Java",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2025-12-02",
+      "pushedAt": "2025-12-08",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "My-KDE-Dotfiles",
+      "fullName": "youngcoder45/My-KDE-Dotfiles",
+      "url": "https://github.com/youngcoder45/My-KDE-Dotfiles",
+      "description": "Personalized KDE Plasma dotfiles featuring custom KWin configurations, Neovim setup, Fish shell, Kitty terminal, Fastfetch, and productivity-focused Linux workflows.",
+      "language": "Lua",
+      "stars": 36,
+      "forks": 3,
+      "createdAt": "2025-11-24",
+      "pushedAt": "2025-11-24",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "StudyTaskManagement",
+      "fullName": "youngcoder45/StudyTaskManagement",
+      "url": "https://github.com/youngcoder45/StudyTaskManagement",
+      "description": "This app Manages Your Added tasks and reminds you to complete them. Also you can log your completed tasks and track them.",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2025-07-20",
+      "pushedAt": "2025-11-17",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "Eigen-bot-In-Python",
+      "fullName": "youngcoder45/Eigen-bot-In-Python",
+      "url": "https://github.com/youngcoder45/Eigen-bot-In-Python",
+      "description": "A crazy fun discord bot",
+      "language": "Python",
+      "stars": 4,
+      "forks": 1,
+      "createdAt": "2025-09-07",
+      "pushedAt": "2025-11-04",
+      "fork": false,
+      "archived": true
+    },
+    {
+      "name": "MC_Error.me",
+      "fullName": "youngcoder45/MC_Error.me",
+      "url": "https://github.com/youngcoder45/MC_Error.me",
+      "description": "Music website with player, playlists, and browseable tracks (front-end + backend).",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2022-05-28",
+      "pushedAt": "2025-10-17",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "Gemispace-Social-media",
+      "fullName": "youngcoder45/Gemispace-Social-media",
+      "url": "https://github.com/youngcoder45/Gemispace-Social-media",
+      "description": "Full-stack social networking application featuring real-time messaging, content feeds, meme creation tools, Firebase authentication, and AI-enhanced user experiences.",
+      "language": "TypeScript",
+      "stars": 2,
+      "forks": 1,
+      "createdAt": "2025-08-05",
+      "pushedAt": "2025-10-14",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "ML-projects-in-python",
+      "fullName": "youngcoder45/ML-projects-in-python",
+      "url": "https://github.com/youngcoder45/ML-projects-in-python",
+      "description": "Collection of machine learning projects in Python..beginner to advanced, with notebooks and code. ",
+      "language": "Python",
+      "stars": 2,
+      "forks": 0,
+      "createdAt": "2025-08-04",
+      "pushedAt": "2025-09-18",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "Cool-Python-Games",
+      "fullName": "youngcoder45/Cool-Python-Games",
+      "url": "https://github.com/youngcoder45/Cool-Python-Games",
+      "description": "A collection of early projects made for fun and learning: Ping Pong, Space Invaders, Turtle Race, and Tic Tac Toe. All games are small, self-contained, and built with Python’s Turtle graphics or Tkinter. These projects are perfect for beginners who want to explore simple graphics, event handling, and game logic.",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2022-08-19",
+      "pushedAt": "2025-08-16",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "PacMan-Game",
+      "fullName": "youngcoder45/PacMan-Game",
+      "url": "https://github.com/youngcoder45/PacMan-Game",
+      "description": "This is the simple pacman Game ",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2022-03-10",
+      "pushedAt": "2022-03-10",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "Super-Mario-Game",
+      "fullName": "youngcoder45/Super-Mario-Game",
+      "url": "https://github.com/youngcoder45/Super-Mario-Game",
+      "description": "Simple game",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "createdAt": "2022-03-10",
+      "pushedAt": "2022-03-10",
+      "fork": false,
+      "archived": false
+    }
+  ]
+}
