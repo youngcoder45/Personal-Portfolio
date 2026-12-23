@@ -1,7 +1,7 @@
 # Graph Report - Portfolio  (2026-12-24)
 
 ## Corpus Check
-- 106 files · ~59,041 words
+- 106 files · ~59,080 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .woff2 3, .example 1, (none) 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7903524a`
+- Built from commit: `b457cc29`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -70,18 +70,18 @@
 4. `run()` - 18 edges
 5. `initCommandPalette()` - 16 edges
 6. `load()` - 11 edges
-7. `PortfolioSection` - 10 edges
-8. `scripts` - 10 edges
+7. `scripts` - 10 edges
+8. `PortfolioSection` - 10 edges
 9. `loadGitHubData()` - 9 edges
-10. `renderResults()` - 7 edges
+10. `updates` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `run()` --calls--> `runLinux()`  [EXTRACTED]
   src/scripts/shell.ts → src/scripts/linux.ts
-- `initCommandPalette()` --calls--> `apply()`  [EXTRACTED]
-  src/scripts/palette.ts → src/scripts/theme.ts
 - `helpCmd()` --calls--> `linuxHelp()`  [EXTRACTED]
   src/scripts/shell.ts → src/scripts/linux.ts
+- `initCommandPalette()` --calls--> `apply()`  [EXTRACTED]
+  src/scripts/palette.ts → src/scripts/theme.ts
 
 ## Import Cycles
 - None detected.
@@ -102,7 +102,7 @@ Nodes (36): PALETTE_HINT, SEARCH_GROUPS, SearchGroup, SearchItem, Theme, themes,
 
 ### Community 3 - "package.json"
 Cohesion: 0.06
-Nodes (38): noteLastmods(), NOTES_DIR, serialize(), dependencies, astro@^7.5.3, @astrojs/mdx@^8.2.1, @astrojs/rss@^4.0.20, @astrojs/sitemap@^3.7.7 (+30 more)
+Nodes (38): noteLastmods(), NOTES_DIR, serialize(), dependencies, astro@^7.5.3, @astrojs/mdx@^8.2.1, @astrojs/rss@^4.0.20, @astrojs/sitemap@^3.7.8 (+30 more)
 
 ### Community 4 - "linux.ts"
 Cohesion: 0.13
