@@ -853,17 +853,13 @@ section {
   margin-left: 0.35rem;
   min-width: 0;
   flex: 1 1 auto;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .win-bar .meta {
   margin-left: auto;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   color: var(--fg-faint);
-  white-space: nowrap;
 }
 
 /* ---------- terminal / shell ---------- */
@@ -1444,9 +1440,8 @@ section {
   max-width: 60%;
   color: var(--fg-faint);
   font-size: 0.68rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  text-align: right;
 }
 .tc-blurb {
   color: var(--fg-dim);
@@ -2869,7 +2864,6 @@ html.js .explorer-controls {
 }
 .rail-index {
   font-variant-numeric: tabular-nums;
-  opacity: 0.65;
 }
 .rail-label {
   white-space: nowrap;
@@ -3766,6 +3760,18 @@ h1, h2, h3, h4, h5, h6,
 .st-state.ok { color: var(--green); }
 .st-state.warn { color: var(--amber); }
 .st-state.err { color: var(--red); }
+
+@media (max-width: 600px) {
+  .status-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .35rem;
+    overflow-wrap: anywhere;
+  }
+  .st-name { grid-column: 1 / -1; }
+  .win .win-bar { flex-wrap: wrap; }
+  .win .win-bar .title { flex: 1 1 8rem; }
+  .win .win-bar .meta { max-width: 100%; }
+}
 
 .st-rtt {
   color: var(--fg-dim);

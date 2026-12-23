@@ -242,9 +242,7 @@ const payload = books.map((b) => ({
     font-size: 0.78rem;
     line-height: 1.15;
     max-height: 118px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    text-wrap: balance;
   }
   .bs-spine-author {
     font-family: var(--font-body);
@@ -252,9 +250,7 @@ const payload = books.map((b) => ({
     letter-spacing: 0.03em;
     opacity: 0.85;
     max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
   .bs-spine:hover,
   .bs-spine:focus-visible {
@@ -349,8 +345,8 @@ const payload = books.map((b) => ({
       width: 84px;
     }
     .bs-spine {
-      width: 46px;
-      height: 178px;
+      width: 62px;
+      height: 196px;
     }
     .bs-spine-title {
       max-height: 96px;
