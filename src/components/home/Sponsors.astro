@@ -1,0 +1,41 @@
+---
+import Section from '../Section.astro';
+import type { PortfolioSection } from '../../data/sections';
+import data from '../../data/sponsors.json';
+
+interface Props { section: PortfolioSection }
+const { section } = Astro.props;
+const sponsors: { name: string; url?: string }[] = data.sponsors;
+---
+
+<Section {...section}>
+  <div class="seats">
+    {sponsors.length ? (
+      <ul aria-label="Current sponsors">
+        {sponsors.map(({ name, url }) => <li>{url ? <a href={url}>{name}</a> : name}</li>)}
+      </ul>
+    ) : <p>none yet</p>}
+    <a href="/sponsor/" class="seat">
+      <span aria-hidden="true">[+]</span>
+      <span><strong>Be a sponsor and secure a seat here.</strong> Support me for my work.</span>
+    </a>
+  </div>
+</Section>
+
+<style>
+  .seats { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+  p, ul { margin: 0; color: var(--fg-dim); font-family: var(--font-mono); }
+  ul { padding: 0; list-style: none; display: flex; gap: 1rem; flex-wrap: wrap; }
+  .seat {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    padding: 1rem;
+    border: 1px dashed var(--border-hi);
+    border-radius: var(--radius);
+    color: var(--fg);
+  }
+  .seat span:first-child { font: bold 1.2rem var(--font-mono); color: var(--accent); }
+  .seat strong { display: block; }
+  .seat:is(:hover, :focus-visible) { background: var(--bg-2); border-color: var(--accent); }
+</style>

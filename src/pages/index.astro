@@ -8,6 +8,7 @@ import FeaturedProjects from '../components/home/FeaturedProjects.astro';
 import RecentNotes from '../components/home/RecentNotes.astro';
 import Environment from '../components/home/Environment.astro';
 import Contact from '../components/home/Contact.astro';
+import Sponsors from '../components/home/Sponsors.astro';
 import GitHub from '../components/home/GitHub.astro';
 import Bookmarks from '../components/home/Bookmarks.astro';
 import { enabledSections, type SectionId } from '../data/sections';
@@ -21,6 +22,7 @@ const sectionComponents: Record<SectionId, typeof ManPage> = {
   environment: Environment,
   bookmarks: Bookmarks,
   github: GitHub,
+  sponsors: Sponsors,
   contact: Contact,
 };
 ---

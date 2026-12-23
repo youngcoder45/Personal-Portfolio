@@ -6,6 +6,7 @@ export type SectionId =
   | 'environment'
   | 'bookmarks'
   | 'github'
+  | 'sponsors'
   | 'contact';
 
 export type PortfolioSection = {
@@ -79,8 +80,16 @@ export const portfolioSections: PortfolioSection[] = [
     enabled: true,
   },
   {
-    id: 'contact',
+    id: 'sponsors',
     index: '08',
+    label: 'sponsors',
+    title: 'sponsors',
+    path: '~/var/log/sponsors.list',
+    enabled: true,
+  },
+  {
+    id: 'contact',
+    index: '09',
     label: 'contact',
     title: 'contact',
     path: '~/.local/share/aditya/contact',
