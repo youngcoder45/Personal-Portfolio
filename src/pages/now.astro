@@ -37,8 +37,8 @@ const recentNotes = (await getCollection('notes'))
       <div class="win-body">
         <p class="lead-line">{nowData.headline}</p>
         <p class="dim-line">
-          <span class="k">location:</span> {nowData.location} ·
-          <a href="/pings/">ping policy</a> ·
+          <span class="k">location:</span> {nowData.location} ·{' '}
+          <a href="/pings/">ping policy</a> ·{' '}
           <a href="/status/">site status</a>
         </p>
 

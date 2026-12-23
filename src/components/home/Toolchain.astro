@@ -21,12 +21,12 @@ const levelFilterOptions = [
   <div class="tc-container" data-toolchain>
     <div class="tc-header-row">
       <p class="tc-note">
-        <span aria-hidden="true">＄</span> <code>aditya --manifest</code> · {skillGroups.length} bundles ·
+        <span aria-hidden="true">＄</span> <code>aditya --manifest</code> · {skillGroups.length} bundles ·{' '}
         <span data-tc-count>{totalSkillsCount} packages</span> ·
-        proficiency is tagged honestly:
-        <span class="tc-tag lv-5">expert</span>
-        <span class="tc-tag lv-4">strong</span>
-        <span class="tc-tag lv-3">working</span>
+        proficiency is tagged honestly:{' '}
+        <span class="tc-tag lv-5">expert</span>{' '}
+        <span class="tc-tag lv-4">strong</span>{' '}
+        <span class="tc-tag lv-3">working</span>{' '}
         <span class="tc-tag lv-2">learning</span>
       </p>
 
@@ -129,7 +129,7 @@ const levelFilterOptions = [
 
     <!-- Empty Search State -->
     <p class="tc-empty" data-tc-empty hidden>
-      <span class="tc-empty-prompt">&gt;_</span> no packages matched the active filters -
+      <span class="tc-empty-prompt">&gt;_</span> no packages matched the active filters -{' '}
       <button type="button" class="tc-reset-btn" data-tc-reset>clear filters</button>
     </p>
 
