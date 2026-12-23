@@ -5,9 +5,10 @@
  * call, and no fetch code ever reaches the client bundle. Every failure
  * degrades to labelled, authored data instead of failing the build:
  *
- * - `GITHUB_TOKEN` (optional) unlocks the contribution calendar via the
- *   GraphQL API. Without it the calendar is simply unavailable and the UI
- *   says so explicitly.
+ * - `GITHUB_TOKEN` unlocks the full contribution calendar via the GraphQL
+ *   API, including private contributions and commits. Without the token the
+ *   build falls back to the bundled public-only snapshot in src/data/github.json.
+ *   The UI labels which source is in use.
  * - Repo star counts and the public-repo count are fetched from the public
  *   REST API (authenticated if a token exists, anonymous otherwise) for both
  *   repo owners (`youngcoder45` and the `TheCodeVerseHub` org).
@@ -45,6 +46,9 @@ export type GitHubData = {
   /** Star counts keyed by `owner/repo`. */
   repoStars: Record<string, number>;
   calendar: ContributionCalendar | null;
+  /** Where the calendar came from: a token-backed GraphQL fetch (includes
+   * private contributions) or the bundled public-only snapshot. */
+  calendarSource?: 'token' | 'snapshot';
   /** Newest public repos, used for the small repo strip under the grid. */
   newRepos?: NewRepo[];
 };
@@ -71,6 +75,7 @@ function bundledData(): GitHubData | null {
       typeof BUNDLED.profile?.publicRepos === 'number' ? BUNDLED.profile.publicRepos : null,
     repoStars: BUNDLED.repoStars ?? {},
     calendar: BUNDLED.calendar,
+    calendarSource: 'snapshot',
     newRepos: BUNDLED.newRepos ?? [],
   };
 }
@@ -80,11 +85,16 @@ function withBundled(data: GitHubData | null): GitHubData | null {
   const bundled = bundledData();
   if (!bundled) return data;
   if (!data) return bundled;
+  const calendar = data.calendar ?? bundled.calendar;
+  const calendarSource: 'token' | 'snapshot' = data.calendar
+    ? (data.calendarSource ?? (data.source === 'token' ? 'token' : 'snapshot'))
+    : 'snapshot';
   return {
     ...data,
     publicRepos: data.publicRepos ?? bundled.publicRepos,
     repoStars: { ...bundled.repoStars, ...data.repoStars },
-    calendar: data.calendar ?? bundled.calendar,
+    calendar,
+    calendarSource,
     newRepos: data.newRepos?.length ? data.newRepos : bundled.newRepos,
   };
 }
@@ -278,14 +288,29 @@ let memo: Promise<GitHubData | null> | null = null;
 
 async function load(): Promise<GitHubData | null> {
   const cached = await readCache();
-  if (cached && Date.now() - Date.parse(cached.fetchedAt) < CACHE_TTL_MS) return withBundled(cached);
-
   const authToken = token();
+  const cachedFresh = Boolean(cached && Date.now() - Date.parse(cached.fetchedAt) < CACHE_TTL_MS);
+  // A tokenless build must never mask a later token build: only reuse a
+  // fresh public cache when there is still no token, or when that cache was
+  // itself fetched with a token (so it already has the private contributions).
+  const usableCache =
+    cachedFresh && cached && (!authToken || (cached.source === 'token' && Boolean(cached.calendar)));
+  if (usableCache) return withBundled(cached);
+
   try {
-    const [repoStars, publicRepos, calendar] = await Promise.all([
+    let calendar: ContributionCalendar | null = null;
+    if (authToken) {
+      try {
+        calendar = await fetchCalendar(authToken);
+      } catch (err) {
+        console.warn(
+          `[github] calendar fetch failed (${err instanceof Error ? err.message : String(err)}); using bundled snapshot`,
+        );
+      }
+    }
+    const [repoStars, publicRepos] = await Promise.all([
       fetchRepoStars(authToken),
       fetchPublicRepos(authToken),
-      fetchCalendar(authToken),
     ]);
     const base: GitHubData = {
       fetchedAt: new Date().toISOString(),
@@ -293,12 +318,15 @@ async function load(): Promise<GitHubData | null> {
       publicRepos,
       repoStars,
       calendar,
+      calendarSource: calendar ? 'token' : 'snapshot',
       newRepos: bundledData()?.newRepos,
     };
     const data = withBundled(base) ?? base;
     await writeCache(data);
     console.log(
-      `[github] fetched ${Object.keys(repoStars).length} repo star counts via ${authToken ? 'token' : 'anonymous'} API; calendar: ${calendar ? 'ok' : 'unavailable'}`,
+      `[github] fetched ${Object.keys(repoStars).length} repo star counts via ${authToken ? 'token' : 'anonymous'} API; calendar: ${
+        data.calendarSource === 'token' ? `token (${data.calendar?.total ?? 0} contributions)` : 'public snapshot fallback'
+      }`,
     );
     return data;
   } catch (err) {
