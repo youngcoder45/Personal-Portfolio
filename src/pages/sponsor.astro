@@ -5,7 +5,7 @@ import { identity } from '../lib/profile';
 import data from '../data/sponsors.json';
 
 const tier = data.tier;
-const hasQr = Boolean(data.upiId && data.upiQr);
+const hasQr = Boolean(data.upiQr);
 const qrSrc = data.upiQr ? (data.upiQr.startsWith('/') ? data.upiQr : `/${data.upiQr}`) : '';
 const amount = `${tier.currency === 'INR' ? '₹' : tier.currency + ' '}${tier.price}`;
 const sponsors = data.sponsors as { name: string; url?: string }[];
@@ -80,8 +80,17 @@ const sponsors = data.sponsors as { name: string; url?: string }[];
         <div class="win-body sponsor-pay">
           {hasQr ? (
             <>
-              <img class="sponsor-qr" src={qrSrc} alt={`UPI QR code for ${data.upiId}`} width="220" height="220" />
-              <p class="sponsor-upi"><span class="dim">UPI ID:</span> <code>{data.upiId}</code></p>
+              <img
+                class="sponsor-qr"
+                src={qrSrc}
+                alt={data.upiId ? `UPI QR code for ${data.upiId}` : 'UPI QR code for sponsoring Aditya Verma'}
+                width="220"
+                height="220"
+                loading="lazy"
+              />
+              {data.upiId && (
+                <p class="sponsor-upi"><span class="dim">UPI ID:</span> <code>{data.upiId}</code></p>
+              )}
               <p class="dim-line">Scan with any UPI app. Set the amount to {amount}.</p>
             </>
           ) : (
@@ -184,9 +193,10 @@ const sponsors = data.sponsors as { name: string; url?: string }[];
     height: 220px;
     max-width: 100%;
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: #fff;
-    padding: 0.5rem;
+    border-radius: 10px;
+    background: transparent;
+    padding: 0;
+    display: block;
   }
   .sponsor-qr-placeholder {
     display: grid;

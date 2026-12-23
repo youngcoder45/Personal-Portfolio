@@ -6,7 +6,7 @@
     "period": "month"
   },
   "upiId": "",
-  "upiQr": "",
+  "upiQr": "/images/qr.png",
   "note": "Sponsor my open-source work. One simple tier: 100 rupees per month.",
   "sponsors": []
 }
