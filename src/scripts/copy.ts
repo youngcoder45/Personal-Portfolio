@@ -1,4 +1,4 @@
-// Copy-to-clipboard for the `git clone` command. Uses the async clipboard API
+// Copy commands and contact details. Uses the async clipboard API
 // where available and falls back to a hidden textarea on insecure origins.
 
 const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-copy]'));
@@ -8,8 +8,10 @@ for (const button of buttons) {
   if (!text) continue;
 
   const label = button.querySelector<HTMLElement>('[data-copy-label]');
+  const original = label?.textContent ?? 'copy';
+  button.hidden = false;
   const status =
-    button.closest('.clone-block')?.querySelector<HTMLElement>('[data-copy-status]') ?? null;
+    button.closest('.clone-block, [data-copy-group]')?.querySelector<HTMLElement>('[data-copy-status]') ?? null;
   let timer = 0;
 
   const announce = (message: string, ok: boolean) => {
@@ -19,14 +21,14 @@ for (const button of buttons) {
     window.clearTimeout(timer);
     timer = window.setTimeout(() => {
       button.dataset.state = '';
-      if (label) label.textContent = 'copy';
+      if (label) label.textContent = original;
       if (status) status.textContent = '';
     }, 2200);
   };
 
   const legacyExecCommand = (
     document as unknown as { execCommand: (command: string) => boolean }
-  ).execCommand.bind(document);
+  ).execCommand?.bind(document);
 
   const legacyCopy = () => {
     const field = document.createElement('textarea');
@@ -39,7 +41,7 @@ for (const button of buttons) {
     field.select();
     let ok = false;
     try {
-      ok = legacyExecCommand('copy');
+      ok = legacyExecCommand?.('copy') ?? false;
     } catch {
       ok = false;
     }
@@ -56,7 +58,7 @@ for (const button of buttons) {
       ok = legacyCopy();
     }
     announce(
-      ok ? 'Clone command copied to the clipboard.' : 'Copy failed. Select the command and copy it manually.',
+      ok ? 'Copied to the clipboard.' : 'Copy failed. Select the text and copy it manually.',
       ok,
     );
   });

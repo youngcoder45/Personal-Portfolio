@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { themes } from '../data/themes';
+import { bookmarks } from '../data/bookmarks.json';
 import { getCollection } from 'astro:content';
 import { identity, socials, paletteLinks } from '../lib/profile';
 import TopBar from './TopBar.astro';
@@ -73,6 +74,12 @@ const searchContent = JSON.stringify([
           (k) => typeof k === 'string' && k.length > 0,
         ),
       })),
+  },
+  {
+    title: 'Saved bookmarks',
+    items: bookmarks.map(({ title, domain, tags, url }) => ({
+      label: title, icon: 'link', href: url, keywords: [domain, ...tags],
+    })),
   },
   {
     title: 'Links',
@@ -233,7 +240,7 @@ const schema = JSON.stringify({
           <input
             type="text"
             id="cmd-palette-input"
-            placeholder="Search pages, projects..."
+            placeholder="Search pages, projects, bookmarks…"
             autocomplete="off"
             spellcheck="false"
             role="combobox"
@@ -250,7 +257,7 @@ const schema = JSON.stringify({
           <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
           <span><kbd>↵</kbd> Open</span>
           <span><kbd>ESC</kbd> Close</span>
-          <button type="button" id="cmd-palette-back" class="cmd-back" data-cmd-action="back">← back</button>
+          <button type="button" id="cmd-palette-back" class="cmd-back" data-cmd-action="back">home</button>
           <button type="button" id="cmd-palette-clear" class="cmd-clear" data-cmd-action="clear">clear recents</button>
         </div>
       </div>

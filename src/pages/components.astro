@@ -1,6 +1,7 @@
 ---
 import Layout from '../components/Layout.astro';
 import Section from '../components/Section.astro';
+import Demo from '../components/Demo.astro';
 import { identity } from '../lib/profile';
 import data from '../data/components.json';
 
@@ -57,7 +58,7 @@ const external = data.components.filter((c) => c.origin !== 'site');
             <div class="win-body">
               <p class="comp-sum">{c.summary}</p>
               <div class="comp-links">
-                <a class="btn" href={c.demoUrl}>demo</a>
+                <Demo {...c} />
                 {c.sourceUrl && (
                   <a class="btn" href={c.sourceUrl} target="_blank" rel="noopener noreferrer">
                     source ↗

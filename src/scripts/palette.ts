@@ -132,7 +132,11 @@ export function initCommandPalette(): void {
   function loadRecents(): SearchItem[] {
     try {
       const raw = JSON.parse(localStorage.getItem(RECENTS_KEY) ?? '[]') as SearchItem[];
-      return Array.isArray(raw) ? raw.slice(0, RECENTS_CAP) : [];
+      if (!Array.isArray(raw)) return [];
+      const known = SEARCH_GROUPS_ORDERED.flatMap(group => group.items);
+      return raw.slice(0, RECENTS_CAP).flatMap(saved =>
+        known.find(item => saved?.href ? item.href === saved.href : saved?.action && item.action === saved.action) ?? []
+      );
     } catch {
       return [];
     }
@@ -175,25 +179,18 @@ export function initCommandPalette(): void {
       a.href = '#';
       a.dataset.action = item.action;
     }
-    const label = escapeHtml(item.label);
     const icon = document.createElement('span');
     icon.className = 'cmd-icon';
     icon.innerHTML = svgIcon(item.icon);
     const text = document.createElement('span');
     text.className = 'cmd-label';
-    let html = '';
-    let source = 0;
-    const escapedIndices = new Map<number, number>();
     for (let i = 0; i < item.label.length; i++) {
-      const esc = escapeHtml(item.label[i]);
-      for (let k = 0; k < esc.length; k++) escapedIndices.set(source + k, i);
-      source += esc.length;
+      if (indices.has(i)) {
+        const mark = document.createElement('mark');
+        mark.textContent = item.label[i];
+        text.append(mark);
+      } else text.append(item.label[i]);
     }
-    for (let i = 0; i < label.length; i++) {
-      const ch = label[i];
-      html += indices.has(escapedIndices.get(i) ?? i) ? `<mark>${ch}</mark>` : ch;
-    }
-    text.innerHTML = html;
     a.append(icon, text);
     items.push(a);
     return a;
@@ -222,6 +219,7 @@ export function initCommandPalette(): void {
       if (recents.length > 0) addGroup('Recent', recents);
     }
     for (const group of SEARCH_GROUPS_ORDERED) addGroup(group.title, group.items);
+    if (q) rendered.sort((a, b) => b.entries[0].score - a.entries[0].score);
 
     for (const group of rendered) {
       const head = document.createElement('div');
@@ -283,7 +281,7 @@ export function initCommandPalette(): void {
     document.body.style.overflow = 'hidden';
     renderResults();
     input.setAttribute('aria-expanded', 'true');
-    window.setTimeout(() => input.focus(), 50);
+    input.focus();
   }
 
   function close(): void {
@@ -325,9 +323,6 @@ export function initCommandPalette(): void {
       e.preventDefault();
       selectedIndex = Math.max(0, selectedIndex - 1);
       updateSelection();
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      goBack();
     } else if (e.key === 'Enter') {
       e.preventDefault();
       const target = items[selectedIndex] ?? items[0];
@@ -362,10 +357,6 @@ export function initCommandPalette(): void {
   });
 
   back?.addEventListener('click', () => {
-    goBack();
-  });
-
-  document.getElementById('cmd-palette-back')?.addEventListener('click', () => {
     goBack();
   });
 

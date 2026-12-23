@@ -1,5 +1,7 @@
 ---
 import Section from '../Section.astro';
+import Demo from '../Demo.astro';
+import { components } from '../../data/components.json';
 import { neofetch } from '../../lib/profile';
 import type { PortfolioSection } from '../../data/sections';
 
@@ -41,4 +43,26 @@ const { section } = Astro.props as Props;
       </div>
     </div>
   </div>
+  <div class="tools">
+    <span>~/bin</span>
+    {components.filter(c => ['terminal', 'command-palette', 'theme-picker'].includes(c.id)).map(c => (
+      <Demo {...c}>{c.title}</Demo>
+    ))}
+    <a href="/components/">all {components.length} components</a>
+  </div>
 </Section>
+
+<style>
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .7rem;
+    margin-top: 1rem;
+    font: .85rem var(--font-mono);
+  }
+  .tools span { color: var(--fg-dim); }
+  @media (max-width: 520px) {
+    .tools { display: grid; }
+  }
+</style>

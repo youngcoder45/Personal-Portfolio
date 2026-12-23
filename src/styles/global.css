@@ -2744,9 +2744,8 @@ html.js .explorer-controls {
   color: var(--accent);
 }
 .cmd-item .cmd-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 .cmd-item mark {
   background: transparent;

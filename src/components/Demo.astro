@@ -1,0 +1,34 @@
+---
+interface Props { id: string; demoUrl: string; title: string }
+const { id, demoUrl, title } = Astro.props;
+const controls: Record<string, string> = {
+  terminal: 'termToggle',
+  'command-palette': 'paletteToggle',
+  'theme-picker': 'themeToggle',
+  'retro-badges': 'snakeBadgeBtn',
+};
+const target = controls[id];
+---
+
+{target ? (
+  <button type="button" class="btn" data-launch={target} hidden>
+    <slot>{id === 'retro-badges' ? 'play Snake' : `try ${title}`}</slot>
+  </button>
+) : <a class="btn" href={id === 'bookshelf' ? '/about/#reading' : demoUrl}>demo</a>}
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-launch]')) {
+    const target = document.getElementById(button.dataset.launch!);
+    if (!target) continue;
+    button.hidden = false;
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      target.click();
+    });
+  }
+</script>
+
+<style>
+  button[hidden] { display: none; }
+  button { cursor: pointer; white-space: normal; min-height: 44px; }
+</style>

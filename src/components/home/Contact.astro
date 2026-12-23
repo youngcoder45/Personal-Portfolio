@@ -26,7 +26,7 @@ const { section } = Astro.props as Props;
   </a>
   <div class="link-grid">
     {
-      socials.map((s) => (
+      socials.filter(s => !s.href.startsWith('mailto:')).map((s) => (
         <a class="link-cell" href={s.href} target="_blank" rel="noopener noreferrer">
           <span class="ln">{s.label}</span>
           <span class="pv">{s.hint}</span>
@@ -34,6 +34,14 @@ const { section } = Astro.props as Props;
         </a>
       ))
     }
+    <div class="link-cell" data-copy-group>
+      <span class="ln">Email</span>
+      <a class="pv" href={`mailto:${identity.email}`}>{identity.email}</a>
+      <button class="btn" type="button" data-copy={identity.email} hidden>
+        <span data-copy-label>copy email</span>
+      </button>
+      <span class="sr-only" role="status" data-copy-status></span>
+    </div>
   </div>
   <p style="margin-top:1.2rem;font-size:.8rem;color:var(--fg-dim)">
     &gt;_ open for: systems &amp; embedded internships · FOSS collabs · “help i bricked my ESP32” –
@@ -53,3 +61,12 @@ const { section } = Astro.props as Props;
     </div>
   </div>
 </Section>
+
+<script>
+  import '../../scripts/copy';
+</script>
+
+<style>
+  button[hidden] { display: none; }
+  button { margin-top: .35rem; align-self: start; cursor: pointer; min-height: 44px; }
+</style>
