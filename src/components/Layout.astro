@@ -7,6 +7,7 @@ import FooterBar from './FooterBar.astro';
 import RetroBadges from './RetroBadges.astro';
 import BootScreen from './BootScreen.astro';
 import ReadingProgress from './ReadingProgress.astro';
+import Term from './Term.astro';
 
 interface Props {
   title?: string;
@@ -216,6 +217,7 @@ const schema = JSON.stringify({
       </div>
     </main>
     <FooterBar />
+    <Term />
     <div
       id="cmd-palette"
       class="cmd-palette-overlay"

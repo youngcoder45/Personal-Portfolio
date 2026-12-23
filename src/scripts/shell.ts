@@ -366,15 +366,24 @@ let histIdx = 0;
 let outEl: HTMLElement | null = null;
 let inputEl: HTMLInputElement | null = null;
 
+let promptEl: HTMLElement | null = null;
+
 function promptLabel() {
-  return `aditya@arch:~/dev/portfolio$ `;
+  return window.matchMedia('(max-width: 640px)').matches
+    ? 'aditya@arch:~$ '
+    : 'aditya@arch:~/dev/portfolio$ ';
 }
+
+window.addEventListener('resize', () => {
+  if (promptEl) promptEl.textContent = promptLabel();
+});
 
 function initPrompt(container: HTMLElement) {
   outEl = el('div', 'out');
   outEl.setAttribute('aria-live', 'polite');
   const line = el('div', 'line prompt');
   const ps = el('span', 'ps', promptLabel());
+  promptEl = ps;
   line.append(ps);
   const input = el('input', 'tty-input');
   input.type = 'text';

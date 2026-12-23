@@ -31,7 +31,11 @@ const curatedStars = (await getCollection('projects')).reduce((sum, p) => sum + 
       </div>
       <div class="man-body">
         <div class="man-cols">
-          <span>ADITYA(1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Systems Engineering Reference&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ADITYA(1)</span>
+          <span class="man-cols-main">
+            <span>ADITYA(1)</span>
+            <span>Systems Engineering Reference</span>
+            <span class="man-col-end">ADITYA(1)</span>
+          </span>
           <span>/* a long-form datasheet of a person */</span>
         </div>
 
@@ -230,7 +234,7 @@ const curatedStars = (await getCollection('projects')).reduce((sum, p) => sum + 
     </ul>
     <p style="color:var(--fg-dim);font-size:.86rem">
       &gt;_ want the short version? Run <code style="color:var(--cyan)">man aditya</code> in the
-      terminal on the <a href="/">index page</a>, or skip ahead to
+      terminal dock on any page, or skip ahead to
       <a href="/#contact">~/contact</a>.
     </p>
   </Section>
@@ -239,6 +243,11 @@ const curatedStars = (await getCollection('projects')).reduce((sum, p) => sum + 
 <style>
   .tl {
     padding: 0.2rem 1.2rem 1.2rem;
+  }
+  @media (max-width: 680px) {
+    .tl {
+      padding: 0.2rem 0.85rem 0.9rem;
+    }
   }
   .tl-item {
     display: grid;
@@ -293,7 +302,7 @@ const curatedStars = (await getCollection('projects')).reduce((sum, p) => sum + 
     margin: 0 0 1.2rem;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: 0.55rem;
   }
   .profiles a {

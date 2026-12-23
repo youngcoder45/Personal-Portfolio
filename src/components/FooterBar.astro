@@ -16,11 +16,12 @@ const asOf = stars.live ? fetchedOn(gh) : 'November 2026';
           target="_blank"
           rel="noopener noreferrer"
           title={`${stars.count} stars on this site's source repo${stars.live ? `, fetched at build time (${asOf})` : `, as of ${asOf}`}`}
+          aria-label={`${stars.count} stars on this site's source repo - star this repo`}
         >
-          <span class="box amber">★</span> {stars.count} · star this repo
+          <span class="box amber">★</span> {stars.count}<span class="star-label"> · star this repo</span>
         </a>
       </span>
-      <span class="u">
+      <span class="u ubar-handle">
         <span class="box accent">[{identity.handle}@arch]</span>
         <span>~</span>
       </span>
@@ -31,10 +32,10 @@ const asOf = stars.live ? fetchedOn(gh) : 'November 2026';
       </span>
     </div>
     <div class="u-group">
-      <span class="u more">
+      <span class="u more ubar-gh">
         <a href={socials[0].href} target="_blank" rel="noopener noreferrer">gh/{socials[0].hint}</a>
       </span>
-      <span class="u">
+      <span class="u ubar-clock">
         <span class="box amber">IST</span>
         <span id="ubarClock" class="clock">--:--:--</span>
       </span>

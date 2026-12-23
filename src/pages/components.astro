@@ -108,7 +108,7 @@ const external = data.components.filter((c) => c.origin !== 'site');
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
     gap: 0.9rem;
   }
   .comp-card {

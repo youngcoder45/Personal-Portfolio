@@ -203,7 +203,7 @@ const newRepos = data?.newRepos?.slice(0, 5) ?? [];
           <span class="gh-cell" data-level="3" aria-hidden="true" />
           <span class="gh-cell" data-level="4" aria-hidden="true" />
           <span>more</span>
-          <span class="gh-hint">· hover or use arrow keys for daily counts</span>
+          <span class="gh-hint">· tap, hover or use arrow keys for daily counts</span>
         </p>
         <p id="gh-readout" class="gh-readout" aria-live="polite">
           Hover a day or use arrow keys to inspect it.
@@ -301,6 +301,16 @@ const newRepos = data?.newRepos?.slice(0, 5) ?? [];
     });
     grid.addEventListener('mouseleave', () => {
       if (!grid.contains(document.activeElement)) hide();
+    });
+    grid.addEventListener('click', (event) => {
+      const target = (event.target as Element).closest<HTMLElement>('.gh-cell[data-date]');
+      if (!target) return;
+      const idx = cells.indexOf(target);
+      if (idx === -1) return;
+      const prev = cells.find((c) => c.tabIndex === 0);
+      if (prev) prev.tabIndex = -1;
+      target.tabIndex = 0;
+      show(target);
     });
     grid.addEventListener('focusin', (event) => {
       const target = (event.target as Element).closest<HTMLElement>('.gh-cell[data-date]');
@@ -473,10 +483,10 @@ const newRepos = data?.newRepos?.slice(0, 5) ?? [];
     color: var(--amber);
     font-size: 0.66rem;
   }
-  @media (max-width: 640px) {
+  @media (max-width: 720px) {
     .gh-stat {
-      min-width: 132px;
-      flex: 1 1 132px;
+      min-width: 0;
+      flex: 1 1 auto;
     }
   }
 </style>

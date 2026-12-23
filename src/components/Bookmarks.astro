@@ -110,7 +110,7 @@ const hue = (s: string) => [...s].reduce((a, c) => a + c.charCodeAt(0), 0) % 360
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
     gap: 0.8rem;
   }
   .bm-card {
