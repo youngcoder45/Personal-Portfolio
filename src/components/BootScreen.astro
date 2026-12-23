@@ -47,6 +47,7 @@
   } else {
     const timer = window.setTimeout(finish, 1800);
     const skip = (e: Event) => {
+      if (screen?.classList.contains('is-done')) return;
       window.clearTimeout(timer);
       if (e.type === 'pointerdown') e.preventDefault();
       finish();

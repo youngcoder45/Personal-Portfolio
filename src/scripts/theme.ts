@@ -17,6 +17,8 @@ function syncIcon(t: string) {
 
 export function apply(t: string) {
   root.dataset.theme = t;
+  const status = document.getElementById('stTheme');
+  if (status) status.textContent = t;
   try {
     localStorage.setItem(KEY, t);
   } catch {
@@ -48,6 +50,7 @@ function init() {
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     setOpen(menu.hidden);
+    if (!menu.hidden) menu.querySelector<HTMLElement>('.active')?.focus();
   });
 
   menu.addEventListener('click', (e) => {
@@ -63,8 +66,26 @@ function init() {
     if (!(e.target as Element).closest('.theme-picker')) setOpen(false);
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') setOpen(false);
+  menu.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setOpen(false);
+      btn.focus();
+      return;
+    }
+    const options = Array.from(menu.querySelectorAll<HTMLButtonElement>('.theme-option'));
+    const index = options.indexOf(document.activeElement as HTMLButtonElement);
+    const next: Record<string, number> = {
+      ArrowDown: (index + 1) % options.length,
+      ArrowUp: (index + options.length - 1) % options.length,
+      Home: 0, End: options.length - 1,
+    };
+    if (Object.hasOwn(next, e.key)) {
+      e.preventDefault();
+      options[next[e.key]].focus();
+    }
+  });
+  menu.addEventListener('focusout', (e) => {
+    if (!menu.contains(e.relatedTarget as Node) && e.relatedTarget !== btn) setOpen(false);
   });
 
   apply(current());

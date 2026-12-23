@@ -1,5 +1,5 @@
 (function () {
-  var ids = ['paper','dark','nord','dracula','sunset','dim','synthwave','forest','abyss','retro','cyberpunk','halloween','autumn','coffee'];
+  var ids = document.currentScript.dataset.themes.split(' ');
   var t = 'paper';
   document.documentElement.classList.add('js');
   try {

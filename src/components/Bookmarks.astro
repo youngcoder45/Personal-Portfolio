@@ -16,9 +16,9 @@ const hue = (s: string) => [...s].reduce((a, c) => a + c.charCodeAt(0), 0) % 360
 {
   filterable && (
     <div class="bm-filters" role="group" aria-label="Filter bookmarks by tag">
-      <button class="bm-filter is-on" type="button" data-bm-filter="all">all</button>
+      <button class="bm-filter is-on" type="button" aria-pressed="true" data-bm-filter="all">all</button>
       {tags.map((t) => (
-        <button class="bm-filter" type="button" data-bm-filter={t}>{t}</button>
+        <button class="bm-filter" type="button" aria-pressed="false" data-bm-filter={t}>{t}</button>
       ))}
     </div>
   )
@@ -122,7 +122,7 @@ const hue = (s: string) => [...s].reduce((a, c) => a + c.charCodeAt(0), 0) % 360
     border: 1px solid color-mix(in srgb, hsl(var(--bm-h) 65% 60%) 55%, var(--border));
     border-radius: var(--radius);
     background: color-mix(in srgb, hsl(var(--bm-h) 65% 50%) 16%, var(--bg-3));
-    color: hsl(var(--bm-h) 75% 68%);
+    color: var(--fg-strong);
     font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 700;

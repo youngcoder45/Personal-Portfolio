@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { themes } from '../data/themes';
 import { getCollection } from 'astro:content';
 import { identity, socials, paletteLinks } from '../lib/profile';
 import TopBar from './TopBar.astro';
@@ -142,7 +143,7 @@ const schema = JSON.stringify({
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="paper">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -191,7 +192,7 @@ const schema = JSON.stringify({
 
     <script type="application/ld+json" set:html={schema} />
 
-    <script is:inline src="/startup.js"></script>
+    <script is:inline src="/startup.js" data-themes={themes.map(t => t.id).join(' ')}></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
