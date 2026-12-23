@@ -56,7 +56,7 @@ const payload = books.map((b) => ({
               aria-label={`Open ${book.title} by ${book.author}`}
               style={`--spine:${book.spineColor ?? '#333333'};--spine-fg:${textOn(book.spineColor)};--bcol:${book.color ?? 'var(--accent)'}`}
             >
-              {book.cover && <img class="bs-thumb" src={asset(book.cover)} alt="" loading="lazy" />}
+              {book.cover && <img class="bs-thumb" width="128" height="180" src={asset(book.cover)} alt="" loading="lazy" />}
               <span class="bs-spine-vol">vol.{String(idx + 1).padStart(2, '0')}</span>
               <span class="bs-spine-title">{book.title}</span>
               <span class="bs-spine-author">{book.author}</span>
@@ -72,7 +72,7 @@ const payload = books.map((b) => ({
           <>
             <div class="bs-cover">
               {first.cover && (
-                <img src={asset(first.cover)} alt={`${first.title} cover`} loading="lazy" data-bs-cover />
+                <img width="128" height="180" src={asset(first.cover)} alt={`${first.title} cover`} loading="lazy" data-bs-cover />
               )}
             </div>
             <div class="bs-info">
@@ -290,7 +290,7 @@ const payload = books.map((b) => ({
   .bs-cover img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
   }
   .bs-meta {

@@ -1,6 +1,6 @@
 # Aditya Verma · Portfolio (`aditya-verma.me`)
 
-Terminal-flavoured personal website and digital garden for **Aditya Verma** (`youngcoder45`), built with [Astro 5](https://astro.build), TypeScript, MDX, and vanilla CSS. Static output, zero client-side UI framework, strict Content Security Policy.
+Terminal-flavoured personal website and digital garden for **Aditya Verma** (`youngcoder45`), built with [Astro 7](https://astro.build), TypeScript, MDX, and vanilla CSS. Static output, zero client-side UI framework, strict Content Security Policy.
 
 **Live:** [https://aditya-verma.me](https://aditya-verma.me)
 
@@ -18,7 +18,7 @@ Terminal-flavoured personal website and digital garden for **Aditya Verma** (`yo
   - `/now/` - Living snapshot of current builds, explorations, and reading
   - `/uses/` - OS (`Arch Linux`, `Void / EclipseLinux`), `niri` Wayland setup, editors, and hardware (`ESP32`, `Arduino`, `Raspberry Pi`)
   - `/projects/` & `/notes/` - Filterable MDX collections with syntax highlighting (`Shiki`) and RSS feed (`/rss.xml`)
-  - `/hire/` & `/pings/` - Collaboration offerings, downloadable résumé (`/resume.pdf`), and async ping policy
+  - `/hire/` & `/pings/` - Collaboration offerings, printable résumé (`/resume/`), and async ping policy
   - `/guestbook/` & `/status/` - Local/GitHub terminal guestbook and live self-origin endpoint probes
 - **88×31 Retro Badges & Snake:** Self-contained SVG web badges at the bottom of the page, including a playable `~/games/snake.tty` modal.
 
@@ -26,7 +26,7 @@ Terminal-flavoured personal website and digital garden for **Aditya Verma** (`yo
 
 ## Getting Started
 
-Requires **Node.js 20+** and **npm**.
+Requires **Node.js 24** and **npm**.
 
 ```sh
 npm install
@@ -38,7 +38,6 @@ npm run verify       # Run check + build + check:links
 npm run preview      # Preview production build locally
 ```
 
-> **Note:** Place your résumé PDF at `public/resume.pdf` so `/hire/`'s download button and `npm run check:links` resolve `/resume.pdf`.
 
 ---
 
@@ -65,7 +64,7 @@ src/
 
 ## CI/CD & Deployment
 
-- **CI (`.github/workflows/ci.yml`):** Runs on every push and pull request to `main` - executes `astro check`, `astro build`, and `check:links` on Node 20.
+- **CI (`.github/workflows/ci.yml`):** Runs on every push and pull request to `main` - executes `astro check`, `astro build`, and `check:links` on Node 24.
 - **Hosting (Netlify):** Configured via [netlify.toml](netlify.toml) (`npm run build` → `dist/`), enforcing strict CSP headers (`default-src 'self'`), `X-Frame-Options: DENY`, and immutable caching on `/_astro/*` and `/fonts/*`.
 
 ---

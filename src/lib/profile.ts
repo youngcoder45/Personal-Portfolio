@@ -31,12 +31,12 @@ export const githubStats = {
 
 export const socials: { label: string; href: string; hint: string }[] = [
   {
-    label: "Github",
+    label: "GitHub",
     href: "https://github.com/youngcoder45",
     hint: "youngcoder45",
   },
   {
-    label: "Linkedin",
+    label: "LinkedIn",
     href: "https://www.linkedin.com/in/youngcoder45/",
     hint: "youngcoder45",
   },
@@ -52,7 +52,7 @@ export const socials: { label: string; href: string; hint: string }[] = [
     hint: "@youngcoder45",
   },
   {
-    label: "OCRid",
+    label: "ORCID",
     href: "https://orcid.org/0009-0002-2090-9265",
     hint: "0009-0002-2090-9265",
   },

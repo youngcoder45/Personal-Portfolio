@@ -1,5 +1,6 @@
 import { glob } from 'astro/loaders';
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/projects' }),
@@ -21,8 +22,8 @@ const projects = defineCollection({
     stack: z.array(z.string()),
     tags: z.array(z.string()),
     stars: z.number().default(0),
-    repo: z.string().url(),
-    demo: z.string().url().optional(),
+    repo: z.url(),
+    demo: z.url().optional(),
     star: z.boolean().default(false),
     status: z
       .enum(['active', 'maintained', 'archived', 'experimental'])

@@ -92,13 +92,6 @@ const COMMIT = commitRef ? commitRef.slice(0, 7) : 'dev';
           <kbd>Cmd&#8202;K</kbd>
           <span class="sr-only"> open command palette</span>
         </button>
-        <script is:inline>
-          // No-JS fallback: without the module bundle the palette cannot open, so
-          // the trigger degrades to the project explorer (the full, filterable list).
-          document.getElementById('paletteToggle')?.addEventListener('click', function () {
-            if (!document.documentElement.classList.contains('js')) window.location.assign('/projects/');
-          });
-        </script>
         <div class="theme-picker">
           <button
             id="themeToggle"
@@ -138,31 +131,5 @@ const COMMIT = commitRef ? commitRef.slice(0, 7) : 'dev';
       </div>
     </div>
   </div>
-  <script is:inline>
-    (function () {
-      var toggle = document.getElementById('navToggle');
-      var nav = document.getElementById('siteNav');
-      if (!toggle || !nav) return;
-      var close = function () {
-        nav.classList.remove('nav-open');
-        toggle.setAttribute('aria-expanded', 'false');
-      };
-      var open = function () {
-        nav.classList.add('nav-open');
-        toggle.setAttribute('aria-expanded', 'true');
-      };
-      toggle.addEventListener('click', function () {
-        nav.classList.contains('nav-open') ? close() : open();
-      });
-      nav.addEventListener('click', function (e) {
-        if (e.target.closest('a')) close();
-      });
-      document.addEventListener('click', function (e) {
-        if (!e.target.closest('.nav-cluster')) close();
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') close();
-      });
-    })();
-  </script>
+  <script src="../scripts/navigation.js"></script>
 </header>

@@ -22,6 +22,12 @@ function noteLastmods() {
 export default defineConfig({
   site: 'https://aditya-verma.me',
   output: 'static',
+  security: {
+    csp: {
+      // Hash scripts per page. Shiki and theme swatches need inline styles.
+      styleDirective: { resources: ["'self'", "'unsafe-inline'"] },
+    },
+  },
   integrations: [
     mdx(),
     sitemap({

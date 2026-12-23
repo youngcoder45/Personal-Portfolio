@@ -59,26 +59,7 @@ const hue = (s: string) => [...s].reduce((a, c) => a + c.charCodeAt(0), 0) % 360
 
 {
   filterable && (
-    <script is:inline>
-      (function () {
-        var filters = document.querySelectorAll('[data-bm-filter]');
-        var grid = document.querySelector('[data-bm-grid]');
-        if (!filters.length || !grid) return;
-        filters.forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var tag = btn.getAttribute('data-bm-filter');
-            filters.forEach(function (b) {
-              b.classList.toggle('is-on', b === btn);
-              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-            });
-            grid.querySelectorAll('[data-bm-tags]').forEach(function (card) {
-              var list = (card.getAttribute('data-bm-tags') || '').split(' ');
-              card.parentElement.hidden = !(tag === 'all' || list.indexOf(tag) !== -1);
-            });
-          });
-        });
-      })();
-    </script>
+    <script src="../scripts/bookmarks.js"></script>
   )
 }
 

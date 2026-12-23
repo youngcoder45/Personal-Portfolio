@@ -213,8 +213,8 @@ const PAGE_ROUTES: Record<string, string> = {
   guestbook: '/guestbook/',
   status: '/status/',
   rss: '/rss.xml',
-  resume: '/resume.pdf',
-  cv: '/resume.pdf',
+  resume: '/resume/',
+  cv: '/resume/',
   toolchain: '/#toolchain',
   environment: '/#environment',
   activity: '/#github',
@@ -259,7 +259,7 @@ const hireCmd: Cmd = () => [
   { text: 'open for systems, embedded & backend collaborations (IST · <24h reply)', cls: 'lbl' },
   ...hireOfferings.map((o) => ({ text: `  ${o.title.padEnd(28)} ${o.stack}`, cls: 'dim' })),
   { text: `  email     ${identity.email}`, href: `mailto:${identity.email}` },
-  { text: '  résumé    /resume.pdf', href: '/resume.pdf' },
+  { text: '  résumé    /resume/', href: '/resume/' },
   { text: '→ open /hire/ for details', href: '/hire/' },
 ];
 
@@ -307,7 +307,7 @@ function run(cmd: string, args: string[]): { rows: CmdOut; cls?: string } | null
       return { rows: usesCmd(args) };
     case 'resume':
     case 'cv':
-      return { rows: [{ text: 'download /resume.pdf → Aditya Verma résumé', href: '/resume.pdf' }] };
+      return { rows: [{ text: 'print /resume/ → Aditya Verma résumé', href: '/resume/' }] };
     case 'hire':
     case 'hireme':
       return { rows: hireCmd(args) };

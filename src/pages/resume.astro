@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../components/Layout.astro';
+import { identity } from '../lib/profile';
+
+const selected = ['niri-utils', 'eclipse-linux', 'discord-matrix-bridge'];
+const projects = await getCollection('projects', ({ id }) => selected.includes(id));
+---
+
+<Layout path="/resume/" title={`Résumé · ${identity.name}`} description="Systems and backend experience, selected open-source projects and education.">
+  <article class="resume-body">
+    <div class="resume-toolbar">
+      <a href="/hire/">~/hire</a>
+      <button type="button" class="btn primary" id="print-resume">Print / save PDF</button>
+    </div>
+    <h1>{identity.name}</h1>
+    <p>{identity.title} · {identity.location}</p>
+    <div class="resume-meta">
+      <a href={`mailto:${identity.email}`}>{identity.email}</a>
+      <a href={identity.github}>github.com/{identity.handle}</a>
+    </div>
+    <section class="resume-sec">
+      <h2>Experience</h2>
+      <p><strong>Arch User Repository maintainer</strong> · January 2026 to present</p>
+      <p>I package and maintain software for Arch Linux. I also founded TheCodeVerseHub, where I work with other developers on open-source projects.</p>
+      <h2>Selected projects</h2>
+      {projects.map(({ data }) => (
+        <section>
+          <h3><a href={data.repo}>{data.title}</a> · {data.year}</h3>
+          <p>{data.blurb}</p>
+          <p>{data.stack.join(' · ')}</p>
+        </section>
+      ))}
+      <h2>Education</h2>
+      <p>B.Tech in Electronics &amp; Telecommunications, Mumbai University · 2026–2030 (in progress)</p>
+    </section>
+  </article>
+</Layout>
+
+<script>
+  document.querySelector('#print-resume')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .resume-body { overflow-wrap: anywhere; }
+  h2 { margin-block: 1.4rem .6rem; }
+  h3 { margin-top: 1rem; font-size: 1rem; }
+  @media print {
+    :global(body > :not(main)), :global(.page > :not(.resume-body)), .resume-toolbar { display: none !important; }
+    :global(body), :global(main), .resume-body { margin: 0; padding: 0; background: white; border: none; }
+    .resume-body, .resume-body * { color: black !important; box-shadow: none; }
+    h3 a::after { content: " (" attr(href) ")"; font: 9pt monospace; }
+    section section { break-inside: avoid; }
+  }
+</style>
