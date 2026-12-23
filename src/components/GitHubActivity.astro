@@ -135,7 +135,7 @@ const newRepos = data?.newRepos?.slice(0, 5) ?? [];
           <div class="gh-stat" role="listitem">
             <span class="gh-k">contributions · last year</span>
             <span class="gh-v"><span aria-hidden="true">∿</span> {total.toLocaleString('en-GB')}</span>
-            <span class="gh-src">{activeDays} active days · {calendarIsLive ? 'includes private' : 'public only'}</span>
+            <span class="gh-src">{activeDays} active days · {calendarIsLive ? 'token data' : 'public only'}</span>
           </div>
           <div class="gh-stat" role="listitem">
             <span class="gh-k">current streak</span>
@@ -164,7 +164,7 @@ const newRepos = data?.newRepos?.slice(0, 5) ?? [];
           <span class="gh-total">{total.toLocaleString('en-GB')}</span> contributions ·{' '}
           <span class="gh-range">{rangeLabel}</span>
           {asOf && <span class="gh-range"> · fetched {asOf}</span>}
-          <span class="gh-range"> · {calendarIsLive ? 'token data · includes private contributions' : 'public snapshot · excludes private contributions'}</span>
+          <span class="gh-range"> · {calendarIsLive ? 'token data · private contributions show only when the token can read them' : 'public snapshot · excludes private contributions'}</span>
         </p>
         <div class="gh-scroll">
           <div class="gh-grid-wrap" data-gh-wrap>

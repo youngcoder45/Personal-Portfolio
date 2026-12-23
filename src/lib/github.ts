@@ -17,6 +17,7 @@
  *   cache when one exists, otherwise callers render their authored values
  *   with a "curated" label.
  */
+import { createHash } from 'node:crypto';
 import { identity } from './profile';
 import snapshot from '../data/github.json';
 
@@ -49,6 +50,9 @@ export type GitHubData = {
   /** Where the calendar came from: a token-backed GraphQL fetch (includes
    * private contributions) or the bundled public-only snapshot. */
   calendarSource?: 'token' | 'snapshot';
+  /** Short SHA-256 fingerprint of the token that produced this cache. Not the
+   * token itself; lets a changed token bypass an old cache. */
+  tokenHash?: string;
   /** Newest public repos, used for the small repo strip under the grid. */
   newRepos?: NewRepo[];
 };
@@ -145,6 +149,11 @@ function token(): string | null {
   const raw = (import.meta.env.GITHUB_TOKEN ?? process.env.GITHUB_TOKEN ?? '') as string;
   const t = typeof raw === 'string' ? raw.trim() : '';
   return t.length > 0 ? t : null;
+}
+
+/** Non-reversible cache key for the configured token. */
+function tokenFingerprint(value: string): string {
+  return createHash('sha256').update(value).digest('hex').slice(0, 16);
 }
 
 async function ghFetch(url: string, authToken: string | null, init?: RequestInit): Promise<Response> {
@@ -289,12 +298,19 @@ let memo: Promise<GitHubData | null> | null = null;
 async function load(): Promise<GitHubData | null> {
   const cached = await readCache();
   const authToken = token();
+  const tokenHash = authToken ? tokenFingerprint(authToken) : null;
   const cachedFresh = Boolean(cached && Date.now() - Date.parse(cached.fetchedAt) < CACHE_TTL_MS);
-  // A tokenless build must never mask a later token build: only reuse a
-  // fresh public cache when there is still no token, or when that cache was
-  // itself fetched with a token (so it already has the private contributions).
+  // A tokenless build must never mask a later token build, and a changed
+  // token must not reuse a cache made by the old token (for example a token
+  // without access to private contributions). Only reuse a fresh cache when
+  // there is still no token, or when that cache came from this same token.
   const usableCache =
-    cachedFresh && cached && (!authToken || (cached.source === 'token' && Boolean(cached.calendar)));
+    cachedFresh &&
+    cached &&
+    (!authToken ||
+      (cached.source === 'token' &&
+        Boolean(cached.calendar) &&
+        cached.tokenHash === tokenHash));
   if (usableCache) return withBundled(cached);
 
   try {
@@ -319,6 +335,7 @@ async function load(): Promise<GitHubData | null> {
       repoStars,
       calendar,
       calendarSource: calendar ? 'token' : 'snapshot',
+      tokenHash: tokenHash ?? undefined,
       newRepos: bundledData()?.newRepos,
     };
     const data = withBundled(base) ?? base;
@@ -328,6 +345,11 @@ async function load(): Promise<GitHubData | null> {
         data.calendarSource === 'token' ? `token (${data.calendar?.total ?? 0} contributions)` : 'public snapshot fallback'
       }`,
     );
+    if (authToken && data.calendarSource !== 'token') {
+      console.warn(
+        '[github] token calendar missing; check that the token is valid and has access to your contributions',
+      );
+    }
     return data;
   } catch (err) {
     console.warn(
