@@ -10,6 +10,7 @@ import RetroBadges from './RetroBadges.astro';
 import BootScreen from './BootScreen.astro';
 import ReadingProgress from './ReadingProgress.astro';
 import Term from './Term.astro';
+import FallingLeaves from './FallingLeaves.astro';
 
 interface Props {
   title?: string;
@@ -202,6 +203,7 @@ const schema = JSON.stringify({
     <script is:inline src="/startup.js" data-themes={themes.map(t => t.id).join(' ')}></script>
   </head>
   <body>
+    <FallingLeaves />
     <a class="skip-link" href="#main-content">Skip to content</a>
     {progress && <ReadingProgress />}
     <BootScreen />
