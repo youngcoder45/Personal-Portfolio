@@ -6,7 +6,7 @@ const shapes = [
   'M32 4 39 16 44 17 45 25 51 29 49 37 53 43 46 48 45 55 34 62 34 71 31 71 31 62 20 55 19 48 12 43 16 37 14 29 20 25 21 17 26 16Z',
   'M32 4C23 15 10 24 12 39C13 51 23 59 32 62C41 59 51 51 52 39C54 24 41 15 32 4Z',
 ];
-const leaves = Array.from({ length: 65 }, (_, i) => ({
+const leaves = Array.from({ length: 40 }, (_, i) => ({
   left: (i * 37.13 + 3) % 100,
   size: 7 + (i * 7) % 15,
   duration: 18 + (i * 3.17) % 17,
@@ -68,7 +68,7 @@ const leaves = Array.from({ length: 65 }, (_, i) => ({
   }
 
   @media (max-width: 600px) {
-    .leaf:nth-child(n + 29) { display: none; }
+    .leaf:nth-child(n + 10) { display: none; }
   }
 
   @media print, (prefers-reduced-motion: reduce) {
