@@ -1,0 +1,82 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "youngcoder45",
+  "homepage": "https://aditya-verma.me",
+  "items": [
+    {
+      "name": "github-activity",
+      "type": "registry:component",
+      "title": "GitHub Activity Grid",
+      "description": "A contribution calendar with daily counts, keyboard navigation, and streak stats.",
+      "author": "Aditya Verma <https://aditya-verma.me>",
+      "categories": [
+        "calendar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/youngcoder45/github-activity/github-activity.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0",
+        "license": "MIT",
+        "docs": "https://aditya-verma.me/components/github-activity/",
+        "source": "https://github.com/youngcoder45/Personal-Portfolio/tree/main/registry/youngcoder45/github-activity"
+      },
+      "docs": "Documentation: https://aditya-verma.me/components/github-activity/"
+    },
+    {
+      "name": "badge-wall",
+      "type": "registry:component",
+      "title": "88×31 Badge Wall",
+      "description": "A wall of classic web badges with text, links, and optional icons.",
+      "author": "Aditya Verma <https://aditya-verma.me>",
+      "categories": [
+        "retro"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/youngcoder45/badge-wall/badge-wall.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0",
+        "license": "MIT",
+        "docs": "https://aditya-verma.me/components/badge-wall/",
+        "source": "https://github.com/youngcoder45/Personal-Portfolio/tree/main/registry/youngcoder45/badge-wall"
+      },
+      "docs": "Documentation: https://aditya-verma.me/components/badge-wall/"
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:component",
+      "title": "Command Palette",
+      "description": "A keyboard driven search dialog for pages and actions, with grouped results and optional recents.",
+      "author": "Aditya Verma <https://aditya-verma.me>",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/youngcoder45/command-palette/command-palette.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0",
+        "license": "MIT",
+        "docs": "https://aditya-verma.me/components/command-palette/",
+        "source": "https://github.com/youngcoder45/Personal-Portfolio/tree/main/registry/youngcoder45/command-palette"
+      },
+      "docs": "Documentation: https://aditya-verma.me/components/command-palette/"
+    }
+  ]
+}

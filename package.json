@@ -6,14 +6,16 @@
   "description": "Aditya Verma - Systems & Backend Developer. A terminal-flavoured personal site built with Astro, TypeScript, Vanilla CSS and MDX.",
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/generate-og.mjs",
+    "prebuild": "npm run registry:build && node scripts/generate-og.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
     "check:links": "node scripts/check-links.mjs",
     "verify": "npm run check && npm run build && npm run check:links",
     "og": "node scripts/generate-og.mjs",
-    "astro": "astro"
+    "astro": "astro",
+    "registry:build": "node scripts/build-registry.mjs",
+    "registry:check": "node scripts/build-registry.mjs --check"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.1",
