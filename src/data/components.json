@@ -122,5 +122,124 @@
       "sourceUrl": "https://21st.dev/@manuarora700/components/3d-marquee",
       "demoUrl": "https://21st.dev/@manuarora700/components/3d-marquee"
     }
+  ],
+  "registry": [
+    {
+      "slug": "github-activity",
+      "installName": "@youngcoder45/github-activity",
+      "version": "1.0.0",
+      "status": "Stable",
+      "category": "Calendar",
+      "title": "GitHub Activity Grid",
+      "summary": "A contribution calendar with daily counts, keyboard navigation, and streak stats.",
+      "dependencies": [],
+      "props": [
+        {
+          "name": "data",
+          "description": "Consecutive calendar days in date order. Each day has date, count, and an optional level."
+        },
+        {
+          "name": "username",
+          "description": "Optional GitHub username for the accessible label."
+        },
+        {
+          "name": "showStats",
+          "description": "Show contribution and streak totals. Defaults to true."
+        },
+        {
+          "name": "showLegend",
+          "description": "Show the intensity legend. Defaults to true."
+        },
+        {
+          "name": "total",
+          "description": "Override the contribution total."
+        },
+        {
+          "name": "className",
+          "description": "Optional CSS class."
+        }
+      ],
+      "a11y": "Tab into the grid. Use the arrow keys to move between days and Home or End to jump to either end.",
+      "usage": "import { GitHubActivity } from \"./components/github-activity\";\n\n<GitHubActivity data={[{ date: \"2026-01-01\", count: 3 }]} />",
+      "docs": "https://aditya-verma.me/components/github-activity/"
+    },
+    {
+      "slug": "badge-wall",
+      "installName": "@youngcoder45/badge-wall",
+      "version": "1.0.0",
+      "status": "Stable",
+      "category": "Retro",
+      "title": "88×31 Badge Wall",
+      "summary": "A wall of classic web badges with text, links, and optional icons.",
+      "dependencies": [],
+      "props": [
+        {
+          "name": "badges",
+          "description": "An array of badges with label, optional href, lines, bg, border, and icon."
+        },
+        {
+          "name": "columns",
+          "description": "Optional column count. The wall wraps by default."
+        },
+        {
+          "name": "label",
+          "description": "Accessible name for the badge wall."
+        },
+        {
+          "name": "className",
+          "description": "Optional CSS class."
+        }
+      ],
+      "a11y": "Use Tab to move among badge links and buttons. Each interactive badge takes its accessible name from label.",
+      "usage": "import { BadgeWall } from \"./components/badge-wall\";\n\n<BadgeWall badges={[{ label: \"Arch Linux\", href: \"https://archlinux.org/\", lines: [\"archlinux\", \"i use arch btw\"] }]} />",
+      "docs": "https://aditya-verma.me/components/badge-wall/"
+    },
+    {
+      "slug": "command-palette",
+      "installName": "@youngcoder45/command-palette",
+      "version": "1.0.0",
+      "status": "Stable",
+      "category": "Navigation",
+      "title": "Command Palette",
+      "summary": "A keyboard driven search dialog for pages and actions, with grouped results and optional recents.",
+      "dependencies": [],
+      "props": [
+        {
+          "name": "items",
+          "description": "Commands with a label and optional group, keywords, href, or onSelect."
+        },
+        {
+          "name": "groups",
+          "description": "Named groups of commands, as an alternative to items."
+        },
+        {
+          "name": "placeholder",
+          "description": "Search input placeholder."
+        },
+        {
+          "name": "open / onOpenChange",
+          "description": "Control the dialog from your application."
+        },
+        {
+          "name": "shortcut",
+          "description": "Single key to use with Cmd/Ctrl. Defaults to k."
+        },
+        {
+          "name": "renderIcon",
+          "description": "Optional function that returns an icon for a command."
+        },
+        {
+          "name": "recentsKey",
+          "description": "Storage key for recent commands. Set to null to disable."
+        },
+        {
+          "name": "className",
+          "description": "Optional CSS class."
+        }
+      ],
+      "a11y": "Open with Cmd/Ctrl+K or /. Use the arrow keys and Enter to select. Escape closes the dialog and restores focus.",
+      "usage": "import { CommandPalette } from \"./components/command-palette\";\n\n<CommandPalette items={[{ label: \"Projects\", href: \"/projects/\", group: \"Pages\" }]} />",
+      "docs": "https://aditya-verma.me/components/command-palette/"
+    }
   ]
 }

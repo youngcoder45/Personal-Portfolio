@@ -101,3 +101,17 @@ if (existing && existing.equals(png)) {
   await writeFile('public/og.png', png);
   console.log(`og.png written: ${png.length} bytes`);
 }
+
+const { items } = JSON.parse(await readFile('registry.json', 'utf8'));
+const escapeXml = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+await mkdir('public/og/components', { recursive: true });
+await Promise.all(items.map(({ name, title, categories }) => {
+  const card = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
+    <rect width="${W}" height="${H}" fill="${BG}"/>
+    ${windowChrome()}
+    <text x="84" y="220" font-family='${MONO}' font-size="24" fill="${GREEN}">@youngcoder45 / ${escapeXml(name)}</text>
+    <text x="84" y="330" font-family='${MONO}' font-size="56" fill="${FG_STRONG}">${escapeXml(title)}</text>
+    <text x="84" y="400" font-family='${MONO}' font-size="25" fill="${FG}">React + TypeScript · ${escapeXml(categories.join(', '))} · MIT</text>
+  </svg>`;
+  return sharp(Buffer.from(card)).png().toFile(`public/og/components/${name}.png`);
+}));

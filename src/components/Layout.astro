@@ -15,6 +15,7 @@ import FallingLeaves from './FallingLeaves.astro';
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
   path: string;
   /** emit a Person schema.org block (home + about) */
   person?: boolean;
@@ -28,6 +29,7 @@ const {
   title = 'Aditya Verma | Systems & Backend Developer, Rust, C & Python',
   description = 'Aditya Verma - systems & backend developer and electronics engineering student from Mumbai. Rust, C, C++, Python for Linux, embedded ESP32 & open source.',
   path,
+  image = '/og.png',
   person = false,
   progress = false,
   noindex = false,
@@ -44,7 +46,7 @@ const canonicalPath =
       ? path
       : `${path}/`;
 const canonical = new URL(canonicalPath, Astro.site).toString();
-const ogImage = `${site}/og.png`;
+const ogImage = new URL(image, site).href;
 
 const socialUrls = socials.map((s) => s.href);
 const searchContent = JSON.stringify([
@@ -181,7 +183,7 @@ const schema = JSON.stringify({
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={`${identity.name} - ${identity.title} - terminal-flavoured portfolio`} />
+    <meta property="og:image:alt" content={title} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

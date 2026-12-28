@@ -1,0 +1,75 @@
+---
+import Layout from '../../components/Layout.astro';
+import RegistryInstall from '../../components/RegistryInstall.astro';
+import RegistryPreview from '../../components/RegistryPreview.astro';
+import { componentMarkdown, manualInstall, registry, registrySource } from '../../lib/registry';
+
+export function getStaticPaths() {
+  return registry.map((component, index) => ({
+    params: { slug: component.slug },
+    props: { component, previous: registry[index - 1], next: registry[index + 1] },
+  }));
+}
+
+const { component, previous, next } = Astro.props;
+const { slug, title, summary, version, category, usage, props, a11y } = component;
+const markdownUrl = `/components/${slug}.md`;
+const agentPrompt = `Use ${title} in my React and TypeScript project. Read ${new URL(markdownUrl, Astro.site)} for the current install instructions, props, and accessibility details.`;
+---
+
+<Layout path={`/components/${slug}/`} title={`${title} · @youngcoder45`} description={summary} image={`/og/components/${slug}.png`}>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/components/">components</a> / <span>{slug}</span></nav>
+  <article class="registry-detail">
+    <header>
+      <h1>{title}</h1>
+      <p>{summary}</p>
+      <p class="dim-line">{category} · v{version} · React + TypeScript · MIT</p>
+    </header>
+    <section class="win win-body" aria-label="Component preview"><RegistryPreview slug={slug} /></section>
+    <section>
+      <h2>Install</h2>
+      <RegistryInstall slug={slug} />
+      <p><a href={`/r/${slug}.json`}>View registry JSON</a></p>
+    </section>
+    <section>
+      <h2>Usage</h2>
+      <pre class="win win-body"><code>{usage}</code></pre>
+    </section>
+    <section>
+      <h2>Props</h2>
+      <table>
+        <thead><tr><th scope="col">Prop</th><th scope="col">Description</th></tr></thead>
+        <tbody>{props.map(({ name, description }) => <tr><th scope="row"><code>{name}</code></th><td>{description}</td></tr>)}</tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Keyboard and accessibility</h2>
+      <p>{a11y}</p>
+    </section>
+    <section>
+      <h2>Manual install</h2>
+      <p>{manualInstall(slug)} <a href={registrySource(slug)}>View source</a>.</p>
+    </section>
+    <div class="registry-actions" data-copy-group>
+      <a class="btn" href={markdownUrl}>view Markdown</a>
+      <button hidden class="btn" type="button" data-copy={component.docs}><span data-copy-label>copy page link</span></button>
+      <button hidden class="btn" type="button" data-copy={componentMarkdown(component)}><span data-copy-label>copy Markdown</span></button>
+      <button hidden class="btn" type="button" data-copy={agentPrompt}><span data-copy-label>copy agent prompt</span></button>
+      <span class="sr-only" role="status" data-copy-status></span>
+    </div>
+  </article>
+  <nav class="registry-actions" aria-label="More components">
+    {previous && <a class="btn" href={`/components/${previous.slug}/`}>← {previous.title}</a>}
+    {next && <a class="btn" href={`/components/${next.slug}/`}>{next.title} →</a>}
+  </nav>
+</Layout>
+
+<style>
+  .registry-detail { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 52rem; }
+  h1, h2 { margin: 0 0 .45rem; }
+  .registry-detail p { margin: .45rem 0; }
+  pre { overflow: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border-bottom: 1px solid var(--border); padding: .55rem; text-align: left; }
+  .registry-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .6rem; }
+</style>
