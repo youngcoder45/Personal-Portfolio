@@ -55,4 +55,17 @@ and the intersection of AI and hardware. Motto: "Code. Study. Research. Repeat."
 - LinkedIn: https://www.linkedin.com/in/youngcoder45/
 - Community: https://github.com/TheCodeVerseHub
 - ORCID: https://orcid.org/0009-0002-2090-9265
-- Discord community server: https://discord.gg/3xKFvKhuGR
+- Discord community server: https://discord.gg/3xKFvKhuGR<!-- Note: this file follows the llms.txt spec (https://llmstxt.org/) -->
+## Installable React components
+
+- [Component registry](https://aditya-verma.me/components/) · [Registry JSON](https://aditya-verma.me/r/registry.json)
+- [GitHub Activity Grid](https://aditya-verma.me/components/github-activity.md): Contribution calendar with counts, streaks, and keyboard navigation.
+- [88×31 Badge Wall](https://aditya-verma.me/components/badge-wall.md): Retro badges with optional links and icons.
+- [Command Palette](https://aditya-verma.me/components/command-palette.md): Keyboard driven fuzzy search for pages and actions.
+
+Install any item with `npx shadcn@latest add https://aditya-verma.me/r/<slug>.json`.
+The `@youngcoder45` registry contains MIT licensed React and TypeScript source.
+
+For namespace installs, set `registries["@youngcoder45"]` in your React project's
+`components.json` to `https://aditya-verma.me/r/{name}.json`. Then run
+`npx shadcn@latest add @youngcoder45/github-activity`, substituting the item name.

@@ -54,3 +54,12 @@ community TheCodeVerseHub. His motto: Code. Study. Research. Repeat.
 - Community: https://github.com/TheCodeVerseHub
 
 <!-- Note: this file follows the llms.txt spec (https://llmstxt.org/) -->
+## Installable React components
+
+- [Component registry](https://aditya-verma.me/components/) · [Registry JSON](https://aditya-verma.me/r/registry.json)
+- [GitHub Activity Grid](https://aditya-verma.me/components/github-activity.md): Contribution calendar with counts, streaks, and keyboard navigation.
+- [88×31 Badge Wall](https://aditya-verma.me/components/badge-wall.md): Retro badges with optional links and icons.
+- [Command Palette](https://aditya-verma.me/components/command-palette.md): Keyboard driven fuzzy search for pages and actions.
+
+Install any item with `npx shadcn@latest add https://aditya-verma.me/r/<slug>.json`.
+The `@youngcoder45` registry contains MIT licensed React and TypeScript source.
