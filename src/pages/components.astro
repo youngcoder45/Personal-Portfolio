@@ -2,7 +2,8 @@
 import Layout from '../components/Layout.astro';
 import Section from '../components/Section.astro';
 import Demo from '../components/Demo.astro';
-import { identity } from '../lib/profile';
+import RegistryInstall from '../components/RegistryInstall.astro';
+import { installExamples, registry } from '../lib/registry';
 import data from '../data/components.json';
 
 const site = data.components.filter((c) => c.origin === 'site');
@@ -12,7 +13,7 @@ const external = data.components.filter((c) => c.origin !== 'site');
 <Layout
   path="/components/"
   title="Components · Aditya Verma"
-  description="Interactive components used on aditya-verma.me, plus hand-picked components from 21st.dev with source and demo links."
+  description="Install React components from @youngcoder45, browse the Astro widgets behind this portfolio, and explore picks from 21st.dev."
 >
   <nav class="crumb" aria-label="breadcrumb">
     <a href="/">~</a>
@@ -20,29 +21,47 @@ const external = data.components.filter((c) => c.origin !== 'site');
     <span class="cw">components</span>
   </nav>
 
-  <h1 class="sr-only">Components · {identity.name}</h1>
+  <header class="registry-hero">
+    <h1>Component registry</h1>
+    <p>Terminal and retro web components for React and TypeScript. Free under the MIT license.</p>
+    <p><a href="/r/registry.json">@youngcoder45 registry JSON</a></p>
+    <RegistryInstall slug={registry[0].slug} />
+  </header>
 
-  <Section index="01" title="components" path="~/src/components/*">
-    <div class="win">
-      <div class="win-bar">
-        <span class="dot r" aria-hidden="true"></span>
-        <span class="dot a" aria-hidden="true"></span>
-        <span class="dot g" aria-hidden="true"></span>
-        <span class="title">component registry</span>
-        <span class="meta">{data.components.length} entries</span>
-      </div>
-      <div class="win-body">
-        <p class="lead-line">
-          Widgets that power this site, plus a few components from 21st.dev that fit the terminal look.
-          Every entry links to its source and a live demo.
-        </p>
-        <p class="dim-line">
-          Built with vanilla Astro components and CSS variables. No client framework.
-        </p>
-      </div>
+  <div class="component-list">
+    <fieldset class="filters">
+      <legend>Filter components</legend>
+      {['all', 'installable', 'site', 'external'].map((value) => (
+        <label class="btn">
+          <input class="sr-only" name="component-filter" type="radio" value={value} checked={value === 'all'} />
+          {{ all: 'All', installable: 'Installable', site: 'Site widgets', external: 'External picks' }[value]}
+        </label>
+      ))}
+    </fieldset>
+    <div data-component-group="installable">
+      <Section index="01" title="installable components" path="~/registry/youngcoder45/*">
+        <ul class="comp-grid">
+          {registry.map((component) => (
+            <li>
+              <article class="win comp-card">
+                <div class="win-body" data-copy-group>
+                  <p class="comp-author">{component.category} · v{component.version}</p>
+                  <h2><a href={`/components/${component.slug}/`}>{component.title}</a></h2>
+                  <p class="comp-sum">{component.summary}</p>
+                  <div class="comp-links">
+                    <a class="btn" href={`/components/${component.slug}/`}>view component</a>
+                    <button hidden class="btn" type="button" data-copy={installExamples(component.slug)[0].command}><span data-copy-label>copy install</span></button>
+                    <span class="sr-only" role="status" data-copy-status></span>
+                  </div>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </Section>
     </div>
-  </Section>
 
+  <div data-component-group="site">
   <Section index="02" title="used on this site" path="~/components/site/*">
     <ul class="comp-grid">
       {site.map((c) => (
@@ -72,6 +91,8 @@ const external = data.components.filter((c) => c.origin !== 'site');
     </ul>
   </Section>
 
+  </div>
+  <div data-component-group="external">
   <Section index="03" title="from 21st.dev" path="~/components/registry/21st.dev.json">
     <ul class="comp-grid">
       {external.map((c) => (
@@ -101,9 +122,22 @@ const external = data.components.filter((c) => c.origin !== 'site');
       ))}
     </ul>
   </Section>
+  </div>
+  </div>
+  <p>Questions? <a href="mailto:contact@aditya-verma.me">Email me</a> or <a href="https://github.com/youngcoder45/Personal-Portfolio/issues">report an issue on GitHub</a>.</p>
 </Layout>
 
 <style>
+  .registry-hero { margin-bottom: 1.8rem; }
+  .registry-hero h1, .comp-card h2 { margin: 0; }
+  .comp-card h2 { font-size: 1.05rem; }
+  .filters { border: 0; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .35rem; }
+  .filters legend { margin-bottom: .4rem; color: var(--fg-dim); }
+  .filters label { cursor: pointer; }
+  .filters label:has(:checked), .filters label:has(:focus-visible) { border-color: var(--accent); color: var(--accent); }
+  .component-list:has([value="installable"]:checked) [data-component-group]:not([data-component-group="installable"]),
+  .component-list:has([value="site"]:checked) [data-component-group]:not([data-component-group="site"]),
+  .component-list:has([value="external"]:checked) [data-component-group]:not([data-component-group="external"]) { display: none; }
   .comp-grid {
     list-style: none;
     margin: 0;

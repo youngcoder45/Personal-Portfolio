@@ -3830,8 +3830,20 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .b88-wrap:hover {
+  text-decoration: none;
   transform: translateY(-1px);
   filter: brightness(1.1);
+}
+
+.b88-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .b88-wrap { transition: none; }
+  .b88-wrap:hover { transform: none; }
+  .b88-cursor { animation: none !important; }
 }
 
 .b88-btn {

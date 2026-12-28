@@ -1,0 +1,33 @@
+---
+import Section from '../Section.astro';
+import { installExamples, registry } from '../../lib/registry';
+import type { PortfolioSection } from '../../data/sections';
+
+const { section } = Astro.props as { section: PortfolioSection };
+---
+<Section id={section.id} index={section.index} title={section.title} path={section.path}>
+  <ul class="component-cards">
+    {registry.map(({ slug, title, summary }) => {
+      const [{ command }] = installExamples(slug);
+      return (
+        <li class="win win-body" data-copy-group>
+          <h3><a href={`/components/${slug}/`}>{title}</a></h3>
+          <p>{summary}</p>
+          <code>{command}</code>
+          <button hidden class="btn" type="button" data-copy={command}><span data-copy-label>copy install</span></button>
+          <span class="sr-only" role="status" data-copy-status></span>
+        </li>
+      );
+    })}
+  </ul>
+  <a class="btn" href="/components/">Browse components →</a>
+</Section>
+
+<style>
+  .component-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: .75rem; }
+  .component-cards h3, .component-cards p { margin: 0 0 .55rem; }
+  .component-cards code { display: block; overflow-wrap: anywhere; margin-block: .5rem; font-size: .78rem; }
+</style>
+<script>
+  import '../../scripts/copy';
+</script>

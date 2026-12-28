@@ -1,0 +1,38 @@
+---
+import { installExamples } from '../lib/registry';
+const { slug } = Astro.props as { slug: string };
+const examples = installExamples(slug);
+---
+<fieldset class="install-tabs">
+  <legend>Package manager</legend>
+  {examples.map(({ manager }, index) => (
+    <label class="btn">
+      <input class="sr-only" type="radio" name={`install-${slug}`} value={manager} checked={index === 0} />
+      {manager}
+    </label>
+  ))}
+  {examples.map(({ manager, command }) => (
+    <div class="install-command" data-manager={manager} data-copy-group>
+      <code>{command}</code>
+      <button hidden class="btn" type="button" data-copy={command}><span data-copy-label>copy</span></button>
+      <span class="sr-only" role="status" data-copy-status></span>
+    </div>
+  ))}
+</fieldset>
+
+<style>
+  .install-tabs { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .install-tabs legend { margin-bottom: .45rem; color: var(--fg-dim); }
+  label { cursor: pointer; margin-inline-end: .25rem; }
+  label:has(:checked), label:has(:focus-visible) { border-color: var(--accent); color: var(--accent); }
+  .install-command { display: none; align-items: start; gap: .75rem; margin-top: .75rem; }
+  .install-command code { overflow-wrap: anywhere; }
+  .install-command .btn { margin-inline-start: auto; }
+  .install-tabs:has([value="npm"]:checked) [data-manager="npm"],
+  .install-tabs:has([value="pnpm"]:checked) [data-manager="pnpm"],
+  .install-tabs:has([value="yarn"]:checked) [data-manager="yarn"],
+  .install-tabs:has([value="bun"]:checked) [data-manager="bun"] { display: flex; }
+</style>
+<script>
+  import '../scripts/copy';
+</script>

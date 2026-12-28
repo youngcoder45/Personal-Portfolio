@@ -2,6 +2,7 @@ export type SectionId =
   | 'about'
   | 'toolchain'
   | 'projects'
+  | 'components'
   | 'notes'
   | 'environment'
   | 'bookmarks'
@@ -48,8 +49,16 @@ export const portfolioSections: PortfolioSection[] = [
     enabled: true,
   },
   {
-    id: 'notes',
+    id: 'components',
     index: '04',
+    label: 'components',
+    title: 'installable components',
+    path: '~/registry/youngcoder45/*',
+    enabled: true,
+  },
+  {
+    id: 'notes',
+    index: '05',
     label: 'notes',
     title: 'notes',
     path: '~/notes/{registry,field,postmortem}.mdx',
@@ -57,7 +66,7 @@ export const portfolioSections: PortfolioSection[] = [
   },
   {
     id: 'environment',
-    index: '05',
+    index: '06',
     label: 'environment',
     title: 'environment',
     path: '/proc/aditya/environ',
@@ -65,7 +74,7 @@ export const portfolioSections: PortfolioSection[] = [
   },
   {
     id: 'bookmarks',
-    index: '06',
+    index: '07',
     label: 'bookmarks',
     title: 'bookmarks',
     path: '~/.config/aditya/bookmarks.json',
@@ -73,7 +82,7 @@ export const portfolioSections: PortfolioSection[] = [
   },
   {
     id: 'github',
-    index: '07',
+    index: '08',
     label: 'activity',
     title: 'activity',
     path: '~/var/log/gh-activity.log',
@@ -81,7 +90,7 @@ export const portfolioSections: PortfolioSection[] = [
   },
   {
     id: 'sponsors',
-    index: '08',
+    index: '09',
     label: 'sponsors',
     title: 'sponsors',
     path: '~/var/log/sponsors.list',
@@ -89,7 +98,7 @@ export const portfolioSections: PortfolioSection[] = [
   },
   {
     id: 'contact',
-    index: '09',
+    index: '10',
     label: 'contact',
     title: 'contact',
     path: '~/.local/share/aditya/contact',
