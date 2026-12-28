@@ -130,7 +130,6 @@ export const nav: NavItem[] = [
   { id: "components", label: "components", path: "/components/", kind: "route" },
   { id: "notes", label: "notes", path: "/notes/", kind: "route" },
   { id: "hire", label: "hire", path: "/hire/", kind: "route" },
-  { id: "contact", label: "contact", path: "/#contact", kind: "anchor" },
 ];
 
 export const tagline = ["Code.", "Study.", "Research.", "Repeat."] as const;

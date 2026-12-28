@@ -1,7 +1,7 @@
 # Graph Report - Portfolio  (2026-12-29)
 
 ## Corpus Check
-- 137 files · ~80,392 words
+- 129 files · ~72,370 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .woff2 3, .example 1, (none) 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `98d9c3d0`
+- Built from commit: `3266498e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -97,7 +97,7 @@
 7. `PortfolioSection` - 11 edges
 8. `load()` - 11 edges
 9. `loadGitHubData()` - 9 edges
-10. `componentMarkdown()` - 8 edges
+10. `CommandPalette()` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `GET()` --calls--> `componentMarkdown()`  [EXTRACTED]
