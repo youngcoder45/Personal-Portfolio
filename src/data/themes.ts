@@ -11,11 +11,11 @@ export const themes: Theme[] = [
   { id: 'nord', name: 'Nord', mode: 'light', swatch: ['#e5e9f0', '#2e3440', '#3c5f8a', '#c4ccd8'] },
   { id: 'christmas', name: 'Christmas', mode: 'dark', swatch: ['#100f10', '#f8f2eb', '#ff8989', '#263c30'] },
   { id: 'newyear', name: 'New Year', mode: 'dark', swatch: ['#090d21', '#fff7e0', '#ffd166', '#2b3566'] },
+  { id: 'halloween', name: 'Halloween', mode: 'dark', swatch: ['#1a1a1a', '#fed7aa', '#f56317', '#333333'] },
+  { id: 'autumn', name: 'Autumn', mode: 'light', swatch: ['#fdf6f0', '#2d1b0e', '#b53400', '#e6d2bb'] },
   { id: 'sunset', name: 'Sunset', mode: 'light', swatch: ['#fde8d0', '#2d1b0e', '#aa2900', '#e8c297'] },
   { id: 'synthwave', name: 'Synthwave', mode: 'dark', swatch: ['#1a1035', '#e0cffc', '#f472b6', '#3a2766'] },
   { id: 'forest', name: 'Forest', mode: 'dark', swatch: ['#171d1b', '#e3ece7', '#7a9e80', '#2f3b36'] },
   { id: 'retro', name: 'Retro', mode: 'light', swatch: ['#f0e6d3', '#2d1b0e', '#6b4c2a', '#d4c5a9'] },
-  { id: 'halloween', name: 'Halloween', mode: 'dark', swatch: ['#1a1a1a', '#fed7aa', '#f56317', '#333333'] },
-  { id: 'autumn', name: 'Autumn', mode: 'light', swatch: ['#fdf6f0', '#2d1b0e', '#b53400', '#e6d2bb'] },
   { id: 'coffee', name: 'Coffee', mode: 'dark', swatch: ['#20161f', '#e6d5c3', '#a88d6d', '#3a2c37'] },
 ] as const;
