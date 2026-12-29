@@ -26,7 +26,7 @@ export const githubStats = {
   asOf: "November 2026",
   /** Star count of this site's own source repo, confirmed via the public
    * GitHub API on 2026-11-13. Phase 4 replaces this with a build-time fetch. */
-  repoStars: 5,
+  repoStars: 10,
 } as const;
 
 export const socials: { label: string; href: string; hint: string }[] = [
