@@ -39,7 +39,7 @@
     {
       "id": "bookshelf",
       "title": "Interactive Bookshelf",
-      "summary": "Standing book spines with real cover colours and images. Click a spine to open the cover and note.",
+      "summary": "A single-row shelf of spine art. Click a book to open its flat cover, with hover lift, keyboard selection and horizontal scrolling.",
       "category": "Site original",
       "origin": "site",
       "sourceUrl": "https://github.com/youngcoder45/Personal-Portfolio/blob/main/src/components/Bookshelf.astro",

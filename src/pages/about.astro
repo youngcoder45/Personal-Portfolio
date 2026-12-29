@@ -3,6 +3,7 @@ import Layout from '../components/Layout.astro';
 import Section from '../components/Section.astro';
 import GitHubActivity from '../components/GitHubActivity.astro';
 import Bookshelf from '../components/Bookshelf.astro';
+import { books } from '../data/books';
 import Certifications from '../components/Certifications.astro';
 import { loadGitHubData } from '../lib/github';
 import { getCollection } from 'astro:content';
@@ -210,7 +211,7 @@ const curatedStars = (await getCollection('projects')).reduce((sum, p) => sum + 
   </Section>
 
   <Section id="reading" index="05" title="reading" path="~/.local/share/aditya/bookshelf.db">
-    <Bookshelf />
+    <Bookshelf defaultBookId={books[0]?.id} label="Reading list" />
   </Section>
 
   <Section index="06" title="activity" path="~/var/log/gh-activity.log">

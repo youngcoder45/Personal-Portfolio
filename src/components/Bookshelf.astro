@@ -2,382 +2,432 @@
 import { books as allBooks, type BookshelfBook } from '../data/books';
 
 interface Props {
-  books?: BookshelfBook[];
-  defaultBookId?: string;
+  /** Books render in the supplied order. IDs must be unique and stable. */
+  books?: readonly BookshelfBook[];
+  /** Initially open book. Missing or unknown IDs start with every book closed. */
+  defaultBookId?: string | null;
+  label?: string;
+  emptyMessage?: string;
+  coverUnavailableMessage?: string;
+  /** Closed-book hover lift in pixels, clamped to 0 through 20. */
+  liftAmount?: number;
+  className?: string;
 }
 
-const { books = allBooks, defaultBookId } = Astro.props;
-const active = books.find((b) => b.id === defaultBookId) ?? books[0];
-const activeId = active?.id;
+const {
+  books = allBooks,
+  defaultBookId = null,
+  label = 'Bookshelf',
+  emptyMessage = 'More books will find their way here.',
+  coverUnavailableMessage = 'Cover unavailable',
+  liftAmount = 10,
+  className = '',
+} = Astro.props;
 
 const asset = (p: string) => (p.startsWith('http') || p.startsWith('/') ? p : `/${p}`);
+const lift = Number.isFinite(liftAmount) ? Math.min(20, Math.max(0, liftAmount)) : 10;
+const active = books.find((b) => b.id === defaultBookId) ?? null;
 const payload = books.map((b) => ({
   id: b.id,
   title: b.title,
   author: b.author,
   year: b.year ?? null,
   category: b.category ?? '',
-  tag: b.tag ?? '',
   note: b.note ?? '',
-  color: b.color ?? '#888888',
-  spineColor: b.spineColor ?? '#333333',
-  cover: { ...b.cover, src: asset(b.cover.src) },
-  spine: { ...b.spine, src: asset(b.spine.src) },
-  status: b.status ?? 'read',
 }));
 ---
 
-<div class="shelf win">
-  <div class="win-bar">
-    <span class="dot r" aria-hidden="true"></span>
-    <span class="dot a" aria-hidden="true"></span>
-    <span class="dot g" aria-hidden="true"></span>
-    <span class="title">~/.local/share/aditya/bookshelf.db</span>
-    <span class="meta">curated reading list · {books.length} volumes</span>
-  </div>
-
-  <div class="shelf-body">
-    <p class="shelf-note">
-      <span aria-hidden="true">＄</span> <code>cat ~/reading/shelf.tsv</code> · physical &amp; digital volumes revisited often.
-      Spine colours and covers come from the real editions. Click a spine to open it.
-    </p>
-
-    <ul class="bs-row" data-bs-row>
-      {
-        books.map((book) => {
-          const isActive = book.id === activeId;
-          return (
-            <li class="bs-item">
+{
+  books.length === 0 ? (
+    <div class:list={['bs-shelf', className]} role="group" aria-label={label}>
+      <p class="bs-empty">{emptyMessage}</p>
+    </div>
+  ) : (
+    <div
+      class:list={['bs-shelf', className]}
+      role="group"
+      aria-label={label}
+      data-bs-root
+      data-bs-cover-unavailable={coverUnavailableMessage}
+      style={`--bs-lift:${lift}px`}
+    >
+      <div class="bs-rail" data-bs-rail>
+        <div class="bs-books">
+          {books.map((book) => {
+            const open = active?.id === book.id;
+            const ratio = book.cover.width / book.cover.height;
+            return (
               <button
-                class={`bs-spine${isActive ? ' is-active' : ''}`}
                 type="button"
-                data-bs-id={book.id}
-                aria-expanded={isActive ? 'true' : 'false'}
-                aria-label={`Open ${book.title} by ${book.author}`}
-                style={`--bcol:${book.color ?? 'var(--accent)'}`}
+                class="bs-book"
+                data-bs-book={book.id}
+                data-bs-title={book.title}
+                data-bs-author={book.author}
+                data-bs-ratio={ratio}
+                data-open={open ? 'true' : 'false'}
+                aria-label={`${book.title}, by ${book.author}`}
+                aria-pressed={open ? 'true' : 'false'}
+                style={`--book-height:${book.spine.height}px;--spine-width:${book.spine.width}px;--cover-ratio:${ratio}`}
               >
-                <img
-                  class="bs-spine-img"
-                  src={asset(book.spine.src)}
-                  width={book.spine.width}
-                  height={book.spine.height}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
+                <span class="bs-artwork">
+                  <span class="bs-volume" aria-hidden="true">
+                    <span class="bs-cover" data-bs-cover-wrap>
+                      <img
+                        class="bs-cover-img"
+                        data-bs-cover-img
+                        src={asset(book.cover.src)}
+                        width={book.cover.width}
+                        height={book.cover.height}
+                        alt={book.cover.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+                  </span>
+                  <span class="bs-spine" aria-hidden="true">
+                    <img
+                      class="bs-spine-img"
+                      src={asset(book.spine.src)}
+                      width={book.spine.width}
+                      height={book.spine.height}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                </span>
               </button>
-            </li>
-          );
-        })
-      }
-    </ul>
-
-    <article class="bs-detail" data-bs-detail aria-live="polite">
-      {
-        active && (
+            );
+          })}
+        </div>
+      </div>
+      <div class="bs-ledge" aria-hidden="true" />
+      <p class="bs-caption" data-bs-caption aria-live="polite" hidden={!active}>
+        {active && (
           <>
-            <figure class="bs-cover" style={`--bcol:${active.color ?? 'var(--accent)'}`}>
-              <img
-                width={active.cover.width}
-                height={active.cover.height}
-                src={asset(active.cover.src)}
-                alt={active.cover.alt}
-                loading="lazy"
-                decoding="async"
-                data-bs-cover
-              />
-            </figure>
-            <div class="bs-info">
-              <div class="bs-meta">
-                {active.tag && <span class="bs-tag" data-bs-tag>{active.tag}</span>}
-                {active.year && <span data-bs-year>{active.year}</span>}
-                {active.category && <span data-bs-cat>{active.category}</span>}
-              </div>
-              <h3 data-bs-title>{active.title}</h3>
-              <p class="bs-author">by <span data-bs-author>{active.author}</span></p>
-              <p class="bs-note" data-bs-note>{active.note}</p>
-            </div>
+            <span class="bs-caption-title" data-bs-cap-title>{active.title}</span>
+            <span class="bs-caption-by">
+              by <span data-bs-cap-author>{active.author}</span>
+              {active.year && <span data-bs-cap-meta> · {active.year}{active.category ? ` · ${active.category}` : ''}</span>}
+            </span>
+            <span class="bs-caption-note" data-bs-cap-note>{active.note ?? ''}</span>
           </>
-        )
-      }
-    </article>
-  </div>
-</div>
+        )}
+      </p>
+    </div>
+  )
+}
 
 <script type="application/json" id="bs-data" set:html={JSON.stringify(payload)} />
 
 <script>
-  const row = document.querySelector<HTMLElement>('[data-bs-row]');
-  const dataEl = document.getElementById('bs-data');
-  const detail = document.querySelector<HTMLElement>('[data-bs-detail]');
-  if (row && dataEl && detail) {
-    type Cover = { src: string; width: number; height: number; alt: string };
-    type Spine = { src: string; height: number; width: number };
-    type Item = {
-      id: string;
-      title: string;
-      author: string;
-      year: number | null;
-      category: string;
-      tag: string;
-      note: string;
-      color: string;
-      spineColor: string;
-      cover: Cover;
-      spine: Spine;
-      status: string;
-    };
+  const root = document.querySelector<HTMLElement>('[data-bs-root]');
+  if (root) {
+    type Item = { id: string; title: string; author: string; year: number | null; category: string; note: string };
     let list: Item[] = [];
     try {
-      list = JSON.parse(dataEl.textContent || '[]') as Item[];
+      list = JSON.parse(document.getElementById('bs-data')?.textContent || '[]') as Item[];
     } catch {
       list = [];
     }
-    const cover = detail.querySelector<HTMLImageElement>('[data-bs-cover]');
-    const title = detail.querySelector<HTMLElement>('[data-bs-title]');
-    const author = detail.querySelector<HTMLElement>('[data-bs-author]');
-    const note = detail.querySelector<HTMLElement>('[data-bs-note]');
-    const tag = detail.querySelector<HTMLElement>('[data-bs-tag]');
-    const year = detail.querySelector<HTMLElement>('[data-bs-year]');
-    const cat = detail.querySelector<HTMLElement>('[data-bs-cat]');
-    const buttons = Array.from(row.querySelectorAll<HTMLButtonElement>('[data-bs-id]'));
-    const setMeta = (el: HTMLElement | null, text: string) => {
-      if (!el) return;
-      el.textContent = text;
-      el.hidden = !text;
-    };
-    const open = (id: string) => {
-      const book = list.find((b) => b.id === id);
+    const rail = root.querySelector<HTMLElement>('[data-bs-rail]');
+    const caption = root.querySelector<HTMLElement>('[data-bs-caption]');
+    const capTitle = root.querySelector<HTMLElement>('[data-bs-cap-title]');
+    const capAuthor = root.querySelector<HTMLElement>('[data-bs-cap-author]');
+    const capMeta = root.querySelector<HTMLElement>('[data-bs-cap-meta]');
+    const capNote = root.querySelector<HTMLElement>('[data-bs-cap-note]');
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-bs-book]'));
+    const coverUnavailable = root.dataset.bsCoverUnavailable || 'Cover unavailable';
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let selectedId: string | null = buttons.find((b) => b.dataset.open === 'true')?.dataset.bsBook ?? null;
+
+    const center = (id: string) => {
+      if (!rail) return;
+      const book = buttons.find((b) => b.dataset.bsBook === id);
       if (!book) return;
-      buttons.forEach((b) => {
-        const active = b.dataset.bsId === id;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-expanded', String(active));
-      });
-      if (cover) {
-        cover.src = book.cover.src;
-        cover.width = book.cover.width;
-        cover.height = book.cover.height;
-        cover.alt = book.cover.alt;
+      const finalWidth = book.dataset.open === 'true'
+        ? book.offsetHeight * Number(book.dataset.bsRatio || 0) + 5
+        : book.offsetWidth;
+      const railRect = rail.getBoundingClientRect();
+      const bookLeft = book.getBoundingClientRect().left - railRect.left + rail.scrollLeft;
+      const centered = bookLeft - (railRect.width - finalWidth) / 2;
+      const max = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      const next = Math.max(0, Math.min(max, centered));
+      if (Math.abs(next - rail.scrollLeft) > 1) {
+        rail.scrollTo({ left: next, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
       }
-      if (title) title.textContent = book.title;
-      if (author) author.textContent = book.author;
-      if (note) {
-        note.textContent = book.note;
-        note.hidden = !book.note;
-      }
-      setMeta(tag, book.tag);
-      setMeta(year, book.year ? String(book.year) : '');
-      setMeta(cat, book.category);
-      detail.style.setProperty('--bcol', book.color);
-      detail.animate?.(
-        [
-          { opacity: 0.35, transform: 'translateY(4px)' },
-          { opacity: 1, transform: 'translateY(0)' },
-        ],
-        { duration: 180, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
-      );
     };
+
+    const render = () => {
+      buttons.forEach((btn) => {
+        const open = btn.dataset.bsBook === selectedId;
+        btn.dataset.open = String(open);
+        btn.setAttribute('aria-pressed', String(open));
+      });
+      const book = list.find((b) => b.id === selectedId);
+      if (caption) {
+        caption.hidden = !book;
+        if (book) {
+          if (capTitle) capTitle.textContent = book.title;
+          if (capAuthor) capAuthor.textContent = book.author;
+          if (capMeta) {
+            const meta = [book.year ? String(book.year) : '', book.category].filter(Boolean).join(' · ');
+            capMeta.textContent = meta ? ` · ${meta}` : '';
+          }
+          if (capNote) {
+            capNote.textContent = book.note;
+            capNote.hidden = !book.note;
+          }
+        }
+      }
+      if (book) center(book.id);
+    };
+
+    const select = (id: string | null) => {
+      selectedId = id;
+      render();
+    };
+
     buttons.forEach((btn) => {
-      btn.addEventListener('click', () => open(btn.dataset.bsId || ''));
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.bsBook || null;
+        select(selectedId === id ? null : id);
+      });
+      const img = btn.querySelector<HTMLImageElement>('[data-bs-cover-img]');
+      img?.addEventListener(
+        'error',
+        () => {
+          const wrap = img.closest<HTMLElement>('[data-bs-cover-wrap]');
+          if (!wrap) return;
+          const fb = document.createElement('span');
+          fb.className = 'bs-fallback';
+          [btn.dataset.bsTitle || '', btn.dataset.bsAuthor || '', coverUnavailable].forEach((text) => {
+            const line = document.createElement('span');
+            line.textContent = text;
+            fb.appendChild(line);
+          });
+          img.replaceWith(fb);
+        },
+        { once: true },
+      );
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest('[data-bs-book]')) return;
+      if (target.closest('header')) return;
+      if (selectedId !== null) select(null);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && selectedId !== null) select(null);
     });
   }
 </script>
 
 <style>
-  .shelf {
-    margin-top: 0.5rem;
+  .bs-shelf {
+    --book-scale: 1;
+    margin: 0 auto;
+    padding: 8px 0 24px;
   }
-  .shelf-body {
-    padding: 1.1rem;
-  }
-  .shelf-note {
+  .bs-empty {
+    margin: 0;
+    padding: 4rem 1.5rem;
     color: var(--fg-dim);
-    font-size: 0.82rem;
-    margin: 0 0 1.1rem;
-    line-height: 1.5;
+    font-size: 0.84rem;
+    text-align: center;
   }
-  .shelf-note code {
-    color: var(--accent);
+  .bs-rail {
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
-  .bs-row {
+  .bs-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .bs-books {
     display: flex;
     align-items: flex-end;
-    gap: 0.7rem;
-    list-style: none;
-    margin: 0 0 1rem;
-    padding: 0.9rem 0.6rem 0;
-    overflow-x: auto;
-    border-bottom: 3px solid var(--border-hi);
-    border-radius: 0 0 2px 2px;
-    background:
-      linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--bg) 60%, transparent) 100%),
-      repeating-linear-gradient(180deg, transparent 0 26px, color-mix(in srgb, var(--border) 30%, transparent) 26px 27px);
-    box-shadow: inset 0 -10px 16px -12px rgba(0, 0, 0, 0.6);
-    scrollbar-width: thin;
+    gap: 3px;
+    width: max-content;
+    min-height: calc(320px * var(--book-scale));
+    margin: 0 auto;
+    padding: 24px 32px 0;
   }
-  .bs-item {
-    flex: 0 0 auto;
-  }
-  .bs-spine {
+  .bs-book {
+    --depth: calc(var(--spine-width) * var(--book-scale));
     position: relative;
     display: block;
+    flex: 0 0 auto;
+    width: calc(var(--depth) + 4px);
+    height: calc(var(--book-height) * var(--book-scale));
     padding: 0;
     border: 0;
-    border-radius: 2px 2px 1px 1px;
     background: transparent;
     cursor: pointer;
-    line-height: 0;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32);
-    transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
-  }
-  .bs-spine-img {
-    display: block;
-    width: auto;
-    height: 232px;
-    max-width: none;
-    border-radius: 2px 2px 1px 1px;
-    pointer-events: none;
-  }
-  .bs-spine:hover,
-  .bs-spine:focus-visible {
-    transform: translateY(-14px) rotate(-1.5deg);
-    box-shadow: 0 16px 24px rgba(0, 0, 0, 0.42);
+    -webkit-tap-highlight-color: transparent;
     outline: none;
+    transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .bs-spine:focus-visible {
+  .bs-book[data-open='true'] {
+    width: calc(var(--book-height) * var(--book-scale) * var(--cover-ratio) + 5px);
+    z-index: 1;
+  }
+  .bs-book:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 2px;
+    outline-offset: 5px;
+    border-radius: 2px;
   }
-  .bs-spine.is-active {
-    transform: translateY(-18px);
-    box-shadow:
-      0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent),
-      0 16px 24px rgba(0, 0, 0, 0.42);
-  }
-  .bs-spine.is-active::after {
-    content: '';
+  .bs-artwork {
     position: absolute;
-    left: 50%;
-    bottom: -8px;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--accent);
-    transform: translateX(-50%);
+    inset: 0;
+    display: block;
+    overflow: clip;
+    pointer-events: none;
+    transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .bs-detail {
-    --bcol: var(--accent);
-    display: grid;
-    grid-template-columns: 148px 1fr;
-    gap: 1.25rem;
-    align-items: start;
-    padding: 1.1rem;
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--bcol);
-    border-radius: var(--radius);
-    background: var(--bg-2);
+  .bs-book[data-open='true'] .bs-artwork {
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .bs-volume {
+    position: absolute;
+    inset: 0 auto 0 2px;
+    display: block;
+    width: calc(var(--book-height) * var(--book-scale) * var(--cover-ratio));
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+  }
+  .bs-spine {
+    position: absolute;
+    inset: 0 auto 0 2px;
+    display: block;
+    width: var(--depth);
+    overflow: hidden;
+    border-radius: calc(var(--radius) / 2);
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.18s ease;
+  }
+  .bs-book[data-open='true'] .bs-volume {
+    opacity: 1;
+  }
+  .bs-book[data-open='true'] .bs-spine {
+    opacity: 0;
   }
   .bs-cover {
-    margin: 0;
-    width: 148px;
-    border-radius: 2px;
-    background: var(--bg-3);
-    overflow: hidden;
-    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
-  }
-  .bs-cover img {
-    width: 100%;
-    height: auto;
+    position: absolute;
+    inset: 0;
     display: block;
-  }
-  .bs-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--font-body);
-    font-size: 0.68rem;
-    color: var(--fg-dim);
-    margin-bottom: 0.4rem;
-  }
-  .bs-meta [hidden] {
-    display: none;
-  }
-  .bs-tag {
-    color: var(--green);
-    border: 1px solid var(--border);
+    overflow: hidden;
     background: var(--bg-3);
-    border-radius: var(--radius);
-    padding: 0.05rem 0.4rem;
+    border-radius: 0 calc(var(--radius) / 2) calc(var(--radius) / 2) 0;
   }
-  .bs-info h3 {
-    margin: 0 0 0.15rem;
-    font-family: var(--font-heading);
-    font-size: 1.15rem;
-    color: var(--fg-strong);
-    line-height: 1.3;
+  .bs-cover-img,
+  .bs-spine-img {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
-  .bs-author {
-    margin: 0 0 0.6rem;
-    font-size: 0.8rem;
+  .bs-cover-img {
+    object-fit: cover;
+  }
+  .bs-cover::after,
+  .bs-spine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--border);
+    pointer-events: none;
+  }
+  .bs-fallback {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    background: var(--bg-2);
+    color: var(--fg);
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+  }
+  .bs-fallback span:last-child {
     color: var(--fg-dim);
+    font-size: 10px;
   }
-  .bs-author span {
-    color: var(--fg);
+  .bs-ledge {
+    margin: 0 24px;
+    height: 8px;
+    border-radius: 0.5rem;
+    background: linear-gradient(180deg, var(--border-hi), var(--border));
   }
-  .bs-note {
-    margin: 0;
-    font-size: 0.84rem;
-    line-height: 1.55;
-    color: var(--fg);
+  .bs-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    max-width: 34rem;
+    margin: 1rem auto 0;
+    padding: 0 1rem;
+    text-align: center;
   }
-  .bs-note[hidden] {
+  .bs-caption[hidden] {
     display: none;
   }
-  @media (max-width: 540px) {
-    .shelf-body {
-      padding: 0.85rem;
-    }
-    .bs-row {
-      gap: 0.55rem;
-      padding: 0.75rem 0.35rem 0;
-      -webkit-overflow-scrolling: touch;
-    }
-    .bs-spine-img {
-      height: 190px;
-    }
-    .bs-spine:hover,
-    .bs-spine:focus-visible {
-      transform: translateY(-9px);
-    }
-    .bs-spine.is-active {
-      transform: translateY(-12px);
-    }
-    .bs-detail {
-      grid-template-columns: 104px 1fr;
-      gap: 0.85rem;
-      padding: 0.85rem;
-    }
-    .bs-cover {
-      width: 104px;
+  .bs-caption-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--fg-strong);
+  }
+  .bs-caption-by {
+    font-size: 0.76rem;
+    color: var(--fg-dim);
+  }
+  .bs-caption-by span[data-bs-cap-author] {
+    color: var(--fg);
+  }
+  .bs-caption-note {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--fg-dim);
+  }
+  .bs-caption-note[hidden] {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .bs-book:not([data-open='true']):hover .bs-artwork {
+      transform: translateY(calc(var(--bs-lift) * -1));
     }
   }
-  @media (max-width: 420px) {
-    .bs-detail {
-      grid-template-columns: 1fr;
+  @media (width < 480px) {
+    .bs-shelf {
+      --book-scale: 0.78;
+      padding-top: 28px;
     }
-    .bs-cover {
-      width: 132px;
+    .bs-books {
+      gap: 2px;
+      padding-inline: 24px;
+    }
+    .bs-ledge {
+      margin-inline: 0;
+      border-radius: var(--radius);
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .bs-spine,
-    .bs-spine:hover,
-    .bs-spine:focus-visible,
-    .bs-spine.is-active {
-      transform: none;
-      transition: none;
+    .bs-book,
+    .bs-artwork,
+    .bs-volume,
+    .bs-spine {
+      transition: none !important;
+    }
+    .bs-artwork {
+      transform: none !important;
     }
   }
 </style>
