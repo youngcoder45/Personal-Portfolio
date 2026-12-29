@@ -9,7 +9,7 @@ Terminal-flavoured personal website and digital garden for **Aditya Verma** (`yo
 ## Features
 
 - **Terminal & POSIX Aesthetic:** Man-page bio, section index rail, window chrome, and a live IST (`UTC+05:30`) status bar.
-- **Themes (default Day):** Switch via the top-bar theme picker. The site remembers your choice in `localStorage`. Halloween adds static decorations and Christmas adds optional interactive snowfall.
+- **Themes (default Day):** Switch via the top-bar theme picker. The site remembers your choice in `localStorage`. Halloween adds static decorations and Christmas adds interactive powder snowfall, hidden festive shapes and a snowman game.
 - **Interactive Shell (`aditya-shell`):** Floating terminal dock supporting `help`, `whoami`, `neofetch`, `env`, `now`, `uses`, `hireme`, `pings`, `guestbook`, `status`, `snake`, `open <page>`, and POSIX-style commands.
 - **Command Palette (`Cmd+K` / `Ctrl+K`):** Fuzzy search across all pages, projects, field notes, social links, theme cycling, and easter eggs.
 - **Pages & Content:**

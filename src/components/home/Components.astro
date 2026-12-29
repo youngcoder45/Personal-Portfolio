@@ -10,7 +10,7 @@ const { section } = Astro.props as { section: PortfolioSection };
     {registry.map(({ slug, title, summary }) => {
       const [{ command }] = installExamples(slug);
       return (
-        <li class="win win-body" data-copy-group>
+        <li class="win win-body snow-surface" data-copy-group>
           <h3><a href={`/components/${slug}/`}>{title}</a></h3>
           <p>{summary}</p>
           <code>{command}</code>

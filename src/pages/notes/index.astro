@@ -23,7 +23,7 @@ const notes = (await getCollection('notes'))
       <code style="color:var(--green)">$ tree ~/notes</code> - loose engineering notes.
       Not a blog. Unpolished, rough around the edges, occasionally wrong - but honest.
     </p>
-    <div class="win" style="padding:.2rem 1rem">
+    <div class="win snow-surface" style="padding:.2rem 1rem">
       <ul style="list-style:none;margin:0;padding:0">
         {notes.map((n) => <NoteRow note={n} />)}
       </ul>

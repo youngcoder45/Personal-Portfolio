@@ -14,6 +14,7 @@ import ReadingProgress from './ReadingProgress.astro';
 import Term from './Term.astro';
 import FallingLeaves from './FallingLeaves.astro';
 import TrickOrTreat from './TrickOrTreat.astro';
+import ChristmasHidden from './ChristmasHidden.astro';
 
 interface Props {
   title?: string;
@@ -209,6 +210,7 @@ const schema = JSON.stringify({
   </head>
   <body>
     <FallingLeaves />
+    <ChristmasHidden />
     <a class="skip-link" href="#main-content">Skip to content</a>
     {progress && <ReadingProgress />}
     <BootScreen />
