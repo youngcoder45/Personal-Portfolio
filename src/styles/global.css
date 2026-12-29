@@ -49,28 +49,28 @@
   --font-body: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   color-scheme: dark;
-  --bg: #0b0f14;
-  --bg-2: #0f141b;
-  --bg-3: #141c26;
-  --bg-inset: #090c10;
-  --grid: rgba(140, 165, 190, 0.045);
-  --border: #1d2834;
-  --border-hi: #31414f;
-  --fg: #c3cdd8;
-  --fg-strong: #e7edf3;
-  --fg-dim: #79889b;
-  --fg-faint: #7a8799;
+  --bg: #0a0e1a;
+  --bg-2: #0f1526;
+  --bg-3: #161f36;
+  --bg-inset: #070a14;
+  --grid: rgba(130, 160, 230, 0.05);
+  --border: #1e2a44;
+  --border-hi: #34456b;
+  --fg: #c6d0e2;
+  --fg-strong: #edf2fb;
+  --fg-dim: #8b99b5;
+  --fg-faint: #8896b1;
 
-  --green: #4ade80;
-  --green-dim: #1c3a2a;
-  --amber: #e7c66b;
-  --red: #e06c75;
-  --blue: #67a7f0;
-  --cyan: #57c7c7;
-  --magenta: #c780dd;
+  --green: #5ee0a0;
+  --green-dim: #17352a;
+  --amber: #f0c97a;
+  --red: #f0788a;
+  --blue: #79b8ff;
+  --cyan: #62d4dd;
+  --magenta: #c79bf2;
 
   --accent: var(--green);
-  --sel: rgba(74, 222, 128, 0.22);
+  --sel: rgba(94, 224, 160, 0.22);
   --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
   --glow: 0 0 0 1px var(--border-hi);
 

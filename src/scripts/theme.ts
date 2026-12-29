@@ -25,7 +25,7 @@ export function apply(t: string) {
     /* private mode */
   }
   const th = themes.find((x) => x.id === t);
-  metas.forEach((m) => (m.content = th?.swatch[0] ?? '#0b0f14'));
+  metas.forEach((m) => (m.content = th?.swatch[0] ?? '#0a0e1a'));
   document.querySelectorAll<HTMLButtonElement>('.theme-option').forEach((opt) => {
     const active = opt.dataset.theme === t;
     opt.classList.toggle('active', active);

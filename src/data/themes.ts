@@ -7,7 +7,7 @@ export type Theme = {
 
 export const themes: Theme[] = [
   { id: 'paper', name: 'Day', mode: 'light', swatch: ['#f4f1ea', '#17191c', '#186f3d', '#cfc7b2'] },
-  { id: 'dark', name: 'Night', mode: 'dark', swatch: ['#0b0f14', '#e7edf3', '#4ade80', '#1d2834'] },
+  { id: 'dark', name: 'Night', mode: 'dark', swatch: ['#0a0e1a', '#edf2fb', '#5ee0a0', '#1e2a44'] },
   { id: 'nord', name: 'Nord', mode: 'light', swatch: ['#e5e9f0', '#2e3440', '#3c5f8a', '#c4ccd8'] },
   { id: 'christmas', name: 'Christmas', mode: 'dark', swatch: ['#100f10', '#f8f2eb', '#ff8989', '#263c30'] },
   { id: 'newyear', name: 'New Year', mode: 'dark', swatch: ['#090d21', '#fff7e0', '#ffd166', '#2b3566'] },
