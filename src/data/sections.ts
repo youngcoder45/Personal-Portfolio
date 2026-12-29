@@ -5,6 +5,7 @@ export type SectionId =
   | 'components'
   | 'notes'
   | 'environment'
+  | 'reading'
   | 'bookmarks'
   | 'github'
   | 'sponsors'
@@ -73,8 +74,16 @@ export const portfolioSections: PortfolioSection[] = [
     enabled: true,
   },
   {
-    id: 'bookmarks',
+    id: 'reading',
     index: '07',
+    label: 'reading',
+    title: 'reading',
+    path: '~/.local/share/aditya/bookshelf.db',
+    enabled: true,
+  },
+  {
+    id: 'bookmarks',
+    index: '08',
     label: 'bookmarks',
     title: 'bookmarks',
     path: '~/.config/aditya/bookmarks.json',
@@ -82,7 +91,7 @@ export const portfolioSections: PortfolioSection[] = [
   },
   {
     id: 'github',
-    index: '08',
+    index: '09',
     label: 'activity',
     title: 'activity',
     path: '~/var/log/gh-activity.log',
@@ -90,7 +99,7 @@ export const portfolioSections: PortfolioSection[] = [
   },
   {
     id: 'sponsors',
-    index: '09',
+    index: '10',
     label: 'sponsors',
     title: 'sponsors',
     path: '~/var/log/sponsors.list',
@@ -98,7 +107,7 @@ export const portfolioSections: PortfolioSection[] = [
   },
   {
     id: 'contact',
-    index: '10',
+    index: '11',
     label: 'contact',
     title: 'contact',
     path: '~/.local/share/aditya/contact',

@@ -9,6 +9,7 @@ import Toolchain from '../components/home/Toolchain.astro';
 import FeaturedProjects from '../components/home/FeaturedProjects.astro';
 import RecentNotes from '../components/home/RecentNotes.astro';
 import Environment from '../components/home/Environment.astro';
+import Reading from '../components/home/Reading.astro';
 import Contact from '../components/home/Contact.astro';
 import Sponsors from '../components/home/Sponsors.astro';
 import GitHub from '../components/home/GitHub.astro';
@@ -29,6 +30,7 @@ const sectionComponents: Record<SectionId, typeof ManPage> = {
   components: Components,
   notes: RecentNotes,
   environment: Environment,
+  reading: Reading,
   bookmarks: Bookmarks,
   github: GitHub,
   sponsors: Sponsors,
