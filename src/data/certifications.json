@@ -10,6 +10,15 @@
       "credentialId": "LF-f83nuo2yja"
     },
     {
+      "id": "mongodb-code-agents",
+      "title": "Building an App with Code Agents and MongoDB",
+      "issuer": "MongoDB",
+      "domain": "learn.mongodb.com",
+      "date": "2026-10",
+      "url": "https://learn.mongodb.com/c/WZdzgO0BTj60SVRDXi5XwA",
+      "credentialId": "MDB1xa3gq40uy"
+    },
+    {
       "id": "mongodb-genai-badge",
       "title": "Deploying and Evaluating GenAI Apps Learning Badge Path",
       "issuer": "MongoDB",
@@ -19,22 +28,22 @@
       "credentialId": "MDB8kxztd64c7"
     },
     {
-      "id": "matlab-onramp",
-      "title": "MATLAB Onramp",
-      "issuer": "MathWorks",
-      "domain": "matlabacademy.mathworks.com",
-      "date": "2026-10",
-      "url": "https://matlabacademy.mathworks.com/progress/share/certificate.html?id=2f5d5955-a683-46a4-9c03-2ed034fd8658",
-      "credentialId": "2f5d5955-a683-46a4-9c03-2ed034fd8658"
+      "id": "nasa-open-science-101",
+      "title": "NASA's Open Science 101",
+      "issuer": "NASA",
+      "domain": "credly.com",
+      "date": "2026-06",
+      "url": "https://www.credly.com/badges/5f563977-db0a-4a54-87d7-95f6c417a617",
+      "credentialId": "5f563977-db0a-4a54-87d7-95f6c417a617"
     },
     {
-      "id": "tcs-ion-presentation-skills",
-      "title": "Presentation Skills",
-      "issuer": "TCS iON",
-      "domain": "tcsion.com",
-      "date": "2026-10",
-      "url": "",
-      "credentialId": "66756-34102374-1016"
+      "id": "anthropic-mcp",
+      "title": "Introduction to Model Context Protocol (MCP) for Developers",
+      "issuer": "Anthropic",
+      "domain": "verify.skilljar.com",
+      "date": "2026-03",
+      "url": "https://verify.skilljar.com/c/6ccuqurz3vzz",
+      "credentialId": ""
     },
     {
       "id": "google-intro-generative-ai",

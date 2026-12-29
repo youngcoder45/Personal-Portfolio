@@ -27,7 +27,7 @@ export const SEARCH_GROUPS: SearchGroup[] = [
       { label: 'Bookmarks', icon: 'link', href: '/bookmarks/', keywords: ['links', 'tools', 'sites', 'animejs', 'arduino', 'splitmysong'] },
       { label: 'Components', icon: 'dir', href: '/components/', keywords: ['widgets', 'registry', '21st', 'ui'] },
       { label: 'Sponsor', icon: 'link', href: '/sponsor/', keywords: ['support', 'donate', 'upi', 'rupees', 'payment'] },
-      { label: 'Certifications', icon: 'dir', href: '/about/#certifications', keywords: ['linkedin', 'mongodb', 'matlab', 'google cloud', 'tcs', 'linux foundation'] },
+      { label: 'Certifications', icon: 'dir', href: '/about/#certifications', keywords: ['linkedin', 'mongodb', 'google cloud', 'linux foundation', 'nasa', 'anthropic'] },
       { label: 'Ping Policy', icon: 'dir', href: '/pings/', keywords: ['nohello', 'contact', 'sla'] },
       { label: 'Guestbook', icon: 'dir', href: '/guestbook/', keywords: ['sign', 'messages'] },
       { label: 'Status · live telemetry', icon: 'terminal', href: '/status/', keywords: ['health', 'uptime', 'latency'] },
