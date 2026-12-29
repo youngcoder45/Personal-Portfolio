@@ -1,24 +1,24 @@
 # Graph Report - Portfolio  (2026-12-30)
 
 ## Corpus Check
-- 174 files · ~105,760 words
+- 174 files · ~106,624 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .woff2 3, .example 1, (none) 1)
 
 ## Summary
-- 1058 nodes · 1519 edges · 96 communities (60 shown, 36 thin omitted)
+- 1065 nodes · 1531 edges · 101 communities (66 shown, 35 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 32 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `28d7a882`
+- Built from commit: `a5f65780`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - components/Bookmarks.astro
 - github.ts
-- palette.ts
+- initCommandPalette
 - package.json
 - linux.ts
 - shell.ts
@@ -26,7 +26,7 @@
 - GitHubActivity.astro
 - steps
 - ref_astro_content
-- identity
+- now.astro
 - snake.js
 - updates
 - Layout.astro
@@ -100,12 +100,18 @@
 - sunhelm.mdx
 - ref_node_fs
 - check-links.mjs
-- projects.ts
+- profile.ts
 - ProjectCard.astro
+- palette.ts
 - bookshelf/README.md
 - copy-command/README.md
 - section-rail/README.md
 - theme-switcher/README.md
+- skills.md
+- Section.astro
+- TopBar.astro
+- theme.ts
+- Contact.astro
 
 ## God Nodes (most connected - your core abstractions)
 1. `r()` - 34 edges
@@ -117,15 +123,15 @@
 7. `PortfolioSection` - 12 edges
 8. `scripts` - 12 edges
 9. `load()` - 11 edges
-10. `initTrickOrTreat()` - 10 edges
+10. `loadGitHubData()` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `GET()` --calls--> `componentMarkdown()`  [EXTRACTED]
   src/pages/components/[slug].md.ts → src/lib/registry.ts
-- `run()` --calls--> `runLinux()`  [EXTRACTED]
-  src/scripts/shell.ts → src/scripts/linux.ts
 - `initCommandPalette()` --calls--> `apply()`  [EXTRACTED]
   src/scripts/palette.ts → src/scripts/theme.ts
+- `run()` --calls--> `runLinux()`  [EXTRACTED]
+  src/scripts/shell.ts → src/scripts/linux.ts
 - `helpCmd()` --calls--> `linuxHelp()`  [EXTRACTED]
   src/scripts/shell.ts → src/scripts/linux.ts
 - `startSnow()` --calls--> `setupSnowyard()`  [EXTRACTED]
@@ -134,7 +140,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (96 total, 36 thin omitted)
+## Communities (101 total, 35 thin omitted)
 
 ### Community 0 - "components/Bookmarks.astro"
 Cohesion: 0.33
@@ -144,28 +150,28 @@ Nodes (3): { limit, filterable = false }, Props, tags
 Cohesion: 0.15
 Nodes (16): BUNDLED, bundledData(), CalDay, ContributionCalendar, fetchCalendar(), fetchPublicRepos(), fetchRepoStars(), ghFetch() (+8 more)
 
-### Community 2 - "palette.ts"
-Cohesion: 0.06
-Nodes (45): Commit and stage rule (mandatory), Graphify (code graph), Coding agent guide, Common changes, Find the source of truth, Finish locally, Stack and scope, Trace before editing (+37 more)
+### Community 2 - "initCommandPalette"
+Cohesion: 0.21
+Nodes (15): escapeHtml(), initCommandPalette(), clearRecents(), close(), goBack(), isOpen(), makeItem(), open() (+7 more)
 
 ### Community 3 - "package.json"
 Cohesion: 0.19
 Nodes (12): description, devDependencies, @astrojs/check@^0.9.4, sharp@^0.35.6, typescript@^5.8.3, name, private, type (+4 more)
 
 ### Community 4 - "linux.ts"
-Cohesion: 0.13
-Nodes (39): banner(), cal(), cat(), cmatrix(), compile(), contactRows(), cowsay(), curl() (+31 more)
+Cohesion: 0.12
+Nodes (40): banner(), cal(), cat(), cmatrix(), compile(), contactRows(), cowsay(), curl() (+32 more)
 
 ### Community 5 - "shell.ts"
 Cohesion: 0.08
-Nodes (41): close, focusInput(), loadShell(), open(), panel, Props, {
+Nodes (39): close, focusInput(), loadShell(), open(), panel, Props, {
   title = 'aditya@arch: ~/dev/portfolio',
   meta = 'interactive · try `help`',
-}, toggle (+33 more)
+}, toggle (+31 more)
 
 ### Community 6 - "pages/index.astro"
-Cohesion: 0.09
-Nodes (20): Props, { section }, Props, { section }, curatedStars, Props, { section }, Props (+12 more)
+Cohesion: 0.10
+Nodes (20): Props, { section }, curatedStars, Props, { section }, Props, { section }, notes (+12 more)
 
 ### Community 7 - "GitHubActivity.astro"
 Cohesion: 0.09
@@ -176,12 +182,12 @@ Cohesion: 0.08
 Nodes (23): concurrency, cancel-in-progress, group, ASTRO_TELEMETRY_DISABLED, jobs, verify, name, on (+15 more)
 
 ### Community 9 - "ref_astro_content"
-Cohesion: 0.11
-Nodes (13): notes, Props, { section }, fmt, { note }, Props, notes, fmt (+5 more)
+Cohesion: 0.15
+Nodes (9): fmt, { note }, Props, notes, fmt, { note }, Props, selected (+1 more)
 
-### Community 10 - "identity"
-Cohesion: 0.08
-Nodes (30): Props, { section }, decoration, { id, index, title, path }, Props, { path }, Props, directoryPages (+22 more)
+### Community 10 - "now.astro"
+Cohesion: 0.10
+Nodes (18): hireOfferings, learningLog, LearningTopic, nowData, NowItem, pingRules, recentlyShipped, ShippedItem (+10 more)
 
 ### Community 11 - "snake.js"
 Cohesion: 0.57
@@ -216,7 +222,7 @@ Cohesion: 0.29
 Nodes (6): Aditya Verma · Portfolio (`aditya-verma.me`), CI/CD & Deployment, Features, Getting Started, License, Project Structure
 
 ### Community 20 - "Bookshelf.astro"
-Cohesion: 0.13
+Cohesion: 0.10
 Nodes (15): payload, Props, Props, { section }, activity, shelf, { slug }, Book (+7 more)
 
 ### Community 22 - "dotfiles-infra.mdx"
@@ -316,8 +322,8 @@ Cohesion: 0.19
 Nodes (8): gitDates, gitLastmod(), lastmodFor(), noteMods, NOTES_DIR, ROOT, serialize(), sourceFor()
 
 ### Community 59 - "ProjectExplorer.astro"
-Cohesion: 0.20
-Nodes (9): categories, filters, { projects }, Props, starsAsOf, statuses, years, yearsDesc (+1 more)
+Cohesion: 0.12
+Nodes (18): categories, filters, { projects }, Props, starsAsOf, statuses, years, yearsDesc (+10 more)
 
 ### Community 60 - "section-rail.json"
 Cohesion: 0.12
@@ -371,33 +377,57 @@ Nodes (6): catalog, check, outputs, cacheFile(), readCache(), writeCache()
 Cohesion: 0.22
 Nodes (8): DIST, htmlFiles, isFile(), problems, resolveTarget(), SKIP_EXTENSIONS, SKIP_PREFIXES, walk()
 
-### Community 89 - "projects.ts"
-Cohesion: 0.22
-Nodes (9): byStars(), categoryOrder, cloneCommand(), Facet, facets(), groupByYear(), ProjectData, relatedProjects() (+1 more)
+### Community 89 - "profile.ts"
+Cohesion: 0.15
+Nodes (10): Props, { section }, extraLinks, identity, NavItem, neofetch, paletteLinks, rig (+2 more)
 
 ### Community 90 - "ProjectCard.astro"
 Cohesion: 0.25
 Nodes (7): { project, showBlurb = true, liveStars, starsAsOf }, Props, stars, statusLabel, statusMark, repoFullName(), resolveStars()
 
+### Community 91 - "palette.ts"
+Cohesion: 0.18
+Nodes (13): PALETTE_HINT, SEARCH_GROUPS, SearchGroup, SearchItem, Entry, fuzzyMatch(), ICONS, addGroup() (+5 more)
+
+### Community 96 - "skills.md"
+Cohesion: 0.18
+Nodes (9): Commit and stage rule (mandatory), Graphify (code graph), Coding agent guide, Common changes, Find the source of truth, Finish locally, Stack and scope, Trace before editing (+1 more)
+
+### Community 97 - "Section.astro"
+Cohesion: 0.22
+Nodes (6): Props, decoration, { id, index, title, path }, Props, hasQr, sponsors
+
+### Community 98 - "TopBar.astro"
+Cohesion: 0.33
+Nodes (5): { path }, Props, Theme, themes, nav
+
+### Community 99 - "theme.ts"
+Cohesion: 0.48
+Nodes (6): apply(), current(), init(), metas, setOpen(), syncIcon()
+
+### Community 100 - "Contact.astro"
+Cohesion: 0.40
+Nodes (4): Props, { section }, directoryPages, socials
+
 ## Knowledge Gaps
 - **1 isolated node(s):** `astro/tsconfigs/strict`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 625 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **36 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 630 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **35 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `scripts` connect `scripts` to `package.json`?**
-  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+- **Why does `initCommandPalette()` connect `initCommandPalette` to `palette.ts`, `theme.ts`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `setupSnowyard()` (e.g. with `draw()` and `grab()`) actually correct?**
   _`setupSnowyard()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `astro/tsconfigs/strict` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `github.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.14761904761904762 - nodes in this community are weakly interconnected._
-- **Should `palette.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.06033182503770739 - nodes in this community are weakly interconnected._
 - **Should `linux.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.12804878048780488 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.12427409988385599 - nodes in this community are weakly interconnected._
 - **Should `shell.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.07777777777777778 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08194905869324474 - nodes in this community are weakly interconnected._
+- **Should `pages/index.astro` be split into smaller, more focused modules?**
+  _Cohesion score 0.0967741935483871 - nodes in this community are weakly interconnected._

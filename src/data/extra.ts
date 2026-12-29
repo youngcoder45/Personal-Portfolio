@@ -44,6 +44,101 @@ export const nowData = {
   ],
 } as const;
 
+export type LearningTopic = {
+  topic: string;
+  status: string;
+  items: { label: string; href?: string }[];
+};
+
+/** Real study topics derived from field notes, projects and the reading list. */
+export const learningLog: LearningTopic[] = [
+  {
+    topic: 'Systems & terminal',
+    status: 'active',
+    items: [
+      { label: 'Raw C terminal UIs with termios and ioctl (no ncurses)', href: '/notes/tui-without-curses/' },
+      { label: 'Rust IPC and window helpers for niri (niri-utils)', href: '/projects/niri-utils/' },
+    ],
+  },
+  {
+    topic: 'Embedded & silicon',
+    status: 'active',
+    items: [
+      { label: 'Bare-metal ESP32 register maps, GPIO interrupts and timers', href: '/notes/esp32-registers/' },
+      { label: 'AI × embedded: lightweight inference and vision on edge hardware' },
+    ],
+  },
+  {
+    topic: 'Linux & infrastructure',
+    status: 'ongoing',
+    items: [
+      { label: 'Dotfiles as infrastructure: reproducible shells and configs', href: '/notes/dotfiles-infra/' },
+      { label: 'Void-based distro internals and custom Dynamod init', href: '/projects/eclipse-linux/' },
+      { label: 'Arch User Repository packaging and maintenance', href: '/about/' },
+    ],
+  },
+  {
+    topic: 'AI & language models',
+    status: 'reading',
+    items: [
+      { label: 'Build a Large Language Model (From Scratch) — Sebastian Raschka' },
+      { label: 'Hands-On Large Language Models — Jay Alammar & Maarten Grootendorst' },
+      { label: 'Designing Machine Learning Systems — Chip Huyen' },
+    ],
+  },
+];
+
+export type ShippedItem = {
+  date: string;
+  title: string;
+  detail?: string;
+  href?: string;
+};
+
+/** Dated updates from this site's real commit history. */
+export const recentlyShipped: ShippedItem[] = [
+  {
+    date: '2026-12-30',
+    title: 'Added the /now/ greeting hero',
+    detail: 'Large IST-aware greeting, accent rule and live clock at the top of this page.',
+  },
+  {
+    date: '2026-12-30',
+    title: 'Published 4 new registry components',
+    detail: 'Bookshelf, Copy Command, Theme Switcher and Section Rail join the @youngcoder45 registry.',
+    href: '/components/',
+  },
+  {
+    date: '2026-12-30',
+    title: 'Bookshelf added to the homepage',
+    detail: '13-book shelf now sits below the environment section and opens covers in place.',
+    href: '/#reading',
+  },
+  {
+    date: '2026-12-30',
+    title: 'Added MongoDB, NASA and Anthropic certificates',
+    detail: 'Code Agents with MongoDB, NASA Open Science 101 and Anthropic MCP now sit with the Linux Foundation certificate.',
+    href: '/about/#certifications',
+  },
+  {
+    date: '2026-12-29',
+    title: 'Night theme palette refreshed',
+    detail: 'Deeper midnight blues, softer mint accent and stronger text contrast across the site.',
+  },
+  {
+    date: '2026-12-29',
+    title: 'Expanded all 4 field notes',
+    detail: 'Each note grew past 2,000 words with deeper sections, clearer examples and corrected ESP32 APIs.',
+    href: '/notes/',
+  },
+  {
+    date: '2026-12-29',
+    title: 'Added Linux Foundation LFD102 certificate',
+    detail: 'Open Source Software Development (LFD102) added to the certifications list on the about page.',
+    href: '/about/#certifications',
+  },
+];
+
 export type UsesCategory = {
   id: string;
   title: string;
