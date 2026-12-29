@@ -4158,3 +4158,18 @@ h1, h2, h3, h4, h5, h6,
   .page { padding: 0 0.75rem; }
   .hero-cta .btn { flex-basis: 100%; }
 }
+
+/* Seasonal components stay hidden until their theme CSS is loaded. */
+.christmas-hat,
+.christmas-decoration,
+.christmas-snowyard[hidden],
+.halloween-treat,
+.halloween-spider,
+.newyear-banner,
+.newyear-hidden,
+.newyear-hidden-item,
+.newyear-fireworks,
+.hacker-banner,
+.hacker-matrix {
+  display: none;
+}

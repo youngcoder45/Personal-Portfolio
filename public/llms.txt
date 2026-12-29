@@ -17,7 +17,7 @@ community TheCodeVerseHub. His motto: Code. Study. Research. Repeat.
 - Languages: C, C++, Rust, Python, Shell, JavaScript/TypeScript
 - Domains: Systems programming, backend services, embedded/ESP32, Linux/Arch, FOSS
 - Education: B.Tech Electronics & Telecommunications, Mumbai University (2026–2030)
-- Experience: AUR maintainer for Arch Linux (2024–present), independent open-source
+- Experience: AUR maintainer for Arch Linux (January 2026–present), independent open-source
   programmer (2021–present), founder of TheCodeVerseHub (2023–present)
 - Site: https://aditya-verma.me
 
@@ -27,6 +27,8 @@ community TheCodeVerseHub. His motto: Code. Study. Research. Repeat.
 - About (education, experience, bio): https://aditya-verma.me/about/
 - Projects: https://aditya-verma.me/projects/
 - Notes: https://aditya-verma.me/notes/
+- Resume: https://aditya-verma.me/resume/
+- Sponsor (UPI, 100 rupees per month): https://aditya-verma.me/sponsor/
 
 ## Notes (technical writing)
 
@@ -38,20 +40,34 @@ community TheCodeVerseHub. His motto: Code. Study. Research. Repeat.
 ## Projects
 
 - https://aditya-verma.me/projects/niri-utils/ - Rust · Wayland tooling for the niri compositor
-- https://aditya-verma.me/projects/eclipse-linux/ - Void-based Linux distribution
-- https://aditya-verma.me/projects/eigen-bot/ - Python · Discord bot
+- https://aditya-verma.me/projects/eclipse-linux/ - Void-based Linux distribution with custom Dynamod init
+- https://aditya-verma.me/projects/eigen-bot/ - Python · modular Discord utility bot
+- https://aditya-verma.me/projects/nusty/ - Rust · local-first Markdown notes app with an egui desktop UI
+- https://aditya-verma.me/projects/fuzz-wall/ - Shell · fuzzel-based wallpaper picker for Wayland and X11
+- https://aditya-verma.me/projects/sunhelm/ - GDScript · 2D pixel-art platformer made with Godot 4.7
 - https://aditya-verma.me/projects/opencv-math-solver/ - Python · computer vision math solver
-- https://aditya-verma.me/projects/discord-matrix-bridge/ - TypeScript · Discord/Matrix federation
-- https://aditya-verma.me/projects/discord-server-exporter-bot/ - Python · Discord API dumps
+- https://aditya-verma.me/projects/discord-matrix-bridge/ - TypeScript · Discord/Matrix message bridge
+- https://aditya-verma.me/projects/discord-server-exporter-bot/ - Python · Discord API data exporter
 - https://aditya-verma.me/projects/codeversehub-website/ - TypeScript/Next.js · community site
-- https://aditya-verma.me/projects/student-performance-predictor/ - Python · ML
+- https://aditya-verma.me/projects/student-performance-predictor/ - Python · machine learning project
+- https://aditya-verma.me/projects/codeverse-compositor/ - Rust · experimental Wayland compositor
+- https://aditya-verma.me/projects/codeverselinuxdistro/ - Arch-based Linux distribution for developers
+- https://aditya-verma.me/projects/discord-bot-in-python/ - Python · Discord moderation bot
+- https://aditya-verma.me/projects/inuitoko/ - Python · Discord economy bot
+- https://aditya-verma.me/projects/miku/ - Python · Discord community bot
+- https://aditya-verma.me/projects/my-kde-dotfiles/ - KDE Plasma dotfiles with Polonium tiling
+- https://aditya-verma.me/projects/my-linux-wallpapers/ - Curated 4K Linux wallpapers
+- https://aditya-verma.me/projects/new-niri-minimal-dots/ - Minimal Niri dotfiles for a Wayland desktop
+- https://aditya-verma.me/projects/personal-portfolio/ - Astro · terminal-flavoured portfolio site
+- https://aditya-verma.me/projects/schrodinger/ - Python · Discord moderation and utility bot
 
 ## Contact
 
-- GitHub issues: https://github.com/youngcoder45/youngcoder45/issues
+- GitHub issues: https://github.com/youngcoder45/Personal-Portfolio/issues
 - LinkedIn: https://www.linkedin.com/in/youngcoder45/
-- Orcid: https://orcid.org/0009-0002-2090-9265
+- ORCID: https://orcid.org/0009-0002-2090-9265
 - Community: https://github.com/TheCodeVerseHub
+- Discord: https://discord.gg/3xKFvKhuGR
 
 <!-- Note: this file follows the llms.txt spec (https://llmstxt.org/) -->
 ## Installable React components

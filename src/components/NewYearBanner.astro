@@ -28,7 +28,21 @@
       const seconds = Math.floor((remaining - minutes * 60_000) / 1000);
       target.textContent = `${days}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
     };
-    tick();
-    setInterval(tick, 1000);
+    let timer: number | undefined;
+    const sync = () => {
+      const active = document.documentElement.dataset.theme === 'newyear';
+      if (active && timer === undefined) {
+        tick();
+        timer = window.setInterval(tick, 1000);
+      } else if (!active && timer !== undefined) {
+        window.clearInterval(timer);
+        timer = undefined;
+      }
+    };
+    new MutationObserver(sync).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+    sync();
   }
 </script>

@@ -17,7 +17,7 @@ pnpm-debug.log*
 docs/
 .aider*
 graphify-out/
-data/
-plans/
+/data/
+/plans/
 .aws
 .codex

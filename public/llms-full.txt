@@ -17,7 +17,7 @@ and the intersection of AI and hardware. Motto: "Code. Study. Research. Repeat."
 - Location: Mumbai, India (IST, UTC+05:30)
 - Education: B.Tech in Electronics & Telecommunications, Mumbai University, 2026–2030
 - Experience:
-  - AUR Maintainer, Arch Linux User Repository (2024–present)
+  - AUR Maintainer, Arch Linux User Repository (January 2026–present)
   - Independent / Open Source Programmer (2021–present)
   - Founder, TheCodeVerseHub (2023–present)
 
@@ -33,13 +33,26 @@ and the intersection of AI and hardware. Motto: "Code. Study. Research. Repeat."
 ## Notable projects
 
 - niri-utils - Rust; tooling for the niri scrollable-tiling Wayland compositor
-- EclipseLinux - Lua/Void; a Linux distribution ("distro") built on top of Void Linux
-- eigen-bot - Python; Discord bot
+- EclipseLinux - Lua/Void; a Linux distribution ("distro") built on top of Void Linux with the custom Dynamod init system
+- eigen-bot - Python; modular utility bot for Discord communities
+- Nusty - Rust; local-first Markdown notes app with a block editor and egui desktop UI
+- fuzz-wall - Shell; minimal fuzzel-based wallpaper picker for Wayland and X11
+- Sunhelm - GDScript; 2D pixel-art platformer made with Godot 4.7
 - OpenCV-Math-Solver - Python; solves math problems via computer vision
 - discord-matrix-bridge - TypeScript; bridges Discord and Matrix
 - Discord-Server-Exporter-Bot - Python; exports Discord server data via API
 - CodeVerseHub-Website - TypeScript/Next.js; website for TheCodeVerseHub community
 - Student-Performance-Predictor - Python; machine learning prediction of student performance
+- Codeverse-compositor - Rust; experimental Wayland compositor built from scratch
+- CodeVerseLinuxDistro - Arch-based community Linux distribution for developers
+- Discord-bot-in-Python - Python; moderation bot for TheCodeVerseHub Discord server
+- Inuitoko - Python; small Discord economy bot
+- Miku - Python; feature-rich Discord community bot
+- My-KDE-Dotfiles - KDE Plasma dotfiles with KWin rules and Polonium tiling
+- My-Linux-Wallpapers - curated collection of 4K Linux wallpapers
+- New-Niri-minimal-dots - minimal Niri dotfiles with Waybar, foot and fuzzel
+- Personal-Portfolio - Astro; terminal-flavoured portfolio site
+- Schrodinger - Python; discord.py moderation and utility bot for TheCodeVerseHub
 
 ## Technical notes
 
@@ -55,7 +68,10 @@ and the intersection of AI and hardware. Motto: "Code. Study. Research. Repeat."
 - LinkedIn: https://www.linkedin.com/in/youngcoder45/
 - Community: https://github.com/TheCodeVerseHub
 - ORCID: https://orcid.org/0009-0002-2090-9265
-- Discord community server: https://discord.gg/3xKFvKhuGR<!-- Note: this file follows the llms.txt spec (https://llmstxt.org/) -->
+- Discord community server: https://discord.gg/3xKFvKhuGR
+- GitHub issues: https://github.com/youngcoder45/Personal-Portfolio/issues
+
+<!-- Note: this file follows the llms.txt spec (https://llmstxt.org/) -->
 ## Installable React components
 
 - [Component registry](https://aditya-verma.me/components/) · [Registry JSON](https://aditya-verma.me/r/registry.json)

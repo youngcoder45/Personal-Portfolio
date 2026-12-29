@@ -8,7 +8,7 @@ export const identity = {
   github: "https://github.com/youngcoder45",
   email: "contact@aditya-verma.me",
   repo: "https://github.com/youngcoder45/Personal-Portfolio",
-  issues: "https://github.com/youngcoder45/youngcoder45/issues",
+  issues: "https://github.com/youngcoder45/Personal-Portfolio/issues",
   site: "https://aditya-verma.me",
   orcid: "https://orcid.org/0009-0002-2090-9265",
   blog: "https://aditya-verma.me",
@@ -16,16 +16,16 @@ export const identity = {
 } as const;
 
 /**
- * Snapshot of GitHub counts confirmed by the owner on 2026-11-12.
- * Phase 4 replaces the public repo count with a build-time fetch when a
- * GITHUB_TOKEN is available; until then the UI labels it with `asOf`.
+ * Fallback GitHub counts for builds where the live API is unreachable.
+ * The build-time fetch in src/lib/github.ts overrides these values when it
+ * succeeds; the UI labels the source with `asOf`.
  */
 export const githubStats = {
-  publicRepos: 52,
+  publicRepos: 55,
   totalRepos: 78,
-  asOf: "November 2026",
-  /** Star count of this site's own source repo, confirmed via the public
-   * GitHub API on 2026-11-13. Phase 4 replaces this with a build-time fetch. */
+  asOf: "December 2026",
+  /** Fallback star count of this site's own source repo, checked via the
+   * public GitHub API on 2026-12-29. */
   repoStars: 10,
 } as const;
 

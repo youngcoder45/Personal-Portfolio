@@ -1,9 +1,5 @@
 ---
 import '../styles/global.css';
-import '../styles/christmas.css';
-import '../styles/halloween.css';
-import '../styles/newyear.css';
-import '../styles/hacker.css';
 import { themes } from '../data/themes';
 import { bookmarks } from '../data/bookmarks.json';
 import { getCollection } from 'astro:content';
@@ -283,9 +279,7 @@ const schema = JSON.stringify({
     <script type="application/json" id="search-content" set:html={searchContent} />
     <script>
       import '../scripts/theme.ts';
-      import '../scripts/christmas-theme.ts';
-      import '../scripts/newyear-theme.ts';
-      import '../scripts/hacker-theme.ts';
+      import '../scripts/seasonal.ts';
       import { initCommandPalette } from '../scripts/palette.ts';
       import { initLivePreview } from '../scripts/preview.ts';
       initCommandPalette();
