@@ -9,7 +9,7 @@ Terminal-flavoured personal website and digital garden for **Aditya Verma** (`yo
 ## Features
 
 - **Terminal & POSIX Aesthetic:** Man-page bio, section index rail, window chrome, and a live IST (`UTC+05:30`) status bar.
-- **14 Themes (Default: Day):** Instant switching via the top-bar theme picker (`paper`/Day, `dark`/Night, `nord`, `dracula`, `sunset`, `dim`, `synthwave`, `forest`, `abyss`, `retro`, `cyberpunk`, `halloween`, `autumn`, `coffee`) persisted in `localStorage`.
+- **Themes (default Day):** Switch via the top-bar theme picker. The site remembers your choice in `localStorage`. Halloween adds static decorations and Christmas adds optional interactive snowfall.
 - **Interactive Shell (`aditya-shell`):** Floating terminal dock supporting `help`, `whoami`, `neofetch`, `env`, `now`, `uses`, `hireme`, `pings`, `guestbook`, `status`, `snake`, `open <page>`, and POSIX-style commands.
 - **Command Palette (`Cmd+K` / `Ctrl+K`):** Fuzzy search across all pages, projects, field notes, social links, theme cycling, and easter eggs.
 - **Pages & Content:**
@@ -57,7 +57,7 @@ src/
   lib/               # Identity, socials, GitHub stats loader, project helpers
   pages/             # Astro routes (/, /about, /now, /uses, /hire, /pings, /guestbook, /status, /projects, /notes, /rss.xml)
   scripts/           # Client-side TS (aditya-shell, Cmd+K palette, theme switcher, explorer)
-  styles/            # global.css design tokens, 14 themes, and responsive layout
+  styles/            # theme tokens, seasonal styles, and responsive layout
 ```
 
 ---

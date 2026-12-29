@@ -1,6 +1,7 @@
 ---
 import Layout from '../components/Layout.astro';
 import ChristmasSnowyard from '../components/ChristmasSnowyard.astro';
+import HalloweenTreat from '../components/HalloweenTreat.astro';
 import SectionRail from '../components/SectionRail.astro';
 import MobileSectionIndex from '../components/MobileSectionIndex.astro';
 import ManPage from '../components/home/ManPage.astro';
@@ -62,6 +63,7 @@ const sectionComponents: Record<SectionId, typeof ManPage> = {
         <span class="r"><b>{t}</b>{i < tagline.length - 1 ? ' ·' : ''}</span>
       ))}
     </div>
+    <HalloweenTreat />
   </header>
 
   <ChristmasSnowyard />
