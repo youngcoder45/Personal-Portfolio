@@ -18,7 +18,8 @@ export async function GET(context: { site: URL }) {
       pubDate: note.data.pubDate,
       description: note.data.description,
       link: `/notes/${note.id}/`,
+      categories: note.data.tags,
     })),
-    customData: `<language>en-us</language>`,
+    customData: `<language>en-in</language><copyright>© ${new Date().getFullYear()} ${identity.name}</copyright>`,
   });
 }

@@ -1,11 +1,13 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import { readdirSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
-const NOTES_DIR = join(process.cwd(), 'src/content/notes');
+const ROOT = process.cwd();
+const NOTES_DIR = join(ROOT, 'src/content/notes');
 
 function noteLastmods() {
   const map = new Map();
@@ -16,6 +18,67 @@ function noteLastmods() {
     if (m) map.set(`/notes/${file.replace(/\.mdx$/, '')}/`, new Date(m[1]).toISOString());
   }
   return map;
+}
+
+const noteMods = noteLastmods();
+/** @type {Map<string, string | undefined>} */
+const gitDates = new Map();
+
+/**
+ * Last commit date for a source file, or undefined when git is unavailable.
+ * @param {string} relPath
+ * @returns {string | undefined}
+ */
+function gitLastmod(relPath) {
+  if (gitDates.has(relPath)) return gitDates.get(relPath);
+  let value;
+  if (existsSync(join(ROOT, relPath))) {
+    try {
+      const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', relPath], {
+        cwd: ROOT,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim();
+      if (out) value = new Date(out).toISOString();
+    } catch {
+      value = undefined;
+    }
+  }
+  gitDates.set(relPath, value);
+  return value;
+}
+
+/**
+ * Map a sitemap URL path to the page or content source file.
+ * @param {string} pathname
+ * @returns {string | undefined}
+ */
+function sourceFor(pathname) {
+  if (pathname === '/') return 'src/pages/index.astro';
+  const segments = pathname.replace(/^\/|\/$/g, '').split('/').filter(Boolean);
+  if (segments.length === 1) {
+    return [`src/pages/${segments[0]}/index.astro`, `src/pages/${segments[0]}.astro`].find((candidate) =>
+      existsSync(join(ROOT, candidate)),
+    );
+  }
+  if (segments.length === 2 && segments[0] === 'notes') return `src/content/notes/${segments[1]}.mdx`;
+  if (segments.length === 2 && segments[0] === 'projects') return `src/content/projects/${segments[1]}.mdx`;
+  if (segments.length === 2 && segments[0] === 'components') {
+    const componentFile = `registry/youngcoder45/${segments[1]}/${segments[1]}.tsx`;
+    return existsSync(join(ROOT, componentFile)) ? componentFile : undefined;
+  }
+  return undefined;
+}
+
+/**
+ * Resolve the last modified date for a sitemap entry.
+ * @param {string} url
+ * @returns {string | undefined}
+ */
+function lastmodFor(url) {
+  const pathname = new URL(url).pathname;
+  const source = sourceFor(pathname);
+  return (source ? gitLastmod(source) : undefined) ?? noteMods.get(pathname);
 }
 
 // https://astro.build/config
@@ -31,10 +94,15 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      // Accurate lastmod only where a real date exists (notes have pubDate;
-      // projects only carry a year and static pages have no meaningful date).
+      // Keep utility/diagnostic pages out of search indexes.
+      filter(page) {
+        const pathname = new URL(page).pathname;
+        return pathname !== '/status/' && pathname !== '/404.html' && pathname !== '/404/';
+      },
+      // Last modified date from the source file's last git commit, falling
+      // back to note publication dates when git history is not available.
       serialize(item) {
-        const lastmod = noteLastmods().get(new URL(item.url).pathname);
+        const lastmod = lastmodFor(item.url);
         return lastmod ? { ...item, lastmod } : item;
       },
     }),

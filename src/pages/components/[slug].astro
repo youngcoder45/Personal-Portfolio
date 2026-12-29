@@ -15,9 +15,29 @@ const { component, previous, next } = Astro.props;
 const { slug, title, summary, version, category, usage, props, a11y } = component;
 const markdownUrl = `/components/${slug}.md`;
 const agentPrompt = `Use ${title} in my React and TypeScript project. Read ${new URL(markdownUrl, Astro.site)} for the current install instructions, props, and accessibility details.`;
+const site = (Astro.site?.toString().replace(/\/$/, '')) ?? 'https://aditya-verma.me';
+const componentUrl = `${site}/components/${slug}/`;
+const componentSchema = {
+  '@type': 'SoftwareSourceCode',
+  '@id': `${componentUrl}#component`,
+  url: componentUrl,
+  name: title,
+  description: summary,
+  programmingLanguage: 'TypeScript',
+  license: 'https://opensource.org/licenses/MIT',
+  author: { '@id': `${site}/#person` },
+  keywords: 'React, TypeScript, shadcn, component, @youngcoder45',
+};
 ---
 
-<Layout path={`/components/${slug}/`} title={`${title} · @youngcoder45`} description={summary} image={`/og/components/${slug}.png`}>
+<Layout
+  path={`/components/${slug}/`}
+  title={`${title} · React Component by @youngcoder45`}
+  description={summary}
+  image={`/og/components/${slug}.png`}
+  breadcrumb={title}
+  schema={componentSchema}
+>
   <nav class="crumb" aria-label="Breadcrumb"><a href="/components/">components</a> / <span>{slug}</span></nav>
   <article class="registry-detail">
     <header>

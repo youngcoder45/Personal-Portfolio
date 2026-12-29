@@ -35,9 +35,34 @@ const statusLabel: Record<string, string> = {
   experimental: 'experimental',
   archived: 'archived',
 };
+
+const site = (Astro.site?.toString().replace(/\/$/, '')) ?? 'https://aditya-verma.me';
+const projectUrl = `${site}/projects/${project.id}/`;
+const projectSchema = {
+  '@type': 'SoftwareSourceCode',
+  '@id': `${projectUrl}#project`,
+  url: projectUrl,
+  name: data.title,
+  description: data.blurb,
+  codeRepository: data.repo,
+  programmingLanguage: data.language,
+  ...(data.demo ? { sameAs: data.demo } : {}),
+  keywords: [data.language, ...data.stack, ...data.tags].join(', '),
+  author: { '@id': `${site}/#person` },
+  dateCreated: String(data.year),
+  ...(data.org ? { publisher: { '@id': `${site}/#org` } } : {}),
+};
 ---
 
-<Layout path={`/projects/${project.id}/`} title={metaTitle} description={data.blurb} progress>
+<Layout
+  path={`/projects/${project.id}/`}
+  title={metaTitle}
+  description={data.blurb}
+  image={`/og/projects/${project.id}.png`}
+  breadcrumb={data.title}
+  schema={projectSchema}
+  progress
+>
   <nav class="crumb" aria-label="breadcrumb">
     <a href="/">~</a>
     <span>/</span>
