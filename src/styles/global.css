@@ -3848,10 +3848,15 @@ h1, h2, h3, h4, h5, h6,
   width: 88px;
   height: 31px;
   background: #000;
-  border: 1px solid #232830;
+  border: 0;
   box-sizing: border-box;
   text-decoration: none;
   line-height: 1;
+}
+
+/* Keep the badge backgrounds and icons, but drop the outline border. */
+.retro-grid svg rect[stroke] {
+  stroke: none;
 }
 
 .b88-term:hover {
