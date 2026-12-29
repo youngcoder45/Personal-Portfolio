@@ -215,6 +215,102 @@
       },
       "coverSourceUrl": "https://openlibrary.org/books/OL51104296M",
       "status": "read"
+    },
+    {
+      "id": "psychology-of-money",
+      "title": "The Psychology of Money",
+      "author": "Morgan Housel",
+      "year": 2020,
+      "category": "Wealth & Behavior",
+      "tag": "psychology",
+      "note": "Money behaviour, patience, luck, risk, and knowing when you have enough.",
+      "color": "#6f8a66",
+      "spineColor": "#5f7457",
+      "cover": {
+        "src": "/images/books/psychology-of-money.jpg",
+        "width": 307,
+        "height": 500,
+        "alt": "Cover of The Psychology of Money by Morgan Housel"
+      },
+      "spine": {
+        "src": "/books/psychology-of-money-spine.svg",
+        "height": 260,
+        "width": 36
+      },
+      "coverSourceUrl": "https://openlibrary.org/isbn/9780857197689",
+      "status": "read"
+    },
+    {
+      "id": "hands-on-llms",
+      "title": "Hands-On Large Language Models",
+      "author": "Jay Alammar & Maarten Grootendorst",
+      "year": 2024,
+      "category": "AI & Machine Learning",
+      "tag": "ai",
+      "note": "How LLMs work in practice: tokens and embeddings, attention, retrieval, and fine-tuning.",
+      "color": "#c47a4a",
+      "spineColor": "#7a4527",
+      "cover": {
+        "src": "/images/books/hands-on-llms.jpg",
+        "width": 500,
+        "height": 656,
+        "alt": "Cover of Hands-On Large Language Models by Jay Alammar & Maarten Grootendorst"
+      },
+      "spine": {
+        "src": "/books/hands-on-llms-spine.svg",
+        "height": 260,
+        "width": 36
+      },
+      "coverSourceUrl": "https://www.oreilly.com/library/view/hands-on-large-language/9781098150952/",
+      "status": "read"
+    },
+    {
+      "id": "designing-ml-systems",
+      "title": "Designing Machine Learning Systems",
+      "author": "Chip Huyen",
+      "year": 2022,
+      "category": "AI & Machine Learning",
+      "tag": "ai",
+      "note": "The full lifecycle of ML systems: data, features, training, deployment, monitoring, and scale.",
+      "color": "#8a7466",
+      "spineColor": "#5a463a",
+      "cover": {
+        "src": "/images/books/designing-ml-systems.jpg",
+        "width": 381,
+        "height": 500,
+        "alt": "Cover of Designing Machine Learning Systems by Chip Huyen"
+      },
+      "spine": {
+        "src": "/books/designing-ml-systems-spine.svg",
+        "height": 260,
+        "width": 36
+      },
+      "coverSourceUrl": "https://openlibrary.org/isbn/9781098107963",
+      "status": "read"
+    },
+    {
+      "id": "zero-to-one",
+      "title": "Zero to One",
+      "author": "Peter Thiel & Blake Masters",
+      "year": 2014,
+      "category": "Startups & Strategy",
+      "tag": "business",
+      "note": "Monopoly thinking, contrarian ideas, and building the future instead of copying it.",
+      "color": "#6f8fb5",
+      "spineColor": "#5d7ea6",
+      "cover": {
+        "src": "/images/books/zero-to-one.jpg",
+        "width": 332,
+        "height": 500,
+        "alt": "Cover of Zero to One by Peter Thiel & Blake Masters"
+      },
+      "spine": {
+        "src": "/books/zero-to-one-spine.svg",
+        "height": 260,
+        "width": 36
+      },
+      "coverSourceUrl": "https://openlibrary.org/isbn/9780804139298",
+      "status": "read"
     }
   ]
 }
