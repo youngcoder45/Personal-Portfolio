@@ -10,59 +10,235 @@ Arduino framework's `digitalWrite` and moves on. Boring. So this week I did it
 *from the datasheet* on an ESP32 - first in C, then in Rust, both without the
 Arduino runtime.
 
+The goal was not to avoid all libraries. It was to understand what the
+framework does on my behalf. Once you have toggled a pin by writing a register,
+every `digitalWrite` in every Arduino sketch becomes a known quantity: a few
+bit operations, maybe a mutex you did not ask for, and a delay that might use
+the wrong clock. That knowledge makes debugging real firmware much faster.
+
+## First, what "bare metal" means on an ESP32
+
+An ESP32 is a system on a chip with two Xtensa cores (or RISC-V on the C3,
+S2, S3 family), Wi-Fi and Bluetooth hardware, and a lot of ROM. You do not
+usually start from reset vector with zero support code. The chip boots a ROM
+bootloader, which loads your second-stage bootloader and application. But the
+application does not need the Arduino runtime: it can use ESP-IDF's low-level
+headers, or a PAC (peripheral access crate) in Rust, or even touch peripheral
+registers directly with volatile pointers.
+
+"Bare metal" here means: no `setup()` and `loop()`, no Arduino pin abstraction,
+and a direct line of sight from code to the peripheral registers. The chip
+still needs a clock setup, a linker script and a startup routine. That is what
+the toolchain provides.
+
+For the LED experiment I used the classic ESP32 (Xtensa LX6), with a standard
+dev board and an LED wired to GPIO20 through a suitable resistor. Many boards
+also have one LED on a GPIO already; check the schematic rather than guessing,
+because LEDs on GPIO2 or GPIO5 are common and active-low wiring is not rare.
+On a classic ESP32, GPIO20 is not a strapping pin and is not part of the flash
+interface by default, which makes it a safe choice for a first blink. Avoid
+pins 0, 2, 12 and 15 for experiments: they affect boot mode or flash voltage
+and can make the board refuse to boot or fail to flash.
+
 ## Reading the register map
 
-Somewhere in the ESP32 TRM there's a table that says roughly: to drive GPIO20
-as output, you touch two registers. The flow is:
+Somewhere in the ESP32 TRM there's a table that says roughly: to drive a pin,
+you touch the pad mux, the GPIO enable register and the output registers. The
+flow is:
+
+1. **Route the pin.** The IO_MUX matrix decides whether the pad is connected to
+   a dedicated peripheral, to the GPIO matrix, or parked. For simple GPIO, the
+   pin's function selector must select GPIO.
+2. **Configure the pad.** Enable input buffering if you want to read the pin,
+   set pull-up or pull-down, and choose the output drive strength. For a
+   push-pull LED output, input can usually be disabled after setup.
+3. **Set direction.** In `GPIO_ENABLE_REG`, a 1 bit makes the corresponding
+   GPIO an output.
+4. **Drive the value.** The set and clear registers change output bits
+   atomically.
+
+A minimal ESP-IDF C version looks like this. It uses the same registers the
+Arduino core eventually reaches, without the Arduino layer:
 
 ```c
-// 1. route the pin (peripheral == simple GPIO)
-gpio_pad_select_gpio(GPIO_NUM_20);
+#include <stdint.h>
+#include "soc/gpio_reg.h"
+#include "soc/gpio_struct.h"
+#include "soc/io_mux_reg.h"
+#include "driver/gpio.h"     /* only for the board setup helper */
+#include "esp_rom_sys.h"     /* esp_rom_delay_us */
 
-// 2. set direction: bits [9:0] of GPIO_ENABLE_REG
-REG_WRITE(GPIO_ENABLE_REG, (1u << 20)); // actually: enable GPIO20 as output
+#define LED_PIN 20
+#define LED_BIT (1u << LED_PIN)
 
-// 3. blink by writing the output set/clear registers
-while (1) {
-    REG_WRITE(GPIO_OUT_W1TS_REG, (1u << 20));
-    delay(500);
-    REG_WRITE(GPIO_OUT_W1TC_REG, (1u << 20));
-    delay(500);
+static void led_init(void) {
+    /* Reset the pad to a known state and select simple GPIO. */
+    gpio_reset_pin(LED_PIN);
+    gpio_set_direction(LED_PIN, GPIO_MODE_OUTPUT);
+
+    /* The same direction step at the register level: */
+    /* REG_SET_BIT(GPIO_ENABLE_REG, LED_BIT); */
+
+    /* Atomic set/clear: no read-modify-write, safe against interrupts. */
+    REG_CLR_BIT(GPIO_OUT_W1TC_REG, LED_BIT); /* start with the LED off */
+}
+
+void app_main(void) {
+    led_init();
+    for (;;) {
+        REG_SET_BIT(GPIO_OUT_W1TS_REG, LED_BIT); /* drive GPIO20 high */
+        esp_rom_delay_us(500000);
+        REG_CLR_BIT(GPIO_OUT_W1TC_REG, LED_BIT); /* drive GPIO20 low */
+        esp_rom_delay_us(500000);
+    }
 }
 ```
 
-The satisfaction is real: you're driving the output bit yourself, pin by pin, no framework in between.
+The register names are the interesting part:
+
+- `GPIO_OUT_W1TS_REG` - "write 1 to set". Writing a 1 in bit 20 sets that
+  output high. Writing a 0 leaves the other bits alone.
+- `GPIO_OUT_W1TC_REG` - "write 1 to clear". Writing a 1 in bit 20 drives it
+  low.
+- `GPIO_ENABLE_REG` - direction. A 1 makes the pin an output.
+- `REG_SET_BIT` / `REG_CLR_BIT` expand to busy-loop-safe read/write operations
+  on those registers with a memory barrier.
+
+The W1TS/W1TC pair is a small but important design choice. If a register only
+had `GPIO_OUT_REG`, changing one LED would require reading the whole register,
+modifying one bit, and writing it back. If an interrupt changed another pin
+between the read and the write, that change would be lost. With separate set
+and clear registers, the hardware does the read-modify-write atomically. This
+is why the `W1T` naming exists in several peripheral blocks on ESP chips.
+
+Why not write `GPIO.enable_w1ts` directly? ESP-IDF provides `GPIO` as a
+memory-mapped struct (`soc/gpio_struct.h`). For a pin-number expression you
+can also use `REG_SET_BIT(GPIO_OUT_W1TS_REG, (1u << pin))`, which is what I
+used above. Direct volatile writes work too, but only if you add the right
+compiler barriers and mark the pointer `volatile`. The header macros already
+bundle that discipline. In production code, prefer them.
+
+The satisfaction is real: you're driving the output bit yourself, pin by pin,
+with no framework in between. You also start noticing the details the
+framework hid. `delay(500)` on Arduino is not a promise of 500 ms; it may
+block the scheduler or use a calibrated timer that drifts with temperature.
+`esp_rom_delay_us` is a busy wait with no task yield. If a watchdog is enabled,
+a busy wait in a loop that never yields can reset the chip. For a laptop
+experiment, no problem. For firmware that must stay alive, use the RTOS tick
+delay (`vTaskDelay`) or an alarm.
+
+## Pad configuration is half the battle
+
+A common first failure with bare-metal GPIO is: the register writes look
+right, but the LED does nothing. The usual cause is the pad's IO_MUX
+configuration. Setting a GPIO as an output through `GPIO_ENABLE_REG` does not
+automatically disconnect it from the UART or SPI function that may own the pad
+after reset, and it does not enable the output driver properly.
+
+`gpio_reset_pin()` and `gpio_set_direction()` from ESP-IDF handle the pad mux,
+input enable and pull settings without starting any Arduino-style abstraction.
+They are ordinary C functions from the driver layer, and they are far less
+error-prone than copying bit offsets out of the TRM for the first experiment.
+If the goal is a truly minimal binary, replacing them with direct writes is a
+good exercise. Read the field names in the TRM first: the function selector,
+input enable and pull-up/down bits are split across different registers. A
+single wrong bit turns your output into a floating input.
+
+If you want the pin readable while it is an output, enable input buffering.
+Otherwise leave it off: an unused input buffer can pick up noise and leak a
+little current. For an LED that only needs to be driven, output-only is the
+clean state.
 
 ## The same thing in Rust
 
-On the `no_std` side you hit the classic trio: `esp32-hal` brings `RegisterBlock`
-styled CRATE, `borrow`, and `Peripherals::take()`. The equivalent:
+On the `no_std` side the ecosystem has changed a lot since the early
+`esp32-hal` days. The current choice is `esp-hal` with a generated PAC for the
+specific chip. The PAC gives you register blocks; `esp-hal` wraps them in safe
+types. With the modern API the equivalent of the C blink is roughly:
 
 ```rust
 #![no_std]
 #![no_main]
 
-use esp32_hal::{clock, gpio};
-use esp_backtrace as _;
+use esp_hal::delay::Delay;
+use esp_hal::gpio::{Level, Output, OutputConfig};
+use esp_hal::main;
 
-#[entry]
+esp_bootloader_esp_idf::esp_app_desc!();
+
+#[main]
 fn main() -> ! {
-    let peripherals = esp32_hal::Peripherals::take().unwrap();
-    let io = peripherals.GPIO.split();
-    let mut led = io.pins.gpio20.into_output();
-    let mut delay = ...;
+    let peripherals = esp_hal::init(esp_hal::Config::default());
+    let mut led = Output::new(
+        peripherals.GPIO20,
+        Level::Low,
+        OutputConfig::default(),
+    );
+    let mut delay = Delay::new();
+
     loop {
-        led.toggle().unwrap();
-        delay.delay_ms(500u32);
+        led.toggle();
+        delay.delay_millis(500);
     }
 }
 ```
 
+The shape is recognizable if you have read any embedded Rust: a chip-specific
+`peripherals` struct, a pin taken by value, a delay object. The `#[main]`
+attribute comes from the runtime crate and replaces the startup glue. The
+`esp_app_desc!()` macro embeds application metadata that the bootloader expects;
+modern versions of the tooling require it. On older ESP-IDF-based projects
+you will still see `#[entry]` from `esp-hal` plus an `esp-backtrace` panic
+handler, and `esp-println` for `println!` over UART. That older code is
+usually written against `esp32-hal = "0.x"` and needs small API changes to
+move to 1.x.
+
+If you really want the register-level version in Rust, the PAC exposes the
+peripheral block directly:
+
+```rust
+use esp32::GPIO; // PAC from the `esp32` crate, aliased `esp-hal`'s re-export
+
+unsafe {
+    // volatile write to the W1TS register via the PAC
+    GPIO::steal().out_w1ts().write(|w| w.out_data_w1ts().bits(1 << 20));
+}
+```
+
+This is deliberately `unsafe`: you are responsible for the pin being configured
+as an output, the clock being on if needed, and not racing another core. It is
+a useful escape hatch for a register the HAL does not model yet, not where I
+want to live. The safe `Output` type already does the same writes underneath.
+
+You may also see the embedded-hal `OutputPin` trait used for generic driver
+code. It is worth knowing: a function that takes `impl OutputPin` can blink an
+LED on any board. The concrete pin type stays in `main`, and the driver logic
+stays testable.
+
 ## What Rust actually costs
 
-- **Compile times** you can watch. The chip target drags in a lot.
-- **`no_std` culture shock**: no `Vec` by default, no panic-to-stdout.
-- But: type-safe pin ownership and zero-cost `toggle` once it compiles.
+- **Compile times** you can watch. The chip target drags in a lot: esp-hal,
+  the PAC, linker scripts, and proc macros for the runtime. An empty blink can
+  take longer than a whole C project on the first build. Incremental builds are
+  faster, but the first one still reminds you that a microcontroller target is
+  not a desktop target.
+- **`no_std` culture shock**: no `Vec` by default, no panic-to-stdout. You
+  trade the standard library for `embedded-alloc` if you need an allocator, or
+  design around fixed buffers. A panic normally reboots the chip unless you
+  install a handler that logs.
+- **Toolchain setup**: some ESP chips are Xtensa, some are RISC-V, and the
+  Xtensa Rust backend is installed through Espressif's fork. `espup` and
+  `cargo-generate` projects (`esp-generate`) make this less painful than it
+  used to be, but a C plugin has a much lower setup cost.
+- **Binary size**: `no_std` images are small, but debug builds with formatting
+  can grow quickly. `opt-level = "s"` and `lto = true` help. On a chip with a
+  few hundred KiB of RAM, link map inspection is a normal part of the job.
+- **Logging and debugging** need setup. There is no `printf` by default. Use
+  `esp-println` over UART or RTT, and make sure the UART you are printing on is
+  not the same USB port that `espflash monitor` is using unless you enjoy
+  garbled output.
+
+But: type-safe pin ownership and zero-cost `toggle` once it compiles.
 
 ## What it buys back
 
@@ -70,11 +246,80 @@ The borrow checker is a surprisingly good **hardware interlock**: it refuses to
 hand the same pin to two timers the way C happily lets you. That's one less
 class of "why is my drone spinning?" bug.
 
-**Takeaway:** the Arduino/C dialect will ship your prototype fastest. The Rust
-dialect will refuse a thousand little footguns. Knowing both is the actual
-superpower for robotics work.
+The type system catches more than pin aliasing. `Output::new` consumes the
+GPIO20 peripheral, so you cannot accidentally construct a second handle to the
+same pin. Changing a pin from input to output requires consuming and returning
+the type, or using the HAL's explicit direction-switch API. `Delay` uses the
+correct timer source without you remembering a clock divider. And memory-safety
+bugs that would corrupt a register on an MCU become compile errors. In C,
+writing to an array past its end next to peripheral memory can produce a bug
+that only appears at a specific temperature. Rust does not make every embedded
+bug impossible, but it removes a class of them.
+
+The costs also have a flip side. Because Rust makes ownership explicit,
+low-power firmware is easier to reason about: pins and peripherals follow the
+power state transitions, and an unsafe register block is isolated. The HAL
+still has unsafe internals and errata, so read the docs for your chip revision.
+
+## Toolchain and flashing, briefly
+
+The exact commands depend on whether you use ESP-IDF or an `esp-hal` template.
+The core steps are always the same:
 
 ```sh
-# probably the most useful terminal command this week
+# C / ESP-IDF: configure the target, build, flash and open the monitor
+idf.py set-target esp32
+idf.py build flash monitor
+
+# Rust: generate from the template, build, flash and monitor
+cargo install espflash cargo-generate
+cargo generate --git https://github.com/esp-rs/esp-generate
+cargo build --release
+espflash flash --monitor target/riscv32imac-unknown-none-elf/release/blink
+```
+
+The target triple in the Rust example is for an ESP32-C3; for the classic
+ESP32 it is an Xtensa target, and the build tooling knows it from the
+generated project. The `espflash` command needs the board's serial port on
+Linux, which usually means adding your user to the `dialout` or `uucp` group
+and logging back in. If flashing fails with a permission error, check the
+group membership before suspecting the hardware.
+
+If the board will not enter bootloader mode, hold BOOT while tapping ENTER or
+RESET, or use the auto-reset circuit. A board that resets into a boot loop
+usually means a strapping pin is being pulled by your circuit, or the power
+supply cannot handle Wi-Fi current spikes. Those failures look like software
+bugs from the terminal; they are electrical.
+
+A last terminal snippet, because it is the most useful reset command when you
+have been experimenting with bootloaders and partitions:
+
+```sh
+# usually the most useful terminal command this week
 $ esptool.py -p /dev/ttyUSB0 erase_flash
 ```
+
+## What I would tell someone starting out
+
+Start with C and the register names even if you plan to write Rust. You need
+to know what a W1TS register is before the safe HAL makes sense. Then rewrite
+the same blink in Rust and notice which errors the compiler catches. The
+exercise is small enough for an evening and produces enough "oh, that is what
+the framework was hiding" moments to be worth it.
+
+**Takeaway:** the Arduino/C dialect will ship your prototype fastest. It will
+also leave you guessing when a pin does not move. The Rust dialect will refuse
+a thousand little footguns. Knowing both is the actual superpower for robotics
+work: use C for board bring-up and quick tests, and Rust where ownership and
+reliability matter, or choose one and accept its trade-offs. The important
+thing is to be able to look at a `digitalWrite` call and see the registers
+behind it.
+
+## References
+
+- Espressif ESP32 Technical Reference Manual, GPIO and IO_MUX chapters
+- [ESP-IDF GPIO documentation](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html)
+- [esp-hal documentation](https://docs.esp-rs.org/esp-hal/) and the
+  [esp-rs book](https://docs.esp-rs.org/book/)
+- [embedded-hal](https://github.com/rust-embedded/embedded-hal) traits
+- [ESP32 strapping pins](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html#strapping-pins)

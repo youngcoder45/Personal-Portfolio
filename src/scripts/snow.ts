@@ -22,16 +22,11 @@ export function startSnow(): () => void {
   canvas.setAttribute('aria-hidden', 'true');
   document.body.append(canvas);
 
-  const cell = 8;
   let flakes: Flake[];
-  let powder: Float32Array;
   let width: number;
   let height: number;
-  let floor: number;
   let frame: number;
   let last = 0;
-  let pointerX: number | undefined;
-  const footer = document.querySelector('.ubar');
   const yard = document.querySelector<HTMLElement>('[data-snowyard]');
   const snowyard = yard ? setupSnowyard(yard) : undefined;
 
@@ -42,31 +37,7 @@ export function startSnow(): () => void {
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    floor = Math.min(height, footer?.getBoundingClientRect().top ?? height);
     flakes = Array.from({ length: Math.min(78, Math.max(25, Math.round(width / 15))) }, () => newFlake(width, height));
-    powder = Float32Array.from({ length: Math.ceil(width / cell) + 1 }, (_, i) => 1.4 + Math.sin(i * 0.38) ** 2 * 2);
-    pointerX = undefined;
-  }
-
-  function brush(event: PointerEvent) {
-    if (event.pointerType === 'touch' || Math.abs(event.clientY - floor) > 24) {
-      pointerX = undefined;
-      return;
-    }
-
-    const from = Math.floor((pointerX ?? event.clientX) / cell);
-    const to = Math.floor(event.clientX / cell);
-    pointerX = event.clientX;
-    const direction = Math.sign(to - from);
-    const next = to + direction * 2;
-    if (!direction || next < 0 || next >= powder.length) return;
-
-    for (let i = Math.max(0, to - 2); i <= Math.min(powder.length - 1, to + 2); i++) {
-      if (i === next) continue;
-      const swept = Math.min(powder[i] * 0.45, 18 - powder[next]);
-      powder[i] -= swept;
-      powder[next] += swept;
-    }
   }
 
   function draw(now: number) {
@@ -81,9 +52,7 @@ export function startSnow(): () => void {
       flake.phase += dt * 0.9;
       flake.x = (flake.x + width + (flake.drift + Math.sin(flake.phase) * 13) * dt) % width;
       flake.y += flake.speed * dt;
-      const column = Math.floor(flake.x / cell);
-      if (flake.y + flake.size >= floor - powder[column]) {
-        powder[column] = Math.min(18, powder[column] + flake.size * 0.64);
+      if (flake.y - flake.size > height) {
         flakes[i] = newFlake(width);
         continue;
       }
@@ -94,26 +63,15 @@ export function startSnow(): () => void {
       ctx.fill();
     }
 
-    ctx.fillStyle = '#ebf8edc4';
-    ctx.beginPath();
-    ctx.moveTo(0, floor);
-    for (let i = 0; i < powder.length; i++) {
-      const next = powder[i + 1] ?? powder[i];
-      ctx.quadraticCurveTo(i * cell, floor - powder[i], (i + 0.5) * cell, floor - (powder[i] + next) / 2);
-    }
-    ctx.lineTo(width + cell, floor);
-    ctx.fill();
     snowyard?.draw(dt);
   }
 
   resize();
   frame = requestAnimationFrame(draw);
   window.addEventListener('resize', resize);
-  window.addEventListener('pointermove', brush, { passive: true });
   return () => {
     cancelAnimationFrame(frame);
     window.removeEventListener('resize', resize);
-    window.removeEventListener('pointermove', brush);
     snowyard?.destroy();
     canvas.remove();
   };

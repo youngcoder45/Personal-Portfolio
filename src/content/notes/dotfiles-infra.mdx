@@ -10,9 +10,33 @@ people treat them like a diary: read-only, private, and about to be lost. Treat
 them like infrastructure instead - versioned, documented, deployable, and
 restorable on a fresh machine in one clone.
 
+I learned this the expensive way. A drive died on a Tuesday, and the only thing
+I actually missed was the set of small decisions that made my desktop feel like
+mine: the bar padding, the compositor bindings, the shell abbreviations, the
+editor keymap. The files themselves were tiny. Rebuilding them from memory took
+a weekend. A git remote would have made that weekend a twenty-minute install.
+
 This is the layout and deployment approach behind
 [minimal-niri-dots](https://github.com/youngcoder45/minimal-niri-dots), my
 current Niri + Waybar setup.
+
+## What counts as a dotfile
+
+A dotfile is any configuration that changes how your machine behaves. That
+includes the obvious ones like `niri/config.kdl`, `fish/config.fish` and
+`nvim/init.lua`, plus the less obvious ones:
+
+- helper scripts in `~/.local/bin` that you call from keybindings;
+- custom systemd user units and timers;
+- desktop entries and default application lists (GTK bookmarks, MIME defaults);
+- config for CLI tools you forget you installed (`bat`, `fzf`, `ripgrep`,
+  `starship`, `git`, `ssh` host aliases).
+
+Some files are *data*, not config: browser profiles, chat databases, game
+saves, caches, SSH private keys and anything containing a token. Those do not
+belong in a public repo. The line is simple: if losing the file would force you
+to make a decision again, version it. If losing it would leak a credential or
+break someone else's data, keep it out.
 
 ## Repository structure
 
@@ -38,6 +62,17 @@ Keeping the README in the repo is not documentation for strangers; it is the
 runbook future-me needs after a disk failure. If a restore step only exists in
 your head, it does not exist.
 
+A few rules keep the tree boring:
+
+- **One directory per app, same name as in `~/.config`.** No `dotfiles/niri`
+  versus `dotfiles/wayland-compositor`. The path in the repo should match the
+  path you can paste into an error report.
+- **Scripts live in `scripts/`, not inside app folders.** The deploy step links
+  them into `~/.local/bin`. That keeps the top level of the repo readable and
+  makes the PATH story obvious.
+- **No generated files.** If a tool writes its cache or state into its config
+  folder, add that filename to `.gitignore` instead of committing churn.
+
 ## Deployment: symlink the top level
 
 A dotfile manager is optional. GNU Stow is fine, but a shell loop is enough and
@@ -45,11 +80,14 @@ it is easier to audit:
 
 ```bash
 cd ~/dotfiles/minimal-niri
+stamp=$(date +%Y%m%d-%H%M%S)
 
 # back up anything already there before replacing it
 mkdir -p ~/.config ~/.config-backup
 for d in niri waybar alacritty mako fuzzel fish nvim starship; do
-  [ -e "$HOME/.config/$d" ] && mv "$HOME/.config/$d" "$HOME/.config-backup/$d"
+  if [ -e "$HOME/.config/$d" ] && [ ! -L "$HOME/.config/$d" ]; then
+    mv "$HOME/.config/$d" "$HOME/.config-backup/$d-$stamp"
+  fi
   ln -sfn "$PWD/$d" "$HOME/.config/$d"
 done
 
@@ -58,17 +96,63 @@ mkdir -p ~/.local/bin
 ln -sfn "$PWD/scripts"/* ~/.local/bin/
 ```
 
-Two details matter:
+Three details matter:
 
 - **Symlink directories, not files.** Adding a file inside `niri/` in the repo
   makes it appear in `~/.config/niri/` with no second step.
 - **Always pass `-n` to `ln -sfn` when replacing a directory symlink.** Without
   it, the new link can end up nested inside the old target directory, and you
-  spend an hour wondering why the config is ignored.
+  spend an hour wondering why the config is ignored. This happens most often
+  when the old link already points at a directory.
+- **Back up real files before replacing them.** The loop above skips symlinks
+  that already point into the repo, so re-running the install is safe. If you
+  skip the backup, the first run silently replaces hand-edited config with no
+  way back.
 
 Do not hardlink whole directories - that is not a thing. Hardlinks work for
 individual files, but then adding a new file means touching the install script
 again. Symlinked directories are the lower-maintenance choice.
+
+If you want the whole `~/.config` tree to be the repo, do not symlink
+`~/.config` itself. Desktop portals, Electron apps and tool installers write
+there constantly, and you will end up fighting unrelated files. Link only the
+app directories you own.
+
+### A deploy script worth keeping
+
+The inline loop becomes hard to remember after a month. Put a `bootstrap.sh`
+in the repo root (or keep it in your notes) with a dry-run mode:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo=$(cd -- "$(dirname -- "$0")" && pwd)
+target="$HOME/.config"
+backup="$HOME/.config-backup/$(date +%Y%m%d-%H%M%S)"
+dry_run=${1:-}
+
+link_dir() {
+  local name=$1
+  local src="$repo/$name"
+  local dst="$target/$name"
+
+  if [ -e "$dst" ] && [ ! -L "$dst" ]; then
+    echo "backup $dst -> $backup/$name"
+    [ "$dry_run" = "--dry-run" ] || { mkdir -p "$backup"; mv "$dst" "$backup/$name"; }
+  fi
+  echo "link $dst -> $src"
+  [ "$dry_run" = "--dry-run" ] || ln -sfn "$src" "$dst"
+}
+
+for app in niri waybar alacritty mako fuzzel fish nvim starship; do
+  link_dir "$app"
+done
+```
+
+Run it with `--dry-run` first. The output tells you exactly what will move and
+what will be replaced. On a fresh machine there is nothing to back up, so the
+same script works without a separate install path.
 
 ## Backup strategy
 
@@ -91,6 +175,23 @@ minimum I keep:
 
 The mirror is boring on purpose. It needs no daemon, no sync client and no
 account, and it survives the repo host disappearing.
+
+A backup you have never restored is a hope, not a backup. Once a season, clone
+the repo into a temporary directory and read the README as if your disk were
+gone. If a step assumes a file that is not in the repo, fix the README or add
+the file. This also catches accidental ignored files: a hidden local include
+that never made it into git is the most common way a restore fails.
+
+For changing config frequently, commit small. A commit per experiment gives you
+a working rollback point:
+
+```bash
+git add niri/config.kdl
+git commit -m "niri: move workspace binds to Super+Ctrl"
+```
+
+When a keybinding breaks at midnight, `git checkout -- niri/config.kdl` is a
+much better debugger than memory.
 
 ## Machine-specific configuration
 
@@ -121,6 +222,36 @@ the two or three values that genuinely differ. If a file is 90% identical and
 10% machine-specific, make the 10% an environment variable instead of a second
 file.
 
+For apps that cannot read environment variables, check in a template with a
+clear placeholder (`.env.example`, `hosts.example`) and let the install step
+copy it to the real name. Ignore the real file in `.gitignore`. This is the same
+pattern application repos use for secrets, and it works for monitor names just
+as well as API keys.
+
+When the differences get large, add a small per-host include rather than a
+branch. For example, a `hosts/` folder with two extra files and a README line
+that says which link to pick. Branches for machines always drift and merge
+badly. Links are explicit.
+
+## Secrets, permissions and file modes
+
+Three small things cause most dotfile incidents:
+
+- **Secrets in tracked files.** Run `git grep -nE '(token|secret|pass|api[_-]?key)'`
+  before making a repo public. If a secret was ever committed, rotate it. A
+  rewrite of history is not enough once the repo has been cloned.
+- **Private keys copied into config.** Reference `~/.ssh/id_ed25519` from git
+  config or SSH config; never copy the key into the repo.
+- **Executable bits.** Scripts in `scripts/` need mode `755`, or they will be
+  linked and then fail with "permission denied". In git, stage modes on Linux
+  with `git update-index --chmod=+x scripts/foo`, or simply `chmod +x` before
+  adding.
+
+For secrets that a config genuinely needs (a Waybar weather API key, for
+example), use an environment variable loaded from an untracked file such as
+`~/.config/secrets/env`. Fish can source it at startup; autostarting services
+can read it through a systemd user environment file.
+
 ## The niri/KDE split
 
 I keep two separate repositories rather than one repo with conditional config:
@@ -134,11 +265,63 @@ I keep two separate repositories rather than one repo with conditional config:
 Splitting them is deliberate. A merged repo would need per-host branches or
 conditional includes for two desktop stacks that share almost nothing. Separate
 repos mean either setup can be restored independently, and neither one rots
-because I have not booted it in a month.
+because I have not booted it in a month. Each README can describe one stack
+without caveats.
 
 The cost is duplication for the shared pieces (fish, kitty, Neovim). That is
 acceptable: those configs are small, and the two repos can evolve at their own
-pace.
+pace. When one shared file changes, copy it across deliberately and commit in
+both repos. If duplication grows, promote the shared piece to its own small
+repo and link it from both install scripts. A third repo is cheaper than a
+branch matrix.
+
+The two setups also teach different lessons. KDE carries a lot of GUI state
+that is hard to capture in files, so its repo focuses on KWin rules and
+shortcuts. Niri is almost entirely text config, so its repo can be a complete
+description of the desktop. The split keeps those scopes honest.
+
+## When to reach for a manager
+
+Symlink loops are enough for a handful of apps. Once you have per-host files,
+templating, encrypted secrets or Windows machines, a manager earns its keep.
+The options I have used or evaluated:
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Tool</th>
+      <th scope="col">Model</th>
+      <th scope="col">Use it when</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Shell loop + symlinks</th>
+      <td>Repo mirrors <code>~/.config</code>, linked on install</td>
+      <td>One or two machines, mostly text config, simple recovery</td>
+    </tr>
+    <tr>
+      <th scope="row">GNU Stow</th>
+      <td>Symlink trees by package</td>
+      <td>You want per-app install/uninstall and already understand symlinks</td>
+    </tr>
+    <tr>
+      <th scope="row">chezmoi</th>
+      <td>Templates, per-host state, encrypted files</td>
+      <td>Many machines, differences in paths and secrets, no manual editing</td>
+    </tr>
+    <tr>
+      <th scope="row">Nix home-manager</th>
+      <td>Declarative packages + config</td>
+      <td>You already use Nix, want reproducible packages, not only files</td>
+    </tr>
+  </tbody>
+</table>
+
+Managers are not a substitute for knowing what your files do. I prefer symlinks
+first because every editor, backup tool and shell sees ordinary files at the
+expected paths. Moving to a template manager is a choice about automation, not
+a mark of maturity.
 
 ## Rules that survived contact with reality
 
@@ -155,9 +338,15 @@ pace.
 
 4. **Delete confusing config.** If you cannot explain a line, remove it and
    re-add only what you miss.
+5. **Keep the runbook tested.** A README that has not restored a machine in six
+   months is fiction. Try the clone in a VM or a spare user account.
+6. **Separate what you own from what apps write.** Link config folders, let the
+   tool keep its cache, history and state elsewhere when it supports that.
 
 The point is not a perfect rice. The point is that a fresh install goes from
 blank disk to familiar desktop in one clone, and a broken machine never takes
-your environment with it.
+your environment with it. Once that is true, tuning config becomes cheap: every
+experiment is reversible, and the good ones survive.
 
-Related: [what Niri actually is](/notes/why-niri/).
+Related: [what Niri actually is](/notes/why-niri/) and
+[minimal-niri-dots](https://github.com/youngcoder45/minimal-niri-dots).

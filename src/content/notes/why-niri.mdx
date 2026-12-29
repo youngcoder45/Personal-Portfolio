@@ -15,10 +15,39 @@ tiling compositor, opening a window resizes its neighbours and you re-learn the
 layout every time. Niri removes that negotiation. A column is a column until
 you move or resize it.
 
+I switched to Niri after years of i3-style layouts. The first week felt slower,
+because the old reflexes were wrong. The second week felt calmer: the window I
+put on the left stayed where I put it, and opening a terminal did not push my
+editor into a sliver. That is the whole pitch. If that sounds wrong for your
+workflow, most of the rest of this page explains why.
+
 If "compositor" is the confusing word here: on Wayland, the compositor owns the
 screen. Applications send buffers to it, it composites them and scans the result
 out to the display - there is no separate window manager process arranging
 pixels behind its back. Niri is that layer *and* the window management policy.
+
+## The mental model: one strip per monitor
+
+Picture each monitor as a wide, horizontal film strip. Columns sit on the
+strip left to right. Each column holds one or more windows stacked vertically.
+The strip can be scrolled, but it never compresses. Your viewport shows some
+width of the strip; the rest waits off-screen.
+
+Workspaces are separate strips, stacked in a vertical list. Moving to workspace
+2 is scrolling down. That is why the model maps so well to a touchpad: two
+fingers move the view, and the desktop moves like a long page rather than
+flipping like a book.
+
+Three consequences fall out of this:
+
+- **Visible width is a resource you control.** If a column is 50% of the
+  screen, it stays 50% until you change it. The compositor will not shrink it
+  because something opened.
+- **Navigation is spatial.** "Left" and "right" mean real positions on the
+  strip. You can focus a column to the right, move a window into a column,
+  consume a window into the focused column, or jump to a column by index.
+- **Workspaces are cheap.** Adding a workspace does not mean designing another
+  layout tree. It is one more strip above or below.
 
 ## How scrollable tiling works
 
@@ -31,17 +60,76 @@ pixels behind its back. Niri is that layer *and* the window management policy.
 - There is no "master/stack" or grid layout to cycle through. If you need two
   windows side by side, scroll so they are both visible.
 
-The IPC surface is small enough to drive from a script:
+A column can hold multiple windows in a vertical stack. That is how you get a
+grid when you actually need one: put two terminals in one column and put the
+browser in the next column. The stack scrolls independently inside its column,
+so ten terminals do not eat horizontal space. Niri calls this
+`consume-or-expel-window-into-column`: consuming pulls the next window into the
+current column, expelling pushes the focused one back out.
+
+Column widths are proportions, not fixed pixels. A column set to
+`proportion 0.5` takes half of the available width. Change the proportion and
+its neighbours adjust because the total viewport is shared. There is also
+`fixed` width for cases where a window should keep a specific size. The
+difference matters: proportion columns follow the monitor, fixed columns keep
+their size when you move to a larger output.
+
+Switching focus is instant, but switching workspaces has an optional slide
+animation. You can tune or disable animations per gesture in the config. On a
+slow machine, turning off workspace slides costs nothing and makes focus feel
+sharper.
+
+## The IPC surface
+
+Niri runs a small IPC socket that you can talk to from the shell. That is why a
+scrollable compositor does not feel closed: your bar, scripts and keybindings
+can drive it directly.
 
 ```bash
 niri msg outputs
+niri msg windows
+niri msg workspaces
 niri msg action focus-column-right
 niri msg action move-column-to-workspace 2
+niri msg action consume-or-expel-window-into-column
 niri msg action spawn -- kitty
 ```
 
+Actions cover the usual needs: focus a column, move a column, move a window to
+another workspace, toggle floating, set the column width, open the overview,
+close a window and spawn a process. Workspace and window listings come back as
+JSON with `--json`, which is what a Waybar module needs. For example, a bar
+script can ask for workspaces and render one pill per workspace, marking the
+active one from the JSON fields instead of scraping raw text.
+
+The IPC socket is locally authenticated through the session environment, so
+scripts in your user session can use it without extra setup. Remote access is a
+different problem; do not expose the socket.
+
 That socket is the reason [`niri-utils`](/projects/niri-utils/) exists: small
-utilities can query and drive the compositor without patching it.
+utilities can query and drive the compositor without patching it. A screenshot
+helper, a workspace switcher or a scratchpad script can be written in any
+language that can send a request over a Unix socket.
+
+## Screenshots, portals and recording
+
+Wayland moves screenshots out of the compositor's private clipboard and into
+the desktop portal. Niri ships a screen cast / screenshot path through the
+standard portal interfaces, and tools like `grim` or `flameshot` may need the
+portal helper to be installed and running. If a screenshot tool returns a black
+image, the usual cause is a missing portal backend or an old portal package,
+not the compositor.
+
+Screen sharing in browsers goes through the same portal. The picker window is a
+separate layer surface, so it can look odd if your portal theme does not match
+your desktop. That is cosmetic. If the picker never appears, check which portal
+implementation is installed and set the portal config to Niri. On systems with
+KDE or GNOME packages present, multiple portals can fight over the interface.
+
+For recording, `wf-recorder` or OBS with the PipeWire capture path works through
+the portal. Expect a one-time permission dialog per application. That is the
+Wayland security model: a compositor does not hand out arbitrary screen
+buffers to every binary that asks.
 
 ## Niri vs conventional tiling compositors
 
@@ -100,6 +188,12 @@ Niri is the one that asks you to stop thinking in grids. None of them is
 "better"; they are different answers to "what should happen when a window
 appears?"
 
+A useful test is to describe your ideal screen in one sentence. "A browser
+left, editor right, both fixed" is Niri. "Everything splits down as I open
+terminals" is i3 or sway. "Windows fly around with rounded corners" might be
+Hyprland. Be honest about which one you actually want, not which one looks best
+in a screenshot.
+
 ## The trade-offs, honestly
 
 - **Great for wide screens and few windows.** Two or three columns that never
@@ -113,14 +207,42 @@ appears?"
   and behave like guests. Pragmatic beats pure, but it is not invisible.
 - **Client-side decorations.** Niri does not draw title bars for you; apps draw
   their own or go without. Some toolkits handle that better than others.
+- **The overview is not a task switcher clone.** It shows workspaces and
+  columns as a zoomed-out map. If you expect Alt+Tab grids with window
+  thumbnails for every workspace, give yourself a few days to adjust.
+- **Multi-monitor workspaces are per-output.** Moving windows between outputs
+  works, but workspaces belong to one monitor. If you treat two monitors as one
+  giant desktop, you will need to plan that explicitly.
 
 None of these are bugs. They are the cost of the layout model.
+
+## Xwayland and client-side decorations
+
+Most modern apps speak Wayland natively: GTK4, Qt6, Electron with the right
+flags, Firefox, Chromium. Older or stubborn apps fall back to Xwayland. Xwayland
+windows get a column like any other, but they can bring quirks: popups that
+need to be floating, global menus, some Java toolkits.
+
+Niri has window rules that can force specific windows to float, match by app-id
+and title, and set opacity or column width. That is the escape hatch. For
+example, a password manager dialog or a small game should float; the rule
+matches its app-id and sets `open-floating true`. Keep the rule list short.
+Every forced float is a small fight with the layout model.
+
+Client-side decorations are the other visible difference. Niri does not draw
+title bars, so apps must provide their own. GTK apps draw a headerbar. Terminal
+emulators draw one or you run borderless. Some older apps draw nothing and
+become hard to drag, which is what the floating rule is for. The benefit is
+that compositors are not wasting vertical space repeating the application
+name. The cost is that the desktop depends on apps getting their own chrome
+right.
 
 ## Configuration
 
 The config is KDL at `~/.config/niri/config.kdl`. It is short, and Niri re-reads
 it when you save it, surfacing parse errors instead of silently running the old
-file.
+file. That live-reload behavior is worth a lot: you can experiment with a
+binding or a gap value and see the result immediately.
 
 ```kdl
 // ~/.config/niri/config.kdl
@@ -144,6 +266,64 @@ prefer-no-csd
 
 The `default-column-width` line is the one to tune first. Half-width columns give
 you a two-up workspace by default; a smaller proportion makes room for three.
+If you spend all day in one maximized editor, consider making the default
+proportion 1.0 and floating or resizing the browser when it appears. There is
+no universal answer. Adjust it after a week of real use, not on day one.
+
+A slightly fuller config adds bindings, window rules and autostart:
+
+```kdl
+binds {
+    Mod+Return { spawn "kitty"; }
+    Mod+D { spawn "fuzzel"; }
+    Mod+Q { close-window; }
+    Mod+Left { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+H { focus-column-left; }
+    Mod+L { focus-column-right; }
+    Mod+Up { focus-workspace-up; }
+    Mod+Down { focus-workspace-down; }
+    Mod+Shift+Left { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+Up { move-column-to-workspace-up; }
+    Mod+Shift+Down { move-column-to-workspace-down; }
+    Mod+Comma { consume-window-into-column; }
+    Mod+Period { expel-window-from-column; }
+    Mod+F { toggle-window-floating; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+O { toggle-overview; }
+    Mod+Shift+E { quit; }
+    Mod+Shift+S { spawn "sh" "-c" "grim -g \"$(slurp)\" ~/Pictures/shot.png"; }
+}
+
+window-rule {
+    match app-id=r#"^org\.gnome\.Calculator$"#
+    open-floating true
+}
+
+spawn-at-startup "waybar"
+spawn-at-startup "mako"
+```
+
+The exact action names can change between Niri releases. Use
+`niri msg action --help` or the wiki for the current list, and test a new
+binding by reloading the config before you trust it in a hurry. The reload
+errors appear in the compositor's logs (`journalctl --user -u niri` or the
+terminal you started it from), not in a popup.
+
+Waybar sits on a layer shell surface at the top of the screen. It is not a
+window, so it does not get a column and does not scroll. The same is true for
+notifications via Mako and the wallpaper layer. Layer surfaces are how the
+panel can stay put while the workspace strip scrolls underneath.
+
+### Workspace layout
+
+Workspaces default to a dynamic set: Niri adds one when you move past the last
+existing workspace, and removes empty ones according to its policy. You can
+also pin named workspaces or disable dynamic workspaces if you prefer a fixed
+set. If you use a bar that lists workspaces, dynamic workspaces keep the bar
+short. If you like always knowing that workspace 3 is the browser, a fixed
+layout is clearer.
 
 ## Who actually benefits
 
@@ -151,10 +331,20 @@ you a two-up workspace by default; a smaller proportion makes room for three.
 - Laptop users: the touchpad scroll maps directly onto the workspace model.
 - People who are tired of layouts reflowing while they think.
 - Tiling users who want a compositor they can script, not a desktop environment.
+- Users with ultrawide monitors, where a 50% column is already wide enough and
+  scrolling is more natural than cramming four windows into a row.
 
 If you want a grid, a taskbar and every app pre-integrated, Niri is the wrong
 tool. If you want the compositor to stop moving your windows, it is the most
 refreshing option on Wayland right now.
+
+A practical migration plan: keep your old compositor installed for a week. Use
+Niri for one focused task at a time, note which keybindings you miss, and add
+them deliberately. Copy your Waybar config and your portal packages, but do not
+copy window rules blindly; they describe a different layout model. Once Niri
+handles your daily work without a trip back to the old session, switch the
+default session and keep the old config repo around as a fallback. That is also
+why my dotfiles are split into a Niri repo and a KDE fallback repo.
 
 ## Where to go next
 
