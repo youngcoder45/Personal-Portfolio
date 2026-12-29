@@ -5,6 +5,8 @@ export type Theme = {
   swatch: string[]; // [bg, fg, accent, border]
 };
 
+export const defaultTheme = 'newyear';
+
 export const themes: Theme[] = [
   { id: 'paper', name: 'Day', mode: 'light', swatch: ['#f4f1ea', '#17191c', '#186f3d', '#cfc7b2'] },
   { id: 'dark', name: 'Night', mode: 'dark', swatch: ['#0a0e1a', '#edf2fb', '#5ee0a0', '#1e2a44'] },

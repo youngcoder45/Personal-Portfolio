@@ -1,11 +1,11 @@
-import { themes } from '../data/themes';
+import { defaultTheme, themes } from '../data/themes';
 
 const KEY = 'av-theme';
 const root = document.documentElement;
 const metas = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
 
 function current(): string {
-  return (root.dataset.theme as string | undefined) || 'christmas';
+  return root.dataset.theme || defaultTheme;
 }
 
 function syncIcon(t: string) {

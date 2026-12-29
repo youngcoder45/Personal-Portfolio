@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { themes } from '../data/themes';
+import { defaultTheme, themes } from '../data/themes';
 import { bookmarks } from '../data/bookmarks.json';
 import { getCollection } from 'astro:content';
 import { identity, socials, paletteLinks } from '../lib/profile';
@@ -274,7 +274,7 @@ const schema = JSON.stringify({
 ---
 
 <!doctype html>
-<html lang="en" data-theme="christmas">
+<html lang="en" data-theme={defaultTheme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

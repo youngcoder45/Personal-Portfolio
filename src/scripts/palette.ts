@@ -1,5 +1,5 @@
 import { SEARCH_GROUPS, type SearchGroup, type SearchItem } from '../data/search';
-import { themes } from '../data/themes';
+import { defaultTheme, themes } from '../data/themes';
 import { apply as applyTheme } from './theme';
 
 function loadContentGroups(): SearchGroup[] {
@@ -266,7 +266,7 @@ export function initCommandPalette(): void {
     } else if (name === 'copy') {
       void navigator.clipboard?.writeText(window.location.href).catch(() => undefined);
     } else if (name === 'cycle-theme') {
-      const current = document.documentElement.dataset.theme ?? 'christmas';
+      const current = document.documentElement.dataset.theme ?? defaultTheme;
       const idx = themes.findIndex((t) => t.id === current);
       const next = themes[(idx + 1) % themes.length];
       applyTheme(next.id);
