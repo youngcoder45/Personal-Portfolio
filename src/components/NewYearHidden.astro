@@ -1,0 +1,104 @@
+---
+// Six hidden New Year shapes scattered near the page edges. Their exact spots
+// are re-rolled on each load so the theme keeps a few celebratory surprises.
+const shapes = [
+  { kind: 'firework', x: 4, y: 16, size: 46, rotate: 0 },
+  { kind: 'champagne', x: 94, y: 22, size: 44, rotate: 8 },
+  { kind: 'popper', x: 5, y: 42, size: 44, rotate: -8 },
+  { kind: 'star', x: 93, y: 46, size: 38, rotate: 6 },
+  { kind: 'firework', x: 4, y: 70, size: 40, rotate: 10 },
+  { kind: 'champagne', x: 92, y: 72, size: 44, rotate: -8 },
+];
+---
+
+<div class="newyear-hidden" data-newyear-hidden aria-hidden="true">
+  {
+    shapes.map((shape) => (
+      <span
+        class={`newyear-hidden-item newyear-hidden-item--${shape.kind}`}
+        data-newyear-shape
+        style={`--x:${shape.x}%;--y:${shape.y}%;--s:${shape.size}px;--r:${shape.rotate}deg`}
+      >
+        {shape.kind === 'firework' && (
+          <svg viewBox="0 0 64 64" fill="none" focusable="false">
+            <g stroke-linecap="round" stroke-width="2.4" stroke="#ffd166">
+              <path d="M32 32 32 6M32 32l18-18M32 32l26 0M32 32l18 18M32 32v26M32 32 14 50M32 32 6 32M32 32 14 14" />
+            </g>
+            <circle cx="32" cy="7" r="2.6" fill="#ff7b95" />
+            <circle cx="49" cy="15" r="2.3" fill="#7de8e3" />
+            <circle cx="57" cy="32" r="2.5" fill="#ffd166" />
+            <circle cx="49" cy="49" r="2.3" fill="#d79bff" />
+            <circle cx="32" cy="57" r="2.5" fill="#fff7e0" />
+            <circle cx="15" cy="49" r="2.3" fill="#82b8ff" />
+            <circle cx="7" cy="32" r="2.5" fill="#ffd166" />
+            <circle cx="15" cy="15" r="2.3" fill="#7de8e3" />
+            <circle cx="32" cy="32" r="5" fill="#fff7e0" />
+          </svg>
+        )}
+        {shape.kind === 'champagne' && (
+          <svg viewBox="0 0 64 64" fill="none" focusable="false">
+            <g transform="rotate(-14 22 30)">
+              <path d="M14 8h16l-2 22a6 6 0 0 1-12 0Z" fill="#ffe9a8" stroke="#ffd166" stroke-width="2" />
+              <path d="M22 36v14M16 52h12" stroke="#ffd166" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="20" cy="16" r="1.6" fill="#fff7e0" />
+              <circle cx="25" cy="22" r="1.3" fill="#fff7e0" />
+            </g>
+            <g transform="rotate(14 42 30)">
+              <path d="M34 8h16l-2 22a6 6 0 0 1-12 0Z" fill="#ffe9a8" stroke="#ffd166" stroke-width="2" />
+              <path d="M42 36v14M36 52h12" stroke="#ffd166" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="40" cy="16" r="1.6" fill="#fff7e0" />
+              <circle cx="45" cy="22" r="1.3" fill="#fff7e0" />
+            </g>
+          </svg>
+        )}
+        {shape.kind === 'popper' && (
+          <svg viewBox="0 0 64 64" fill="none" focusable="false">
+            <path d="M8 56 22 26l16 16Z" fill="#2b3566" stroke="#ffd166" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="m22 26 16 16" stroke="#ffd166" stroke-width="2" />
+            <path d="M35 22c2-4 6-6 10-5M39 30c4-2 8-1 11 2M31 18c0-4 2-7 5-9" stroke="#ffd166" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="47" cy="16" r="3" fill="#ff7b95" />
+            <circle cx="53" cy="36" r="2.8" fill="#7de8e3" />
+            <path d="m42 8 2 4 4-2-2 4 4 2" stroke="#d79bff" stroke-width="2" stroke-linecap="round" />
+            <circle cx="34" cy="10" r="2.4" fill="#82b8ff" />
+          </svg>
+        )}
+        {shape.kind === 'star' && (
+          <svg viewBox="0 0 64 64" fill="none" focusable="false">
+            <path d="m32 7 7.2 15.4 16.8 2.2-12.3 11.7 3.1 16.7L32 44.8 17.2 53l3.1-16.7L8 24.6l16.8-2.2Z" fill="#ffd166" stroke="#fff3c4" stroke-width="2" stroke-linejoin="round" />
+            <path d="m32 20 2.4 5.2 5.6.8-4.1 3.9 1 5.6L32 32.8 27.1 35.5l1-5.6L24 26l5.6-.8Z" fill="#fff7e0" opacity=".8" />
+          </svg>
+        )}
+      </span>
+    ))
+  }
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-newyear-hidden]');
+  if (root) {
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-newyear-shape]'));
+    const slots = [
+      { x: [2, 7], y: [10, 24] },
+      { x: [92, 97], y: [11, 25] },
+      { x: [2, 7], y: [34, 49] },
+      { x: [91, 96], y: [35, 50] },
+      { x: [3, 8], y: [59, 76] },
+      { x: [90, 95], y: [60, 77] },
+    ];
+
+    for (let i = slots.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [slots[i], slots[j]] = [slots[j], slots[i]];
+    }
+
+    const between = ([min, max]: number[]) => min + Math.random() * (max - min);
+
+    items.forEach((item, index) => {
+      const slot = slots[index % slots.length];
+      item.style.setProperty('--x', `${between(slot.x).toFixed(1)}%`);
+      item.style.setProperty('--y', `${between(slot.y).toFixed(1)}%`);
+      item.style.setProperty('--s', `${Math.round(30 + Math.random() * 22)}px`);
+      item.style.setProperty('--r', `${Math.round(Math.random() * 30 - 15)}deg`);
+    });
+  }
+</script>

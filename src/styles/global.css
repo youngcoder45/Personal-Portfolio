@@ -437,6 +437,35 @@
   --sel: rgba(255, 137, 137, 0.18);
 }
 
+/* ---------- tokens : new year ---------- */
+[data-theme="newyear"] {
+  color-scheme: dark;
+  --bg: #090d21;
+  --bg-2: #101736;
+  --bg-3: #19224a;
+  --bg-inset: #060919;
+  --grid: rgba(255, 209, 102, 0.045);
+  --border: #2b3566;
+  --border-hi: #5966ad;
+  --fg: #dce2ff;
+  --fg-strong: #fff8e7;
+  --fg-dim: #a0abd9;
+  --fg-faint: #98a4d2;
+
+  --green: #74e2b8;
+  --green-dim: #173a36;
+  --amber: #ffd166;
+  --red: #ff7b95;
+  --blue: #82b8ff;
+  --cyan: #7de8e3;
+  --magenta: #d79bff;
+
+  --accent: #ffd166;
+  --sel: rgba(255, 209, 102, 0.2);
+  --shadow: 0 14px 44px rgba(2, 6, 24, 0.65);
+  --glow: 0 0 0 1px var(--border-hi);
+}
+
 .christmas-snow {
   position: fixed;
   inset: 0;

@@ -37,6 +37,8 @@ const ICONS: Record<string, string> = {
   mail: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   theme:
     '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  spark:
+    '<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M18.5 15.5v4M16.5 17.5h4"/>',
 };
 
 function svgIcon(name: string, size = 16): string {
@@ -207,6 +209,7 @@ export function initCommandPalette(): void {
       const entries: Entry[] = [];
       for (const item of list) {
         if (item.action === 'toggle-snowfall' && (document.documentElement.dataset.theme !== 'christmas' || matchMedia('(prefers-reduced-motion: reduce)').matches)) continue;
+        if (item.action === 'launch-fireworks' && (document.documentElement.dataset.theme !== 'newyear' || matchMedia('(prefers-reduced-motion: reduce)').matches)) continue;
         const m = q === '' ? { score: 0, indices: new Set<number>() } : fuzzyMatch(q, item.label, item.keywords);
         if (q !== '' && !m) continue;
         entries.push({ item, score: m?.score ?? 0, indices: m?.indices ?? new Set<number>() });
@@ -269,6 +272,8 @@ export function initCommandPalette(): void {
       applyTheme(next.id);
     } else if (name === 'toggle-snowfall') {
       window.dispatchEvent(new Event('aditya:toggle-snowfall'));
+    } else if (name === 'launch-fireworks') {
+      window.dispatchEvent(new Event('aditya:launch-fireworks'));
     } else if (name === 'play-trick-or-treat') {
       window.dispatchEvent(new Event('aditya:open-trick-or-treat'));
     } else if (name === 'play-snake') {

@@ -1,0 +1,34 @@
+<div class="newyear-banner" role="note" aria-label="New Year celebration">
+  <span class="newyear-banner-greet">
+    <span aria-hidden="true">✦</span>
+    Happy New Year
+    <span aria-hidden="true">✦</span>
+  </span>
+  <span class="newyear-banner-sep" aria-hidden="true">·</span>
+  <span class="newyear-banner-count">
+    <span>New Year in</span>
+    <b data-newyear-countdown>—</b>
+  </span>
+  <span class="newyear-banner-hint">click anywhere for fireworks</span>
+</div>
+
+<script>
+  const target = document.querySelector<HTMLElement>('[data-newyear-countdown]');
+  if (target) {
+    const pad = (value: number) => String(value).padStart(2, '0');
+    const tick = () => {
+      const now = new Date();
+      const next = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+      let remaining = Math.max(0, next.getTime() - now.getTime());
+      const days = Math.floor(remaining / 86_400_000);
+      remaining -= days * 86_400_000;
+      const hours = Math.floor(remaining / 3_600_000);
+      remaining -= hours * 3_600_000;
+      const minutes = Math.floor(remaining / 60_000);
+      const seconds = Math.floor((remaining - minutes * 60_000) / 1000);
+      target.textContent = `${days}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+</script>

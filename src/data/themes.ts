@@ -19,4 +19,5 @@ export const themes: Theme[] = [
   { id: 'autumn', name: 'Autumn', mode: 'light', swatch: ['#fdf6f0', '#2d1b0e', '#b53400', '#e6d2bb'] },
   { id: 'coffee', name: 'Coffee', mode: 'dark', swatch: ['#20161f', '#e6d5c3', '#a88d6d', '#3a2c37'] },
   { id: 'christmas', name: 'Christmas', mode: 'dark', swatch: ['#100f10', '#f8f2eb', '#ff8989', '#263c30'] },
+  { id: 'newyear', name: 'New Year', mode: 'dark', swatch: ['#090d21', '#fff7e0', '#ffd166', '#2b3566'] },
 ] as const;

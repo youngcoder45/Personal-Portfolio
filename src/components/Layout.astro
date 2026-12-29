@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import '../styles/christmas.css';
 import '../styles/halloween.css';
+import '../styles/newyear.css';
 import { themes } from '../data/themes';
 import { bookmarks } from '../data/bookmarks.json';
 import { getCollection } from 'astro:content';
@@ -15,6 +16,8 @@ import Term from './Term.astro';
 import FallingLeaves from './FallingLeaves.astro';
 import TrickOrTreat from './TrickOrTreat.astro';
 import ChristmasHidden from './ChristmasHidden.astro';
+import NewYearBanner from './NewYearBanner.astro';
+import NewYearHidden from './NewYearHidden.astro';
 
 interface Props {
   title?: string;
@@ -209,8 +212,10 @@ const schema = JSON.stringify({
     <script is:inline src="/startup.js" data-themes={themes.map(t => t.id).join(' ')}></script>
   </head>
   <body>
+    <NewYearBanner />
     <FallingLeaves />
     <ChristmasHidden />
+    <NewYearHidden />
     <a class="skip-link" href="#main-content">Skip to content</a>
     {progress && <ReadingProgress />}
     <BootScreen />
@@ -276,6 +281,7 @@ const schema = JSON.stringify({
     <script>
       import '../scripts/theme.ts';
       import '../scripts/christmas-theme.ts';
+      import '../scripts/newyear-theme.ts';
       import { initCommandPalette } from '../scripts/palette.ts';
       import { initLivePreview } from '../scripts/preview.ts';
       initCommandPalette();
