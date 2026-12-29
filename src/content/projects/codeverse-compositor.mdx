@@ -1,0 +1,37 @@
+---
+title: 'Codeverse-compositor'
+blurb: 'An experimental Wayland compositor written from scratch in Rust, focused on performance, modular architecture and a modern Linux desktop.'
+year: 2026
+language: 'Rust'
+category: 'systems'
+stack: ['Rust', 'Wayland', 'wlroots', 'Smithay', 'Linux']
+tags: ['compositor', 'wayland', 'rust', 'linux', 'foss']
+stars: 6
+repo: 'https://github.com/TheCodeVerseHub/Codeverse-compositor'
+status: 'experimental'
+featured: false
+org: true
+---
+
+`Codeverse-compositor` is an experimental Wayland compositor from
+**TheCodeVerseHub**, written in Rust from scratch. It is a research project:
+the aim is to learn how a compositor puts buffers, seats and outputs together,
+and to keep the code modular enough to swap parts out.
+
+```rust
+// the core loop is small: dispatch Wayland events, then render each output
+while let Some(event) = display.next_event() {
+    state.handle_event(event);
+    state.render_outputs()?;
+}
+```
+
+## What it explores
+
+- A minimal Wayland core loop in safe Rust where possible.
+- Modular output, seat and window management.
+- Performance-focused rendering path.
+- Open for contributors who want to learn compositor internals.
+
+It is not a daily-driver compositor yet; it is a readable playground for
+Wayland development.

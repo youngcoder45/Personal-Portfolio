@@ -13,6 +13,7 @@ export const categoryOrder = [
   'devtools',
   'web',
   'foss',
+  'game',
 ] as const;
 
 export const statusOrder = ['active', 'maintained', 'experimental', 'archived'] as const;

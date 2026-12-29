@@ -1809,6 +1809,7 @@ section {
 .tag[data-cat="devtools"] { color: var(--magenta); }
 .tag[data-cat="web"] { color: var(--fg-dim); }
 .tag[data-cat="foss"] { color: var(--fg-dim); }
+.tag[data-cat="game"] { color: var(--magenta); }
 .card .meta {
   display: flex;
   justify-content: space-between;

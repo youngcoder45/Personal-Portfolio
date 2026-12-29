@@ -1,0 +1,35 @@
+---
+title: 'fuzz-wall'
+blurb: 'A minimal fuzzel-based wallpaper picker for Wayland and X11. Applies wallpapers through swww, swaybg, feh, nitrogen and more.'
+year: 2026
+language: 'Shell'
+category: 'linux'
+stack: ['Shell', 'fuzzel', 'swaybg', 'swww', 'feh']
+tags: ['wayland', 'x11', 'wallpaper', 'cli', 'linux']
+stars: 11
+repo: 'https://github.com/youngcoder45/fuzz-wall'
+status: 'active'
+featured: true
+org: false
+---
+
+`fuzz-wall` is a tiny wallpaper switcher: pick an image from a `fuzzel` menu
+and the script sets it with whichever backend your desktop already uses.
+
+```sh
+# fuzzel returns the chosen path; dispatch to the right setter
+wall=$(fuzzel --dmenu --prompt 'wallpaper> ' < "$WALL_DIR/list.txt")
+case "$backend" in
+  swww)   swww img "$wall" ;;
+  swaybg) pkill swaybg; swaybg -i "$wall" -m fill & ;;
+  feh)    feh --bg-fill "$wall" ;;
+esac
+```
+
+## What it does
+
+- Works on **Wayland** (swaybg, swww, hyprpaper) and **X11** (feh, nitrogen).
+- Picks a backend automatically, or lets you set one in config.
+- Takes the wallpaper list from any folder, such as
+  [My-Linux-Wallpapers](/projects/my-linux-wallpapers/).
+- Small enough to read in one sitting and to package for the AUR.

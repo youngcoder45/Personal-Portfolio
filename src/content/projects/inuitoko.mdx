@@ -1,0 +1,33 @@
+---
+title: 'Inuitoko'
+blurb: 'A simple, cute Discord economy bot with currency, daily rewards, shops and anime-themed extras.'
+year: 2026
+language: 'Python'
+category: 'backend'
+stack: ['Python', 'discord.py', 'SQLite', 'asyncio']
+tags: ['discord', 'bot', 'economy', 'python']
+stars: 6
+repo: 'https://github.com/youngcoder45/Inuitoko'
+status: 'maintained'
+featured: false
+org: false
+---
+
+`Inuitoko` is a small economy bot for Discord communities. Members earn a
+virtual currency, keep a balance, and spend it in a small shop. It is a fun
+project built with `discord.py` and SQLite.
+
+```python
+@bot.command()
+async def daily(ctx):
+    amount = random.randint(50, 150)
+    balance.add(ctx.author.id, amount)
+    await ctx.send(f"+{amount} coins · balance: {balance.get(ctx.author.id)}")
+```
+
+## Features
+
+- Daily rewards, balance and transfer between members.
+- A small shop of roles and items.
+- Anime-themed commands and responses.
+- Simple SQLite storage so there is no database server to run.

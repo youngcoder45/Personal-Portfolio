@@ -1,0 +1,33 @@
+---
+title: 'Schrodinger'
+blurb: 'A discord.py bot for TheCodeVerseHub with moderation tools (kick/ban/mute), utility commands and small fun features.'
+year: 2026
+language: 'Python'
+category: 'backend'
+stack: ['Python', 'discord.py', 'asyncio', 'SQLite']
+tags: ['discord', 'bot', 'moderation', 'community']
+stars: 11
+repo: 'https://github.com/TheCodeVerseHub/Schrodinger'
+status: 'active'
+featured: false
+org: true
+---
+
+`Schrodinger` is one of the moderation bots for **TheCodeVerseHub** community,
+made for servers with more than 2,000 members. It uses `discord.py` and keeps
+the command set small and easy to extend.
+
+```python
+@bot.command()
+@commands.has_permissions(kick_members=True)
+async def kick(ctx, member: discord.Member, *, reason="no reason"):
+    await member.kick(reason=reason)
+    await ctx.send(f"kicked {member.name} · {reason}")
+```
+
+## Commands
+
+- Moderation: kick, ban, mute and basic role checks.
+- Utility: server info, member info and small helpers for staff.
+- Fun commands for the community to keep chat active.
+- The repo has good-first-issue labels for new contributors.

@@ -278,6 +278,7 @@ export const stackLabels: Record<string, string> = {
   devops: 'devops',
   web: 'web',
   foss: 'foss',
+  game: 'game',
 } as const;
 
 const LEVEL_TAGS: Record<number, string> = {

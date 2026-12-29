@@ -1,0 +1,33 @@
+---
+title: 'CodeVerseLinuxDistro'
+blurb: 'A community-built Linux distribution for developers: Arch base, Hyprland/Niri Wayland desktops and a curated programming stack.'
+year: 2026
+language: 'CSS'
+category: 'foss'
+stack: ['Arch Linux', 'Hyprland', 'Niri', 'Wayland', 'bash']
+tags: ['linux', 'distro', 'wayland', 'foss', 'community']
+stars: 12
+repo: 'https://github.com/TheCodeVerseHub/CodeVerseLinuxDistro'
+status: 'experimental'
+featured: false
+org: true
+---
+
+`CodeVerseLinuxDistro` is a developer-focused distribution built by the
+**TheCodeVerseHub** community. It starts from Arch and ships a ready Wayland
+desktop with Hyprland or Niri, plus the tools most programmers install anyway.
+
+```sh
+# build the install image from the profile
+sudo mkarchiso -v -w work -o out ./profile
+```
+
+## What is included
+
+- Wayland-first session with Hyprland and Niri configs.
+- Curated package list: compilers, editors, containers and language runtimes.
+- Community themes and dotfiles for the desktop.
+- Contribution guide for packaging and testing.
+
+It is a learning project as much as a distro: the goal is to show how a
+developer desktop fits together from the bottom up.

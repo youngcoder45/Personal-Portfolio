@@ -1,0 +1,36 @@
+---
+title: 'Discord-bot-in-Python'
+blurb: 'Main moderation bot for the TheCodeVerseHub Discord server: automated moderation, role management and member utilities.'
+year: 2025
+language: 'Python'
+category: 'backend'
+stack: ['Python', 'discord.py', 'asyncio']
+tags: ['discord', 'bot', 'moderation', 'python']
+stars: 7
+repo: 'https://github.com/youngcoder45/Discord-bot-in-Python'
+status: 'maintained'
+featured: false
+org: false
+---
+
+The moderation bot I started for the TheCodeVerseHub Discord server when the
+community was still small. It covers the core tasks a server needs on day one:
+welcome new members, stop spam and keep roles tidy.
+
+```python
+@client.event
+async def on_message(message):
+    if message.author.bot:
+        return
+    if spam.check(message):
+        await message.delete()
+        return
+    await client.process_commands(message)
+```
+
+## What it does
+
+- Basic moderation: delete spam, warn and mute members.
+- Role management with commands for server staff.
+- Welcome messages and simple member utilities.
+- Written with `discord.py`; easy to add new commands.

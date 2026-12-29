@@ -1,0 +1,35 @@
+---
+title: 'Miku'
+blurb: 'A feature-rich Discord bot for modern communities: leveling, reaction roles, moderation, logging, welcome systems and productivity tools.'
+year: 2026
+language: 'Python'
+category: 'backend'
+stack: ['Python', 'discord.py', 'SQLite', 'asyncio']
+tags: ['discord', 'bot', 'community', 'python']
+stars: 8
+repo: 'https://github.com/TheCodeVerseHub/Miku'
+status: 'active'
+featured: false
+org: true
+---
+
+`Miku` is a community Discord bot built by **TheCodeVerseHub** with a wider
+feature set than a simple moderation bot. It handles the daily server chores:
+levels, roles, logs and welcome messages.
+
+```python
+# reaction roles are stored as message_id -> role_id
+@bot.event
+async def on_raw_reaction_add(payload):
+    role_id = await roles.lookup(payload.message_id, str(payload.emoji))
+    if role_id:
+        await assign_role(payload.member, role_id)
+```
+
+## Features
+
+- **Leveling** with XP and rank cards.
+- **Reaction roles** and self-assignable role menus.
+- **Moderation** commands and full audit logging.
+- Welcome messages, auto-roles and productivity helpers.
+- Open to community contributions and new plugin ideas.

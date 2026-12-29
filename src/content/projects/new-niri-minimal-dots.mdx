@@ -1,0 +1,36 @@
+---
+title: 'New-Niri-minimal-dots'
+blurb: 'My minimal Niri dotfiles: a clean scrolling-Wayland desktop with Waybar, foot, fuzzel and a small Lua-configured stack.'
+year: 2026
+language: 'Lua'
+category: 'linux'
+stack: ['Niri', 'Waybar', 'Lua', 'Wayland', 'bash']
+tags: ['dotfiles', 'niri', 'wayland', 'rice', 'linux']
+stars: 76
+repo: 'https://github.com/youngcoder45/New-Niri-minimal-dots'
+status: 'active'
+featured: false
+org: false
+---
+
+These are the dotfiles I actually run on my Niri desktop. The goal is a small,
+readable config: Niri handles windows by scrolling, and every other piece stays
+out of the way until I ask for it.
+
+```kdl
+// Niri stays boring on purpose: one rule per window class
+window-rule {
+    match app-id=r#"^firefox$"#
+    default-column-width { proportion 0.5; }
+}
+```
+
+## What is in the rice
+
+- **Niri** config with gaps, borders and a few window rules.
+- **Waybar** with a minimal bar and workspace pills.
+- **fuzzel** launcher and **foot** terminal.
+- Lua helper scripts for small actions the shell should not own.
+
+The repo is the base I rebuild on new machines, and it is the setup behind most
+of my desktop screenshots.

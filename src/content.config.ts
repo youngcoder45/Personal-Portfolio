@@ -18,6 +18,7 @@ const projects = defineCollection({
       'devtools',
       'web',
       'foss',
+      'game',
     ]),
     stack: z.array(z.string()),
     tags: z.array(z.string()),

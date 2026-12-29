@@ -1,0 +1,34 @@
+---
+title: 'Sunhelm'
+blurb: 'A small 2D pixel-art platformer made with Godot 4.7: guide a knight across platforms, collect coins and avoid patrolling slimes.'
+year: 2026
+language: 'GDScript'
+category: 'game'
+stack: ['Godot 4.7', 'GDScript', 'Pixel art', 'TileMap']
+tags: ['game', 'godot', '2d', 'gamedev']
+stars: 3
+repo: 'https://github.com/youngcoder45/Sunhelm'
+status: 'active'
+featured: true
+org: false
+---
+
+`Sunhelm` is a small 2D platformer I built in Godot 4.7. You play a knight,
+jump between floating platforms, pick up coins and time your moves around
+patrolling slimes.
+
+```gdscript
+# a slime patrols between two marker positions on the level
+func _physics_process(delta):
+    velocity.x = direction * speed
+    if position.x > patrol_right or position.x < patrol_left:
+        direction *= -1
+    move_and_slide()
+```
+
+## What it has
+
+- Hand-made pixel-art sprites and a tile-based level.
+- A player controller with jump, coyote time and simple animation states.
+- Patrolling slimes and collectible coins.
+- Open-source code and assets under `Sunhelm/` in the repo.

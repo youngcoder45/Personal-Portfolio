@@ -1,0 +1,31 @@
+---
+title: 'Nusty'
+blurb: 'A simple local-first notes app in Rust: block editor, Markdown files and an eframe/egui desktop UI.'
+year: 2026
+language: 'Rust'
+category: 'devtools'
+stack: ['Rust', 'egui', 'eframe', 'Markdown', 'SQLite']
+tags: ['notes', 'rust', 'desktop', 'local-first']
+stars: 14
+repo: 'https://github.com/youngcoder45/Nusty'
+status: 'active'
+featured: true
+org: false
+---
+
+`Nusty` is a small note-taking app I wrote in Rust because I wanted my notes to
+stay as plain Markdown files on disk. The UI is a block editor built with
+`egui`/`eframe`, and there is no account and no sync service.
+
+```rust
+// each note is a Markdown file; the block list is just a view over it
+let note = Note { title: "todo".into(), blocks: vec![Block::Heading(1, "today".into())] };
+save_note(&notes_dir, &note)?;
+```
+
+## Features
+
+- Block-based editing: headings, lists, code blocks and plain text.
+- Notes are stored locally as Markdown, so other tools can read them.
+- Works offline, on Linux, Windows and macOS.
+- Open to contributions; the issue list has starter tasks.
