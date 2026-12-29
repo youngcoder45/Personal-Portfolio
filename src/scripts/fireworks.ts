@@ -84,6 +84,8 @@ export function startFireworks(): () => void {
   const ctx = context;
   canvas.className = 'newyear-fireworks';
   canvas.setAttribute('aria-hidden', 'true');
+  // Keep the overlay pinned to the viewport even if the stylesheet is late.
+  canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:15;';
   document.body.append(canvas);
 
   const rockets: Rocket[] = [];
