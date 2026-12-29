@@ -206,6 +206,7 @@ export function initCommandPalette(): void {
     const addGroup = (title: string, list: SearchItem[]) => {
       const entries: Entry[] = [];
       for (const item of list) {
+        if (item.action === 'toggle-snowfall' && (document.documentElement.dataset.theme !== 'christmas' || matchMedia('(prefers-reduced-motion: reduce)').matches)) continue;
         if (item.action === 'play-trick-or-treat' && (!q || document.documentElement.dataset.theme !== 'halloween')) continue;
         const m = q === '' ? { score: 0, indices: new Set<number>() } : fuzzyMatch(q, item.label, item.keywords);
         if (q !== '' && !m) continue;
@@ -267,6 +268,8 @@ export function initCommandPalette(): void {
       const idx = themes.findIndex((t) => t.id === current);
       const next = themes[(idx + 1) % themes.length];
       applyTheme(next.id);
+    } else if (name === 'toggle-snowfall') {
+      window.dispatchEvent(new Event('aditya:toggle-snowfall'));
     } else if (name === 'play-trick-or-treat') {
       window.dispatchEvent(new Event('aditya:open-trick-or-treat'));
     } else if (name === 'play-snake') {

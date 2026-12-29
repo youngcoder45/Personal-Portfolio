@@ -2,7 +2,6 @@ export {};
 
 const theme = document.documentElement;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const toggle = document.querySelector<HTMLButtonElement>('#christmasSnowToggle');
 const pauseKey = 'av-snow-paused';
 let paused = false;
 try { paused = localStorage.getItem(pauseKey) === '1'; } catch { /* Storage can be blocked. */ }
@@ -12,10 +11,6 @@ let stop: (() => void) | undefined;
 
 async function sync() {
   const selected = theme.dataset.theme === 'christmas';
-  if (toggle) {
-    toggle.hidden = !selected || reducedMotion.matches;
-    toggle.textContent = paused ? 'Resume snowfall' : 'Pause snowfall';
-  }
 
   if (!selected || paused || reducedMotion.matches) {
     stop?.();
@@ -29,7 +24,8 @@ async function sync() {
   }
 }
 
-toggle?.addEventListener('click', () => {
+window.addEventListener('aditya:toggle-snowfall', () => {
+  if (theme.dataset.theme !== 'christmas' || reducedMotion.matches) return;
   paused = !paused;
   try { localStorage.setItem(pauseKey, paused ? '1' : '0'); } catch { /* Storage can be blocked. */ }
   void sync();

@@ -446,24 +446,6 @@
   pointer-events: none;
 }
 
-.christmas-snow-toggle { display: none; }
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-theme="christmas"] .christmas-snow-toggle:not([hidden]) {
-    display: block;
-    position: sticky;
-    bottom: 0;
-    width: 100%;
-    min-height: 44px;
-    border: 1px solid var(--border-hi);
-    border-radius: var(--radius);
-    background: var(--bg-2);
-    color: var(--fg-strong);
-    font: inherit;
-    cursor: pointer;
-  }
-}
-
 @media print, (prefers-reduced-motion: reduce) {
   .christmas-snow { display: none; }
 }

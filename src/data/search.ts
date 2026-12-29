@@ -2,7 +2,7 @@ export type SearchItem = {
   label: string;
   icon: string;
   href?: string;
-  action?: 'view-source' | 'copy' | 'open-rss' | 'cycle-theme' | 'play-snake' | 'play-trick-or-treat' | 'open-terminal';
+  action?: 'view-source' | 'copy' | 'open-rss' | 'cycle-theme' | 'toggle-snowfall' | 'play-snake' | 'play-trick-or-treat' | 'open-terminal';
   /** extra haystack fields for fuzzy matching (stack, tags, category, ...) */
   keywords?: string[];
 };
@@ -48,6 +48,7 @@ export const SEARCH_GROUPS: SearchGroup[] = [
       { label: 'View Source', icon: 'terminal', action: 'view-source' },
       { label: 'Copy page URL', icon: 'copy', action: 'copy' },
       { label: 'Open RSS feed', icon: 'rss', href: '/rss.xml' },
+      { label: 'Toggle snowfall', icon: 'theme', action: 'toggle-snowfall', keywords: ['pause snowfall', 'resume snowfall'] },
       { label: 'Toggle theme', icon: 'theme', action: 'cycle-theme' },
       { label: 'Open GitHub', icon: 'github', href: 'https://github.com/youngcoder45' },
     ],
