@@ -97,23 +97,26 @@ const COMMIT = commitRef ? commitRef.slice(0, 7) : 'dev';
             id="themeToggle"
             class="icon-btn"
             type="button"
-            aria-haspopup="listbox"
+            aria-controls="themeMenu"
             aria-expanded="false"
             aria-label="choose theme"
           ></button>
-          <div class="theme-picker-menu" id="themeMenu" role="listbox" aria-label="choose a theme" hidden>
-            {
-              themes.map((t) => (
-                <button class="theme-option" type="button" role="option" data-theme={t.id} aria-selected="false">
-                  <span class="theme-swatch" aria-hidden="true">
-                    {t.swatch.map((c) => (
-                      <span style={`background:${c}`}></span>
-                    ))}
-                  </span>
-                  <span class="theme-name">{t.name}</span>
-                </button>
-              ))
-            }
+          <div class="theme-picker-menu" id="themeMenu" hidden>
+            <div role="listbox" aria-label="Choose a theme">
+              {
+                themes.map((t) => (
+                  <button class="theme-option" type="button" role="option" data-theme={t.id} aria-selected="false">
+                    <span class="theme-swatch" aria-hidden="true">
+                      {t.swatch.map((c) => (
+                        <span style={`background:${c}`}></span>
+                      ))}
+                    </span>
+                    <span class="theme-name">{t.name}</span>
+                  </button>
+                ))
+              }
+            </div>
+            <button class="christmas-snow-toggle" id="christmasSnowToggle" type="button" hidden>Pause snowfall</button>
           </div>
         </div>
         <button

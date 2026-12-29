@@ -1,22 +1,22 @@
 # Graph Report - Portfolio  (2026-12-29)
 
 ## Corpus Check
-- 129 files · ~72,370 words
+- 131 files · ~73,181 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .woff2 3, .example 1, (none) 1)
 
 ## Summary
-- 873 nodes · 1279 edges · 77 communities (57 shown, 20 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 14 edges (avg confidence: 0.85)
+- 884 nodes · 1293 edges · 79 communities (59 shown, 20 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 16 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3266498e`
+- Built from commit: `d5b7fa94`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- projects/[slug].astro
+- ProjectExplorer.astro
 - github.ts
 - palette.ts
 - package.json
@@ -30,9 +30,9 @@
 - snake.js
 - updates
 - Layout.astro
-- command-palette.tsx
-- Portfolio plan: component registry + site upgrade
-- registry.ts
+- Portfolio audit
+- generate-og.mjs
+- Term.astro
 - bug_report.md
 - Aditya Verma · Portfolio (`aditya-verma.me`)
 - Bookshelf.astro
@@ -47,7 +47,7 @@
 - tui-without-curses.mdx
 - discord-server-exporter-bot.mdx
 - Component registry plan
-- BootScreen.astro
+- projects.ts
 - Toolchain.astro
 - codeversehub-website.mdx
 - niri-utils.mdx
@@ -57,35 +57,38 @@
 - opencv-math-solver.mdx
 - personal-portfolio.mdx
 - student-performance-predictor.mdx
-- badge-wall.json
-- command-palette.json
+- profile.ts
+- rss.xml.ts
 - github-activity.json
 - components.json
 - profile.ts
-- FallingLeaves.astro
+- generate-og.mjs
 - github-activity.tsx
 - Section.astro
 - scripts
-- 90-day plan
+- Growth plan: get installs and attention
 - astro.config.mjs
 - Coding agent guide
 - content.config.ts
 - dependencies
-- Site upgrade plan
-- Future work (not now)
+- Portfolio audit
+- shadcn registry directory submission
 - r/registry.json
-- projects/[slug].astro
-- Comparison: aditya-verma.me vs akoder.xyz
+- christmas-theme.ts
+- check-links.mjs
 - Registry changelog
 - badge-wall/README.md
 - command-palette/README.md
 - github-activity/README.md
-- Growth plan: get installs and attention
-- Questions for you (32)
-- 2. What Akoder has that you do not
-- Portfolio plans: Akoder comparison and component registry
-- 1. Navigation and homepage
-- rss.xml.ts
+- PortfolioSection
+- ProjectCard.astro
+- components/Bookmarks.astro
+- FeaturedProjects.astro
+- build-registry.mjs
+- GitHub.astro
+- Environment.astro
+- RecentNotes.astro
+- initToolchain
 
 ## God Nodes (most connected - your core abstractions)
 1. `r()` - 34 edges
@@ -100,27 +103,27 @@
 10. `CommandPalette()` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `run()` --calls--> `runLinux()`  [EXTRACTED]
+  src/scripts/shell.ts → src/scripts/linux.ts
 - `GET()` --calls--> `componentMarkdown()`  [EXTRACTED]
   src/pages/components/[slug].md.ts → src/lib/registry.ts
-- `run()` --calls--> `runLinux()`  [EXTRACTED]
+- `helpCmd()` --calls--> `linuxHelp()`  [EXTRACTED]
   src/scripts/shell.ts → src/scripts/linux.ts
 - `initCommandPalette()` --calls--> `apply()`  [EXTRACTED]
   src/scripts/palette.ts → src/scripts/theme.ts
-- `helpCmd()` --calls--> `linuxHelp()`  [EXTRACTED]
-  src/scripts/shell.ts → src/scripts/linux.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (77 total, 20 thin omitted)
+## Communities (79 total, 20 thin omitted)
 
-### Community 0 - "projects/[slug].astro"
+### Community 0 - "ProjectExplorer.astro"
 Cohesion: 0.06
-Nodes (32): featured, Props, rest, { section }, sixUp, starsAsOf, { project, showBlurb = true, liveStars, starsAsOf }, Props (+24 more)
+Nodes (32): categories, filters, { projects }, Props, starsAsOf, statuses, years, yearsDesc (+24 more)
 
 ### Community 1 - "github.ts"
-Cohesion: 0.06
-Nodes (34): catalog, check, outputs, DIST, htmlFiles, isFile(), problems, resolveTarget() (+26 more)
+Cohesion: 0.15
+Nodes (16): BUNDLED, bundledData(), CalDay, ContributionCalendar, fetchCalendar(), fetchPublicRepos(), fetchRepoStars(), ghFetch() (+8 more)
 
 ### Community 2 - "palette.ts"
 Cohesion: 0.08
@@ -136,14 +139,14 @@ Nodes (39): banner(), cal(), cat(), cmatrix(), compile(), contactRows(), cowsay(
 
 ### Community 5 - "shell.ts"
 Cohesion: 0.08
-Nodes (41): close, focusInput(), loadShell(), open(), panel, Props, {
+Nodes (40): close, focusInput(), loadShell(), open(), panel, Props, {
   title = 'aditya@arch: ~/dev/portfolio',
   meta = 'interactive · try `help`',
-}, toggle (+33 more)
+}, toggle (+32 more)
 
 ### Community 6 - "sections.ts"
-Cohesion: 0.06
-Nodes (31): { limit, filterable = false }, Props, tags, Props, { section }, { section }, Props, { section } (+23 more)
+Cohesion: 0.22
+Nodes (9): enabledSections, heroSection, portfolioSections, RailId, RailSection, railSections, SectionId, sectionComponents (+1 more)
 
 ### Community 7 - "GitHubActivity.astro"
 Cohesion: 0.09
@@ -154,12 +157,12 @@ Cohesion: 0.08
 Nodes (23): concurrency, cancel-in-progress, group, ASTRO_TELEMETRY_DISABLED, jobs, verify, name, on (+15 more)
 
 ### Community 9 - "ref_astro_content"
-Cohesion: 0.15
-Nodes (9): fmt, { note }, Props, notes, fmt, { note }, Props, selected (+1 more)
+Cohesion: 0.13
+Nodes (10): fmt, { note }, Props, notes, fmt, { note }, Props, selected (+2 more)
 
 ### Community 10 - "identity"
 Cohesion: 0.21
-Nodes (10): directoryPages, hireOfferings, nowData, NowItem, pingRules, usesCategories, UsesCategory, identity (+2 more)
+Nodes (10): Props, { section }, directoryPages, hireOfferings, NowItem, pingRules, usesCategories, UsesCategory (+2 more)
 
 ### Community 11 - "snake.js"
 Cohesion: 0.57
@@ -170,28 +173,20 @@ Cohesion: 0.13
 Nodes (14): include, prefix, day, interval, time, timezone, updates, commit-message (+6 more)
 
 ### Community 13 - "Layout.astro"
-Cohesion: 0.12
-Nodes (9): canonical, knowsAbout, Props, schema, searchContent, socialUrls, {
-  title = 'Aditya Verma | Systems & Backend Developer, Rust, C & Python',
-  description = 'Aditya Verma - systems & backend developer and electronics engineering student from Mumbai. Rust, C, C++, Python for Linux, embedded ESP32 & open source.',
-  path,
-  image = '/og.png',
-  person = false,
-  progress = false,
-  noindex = false,
-}, btn (+1 more)
+Cohesion: 0.10
+Nodes (12): colors, leaves, shapes, canonical, knowsAbout, Props, schema, searchContent (+4 more)
 
-### Community 14 - "command-palette.tsx"
+### Community 14 - "Portfolio audit"
 Cohesion: 0.11
 Nodes (16): BadgeItem, BadgeWallProps, CommandPalette(), moveSelection(), onInputKeyDown(), CommandPaletteItem, CommandPaletteProps, Entry (+8 more)
 
-### Community 15 - "Portfolio plan: component registry + site upgrade"
+### Community 15 - "generate-og.mjs"
 Cohesion: 0.11
 Nodes (18): 1. GitHub Activity Grid (`github-activity`), 1. Your answers (recorded), 2. 88x31 Badge Wall (`badge-wall`), 2. How Akoder's install flow works (checked 2026-12-29), 3. Command Palette (`command-palette`), 3. Decisions for this repo, 4. Phases and progress, 5. Component specs (+10 more)
 
-### Community 16 - "registry.ts"
-Cohesion: 0.11
-Nodes (20): homepage, items, name, $schema, controls, Props, examples, { slug } (+12 more)
+### Community 16 - "Term.astro"
+Cohesion: 0.09
+Nodes (22): homepage, items, name, $schema, controls, Props, { section }, examples (+14 more)
 
 ### Community 18 - "bug_report.md"
 Cohesion: 0.29
@@ -202,8 +197,8 @@ Cohesion: 0.29
 Nodes (6): Aditya Verma · Portfolio (`aditya-verma.me`), CI/CD & Deployment, Features, Getting Started, License, Project Structure
 
 ### Community 20 - "Bookshelf.astro"
-Cohesion: 0.38
-Nodes (4): asset(), payload, Book, books
+Cohesion: 0.27
+Nodes (6): asset(), payload, Book, books, nowData, recentNotes
 
 ### Community 22 - "dotfiles-infra.mdx"
 Cohesion: 0.29
@@ -242,12 +237,12 @@ Cohesion: 0.40
 Nodes (4): Design, Lessons, Output, Related
 
 ### Community 31 - "Component registry plan"
-Cohesion: 0.11
-Nodes (18): Component registry plan, Component roadmap, Example registry item, Key fact: shadcn is a code registry, not an npm package, Namespace choices, Npm package track (optional), Option A: GitHub registry first (fast, no approval), Option B: your own namespace without the directory (+10 more)
+Cohesion: 0.04
+Nodes (43): 1. Who each site serves, 2. What Akoder has that you do not, 3. What you have that Akoder does not, 4. What your components page has now, 5. How `npx shadcn@latest add @akoder/github-map` works, 6. What to copy, and what not to copy, 7. Strategic recommendation, Comparison: aditya-verma.me vs akoder.xyz (+35 more)
 
 ### Community 33 - "Toolchain.astro"
-Cohesion: 0.19
-Nodes (12): levelFilterOptions, Props, { section }, LEVEL_TAGS, levelTag(), Skill, SkillEvidence, SkillGroup (+4 more)
+Cohesion: 0.21
+Nodes (11): levelFilterOptions, Props, { section }, LEVEL_TAGS, levelTag(), Skill, SkillEvidence, SkillGroup (+3 more)
 
 ### Community 34 - "codeversehub-website.mdx"
 Cohesion: 0.50
@@ -257,11 +252,11 @@ Nodes (3): Stack, Status, Why it matters
 Cohesion: 0.50
 Nodes (3): Lessons, What it does, Why Rust
 
-### Community 47 - "badge-wall.json"
+### Community 47 - "profile.ts"
 Cohesion: 0.12
 Nodes (16): author, categories, dependencies, description, docs, files, meta, docs (+8 more)
 
-### Community 48 - "command-palette.json"
+### Community 48 - "rss.xml.ts"
 Cohesion: 0.12
 Nodes (16): author, categories, dependencies, description, docs, files, meta, docs (+8 more)
 
@@ -275,27 +270,27 @@ Nodes (14): aliases, components, utils, registries, @youngcoder45, rsc, $schema,
 
 ### Community 51 - "profile.ts"
 Cohesion: 0.15
-Nodes (15): stars, { path }, Props, fetchedOn(), loadGitHubData(), extraLinks, githubStats, nav (+7 more)
+Nodes (13): stars, { path }, Props, extraLinks, githubStats, nav, NavItem, paletteLinks (+5 more)
 
-### Community 52 - "FallingLeaves.astro"
-Cohesion: 0.50
-Nodes (3): colors, leaves, shapes
+### Community 52 - "generate-og.mjs"
+Cohesion: 0.18
+Nodes (5): boxes, { items }, cacheFile(), readCache(), writeCache()
 
 ### Community 53 - "github-activity.tsx"
 Cohesion: 0.22
 Nodes (13): Cell, clampLevel(), ContributionDay, dayAriaLabel(), dayFmt, deriveLevel(), GitHubActivity(), GitHubActivityProps (+5 more)
 
 ### Community 54 - "Section.astro"
-Cohesion: 0.25
+Cohesion: 0.22
 Nodes (5): { id, index, title, path }, Props, seedEntries, hasQr, sponsors
 
 ### Community 55 - "scripts"
 Cohesion: 0.17
 Nodes (12): scripts, astro, build, check, check:links, dev, og, prebuild (+4 more)
 
-### Community 56 - "90-day plan"
-Cohesion: 0.29
-Nodes (7): 90-day plan, Days 15-21: first launch, Days 1-7: build the base, Days 22-30: learn and improve, Days 8-14: publish and submit, Month 2: widen the set, Month 3: compound
+### Community 56 - "Growth plan: get installs and attention"
+Cohesion: 0.14
+Nodes (14): 90-day plan, After the plans, Channels and how to use them, Days 15-21: first launch, Days 1-7: build the base, Days 22-30: learn and improve, Days 8-14: publish and submit, Growth plan: get installs and attention (+6 more)
 
 ### Community 57 - "astro.config.mjs"
 Cohesion: 0.33
@@ -313,11 +308,11 @@ Nodes (5): astro@^7.5.3, astro, collections, notes, projects
 Cohesion: 0.40
 Nodes (5): dependencies, @astrojs/mdx@^8.2.1, @astrojs/rss@^4.0.20, @astrojs/mdx, @astrojs/rss
 
-### Community 61 - "Site upgrade plan"
-Cohesion: 0.20
-Nodes (10): 2. Components index page (`/components/`), 3. Component detail pages (`/components/[slug]/`), 4. Visual polish, keep the identity, 5. Proof and community, 6. Sponsor page, 7. SEO, sharing, and measurement, 8. Build order, Acceptance criteria (+2 more)
+### Community 61 - "Portfolio audit"
+Cohesion: 0.14
+Nodes (14): 1. Navigation and homepage, 2. Components index page (`/components/`), 3. Component detail pages (`/components/[slug]/`), 4. Visual polish, keep the identity, 5. Proof and community, 6. Sponsor page, 7. SEO, sharing, and measurement, 8. Build order (+6 more)
 
-### Community 62 - "Future work (not now)"
+### Community 62 - "shadcn registry directory submission"
 Cohesion: 0.17
 Nodes (10): After launch, Future work (not now), npm package, Official shadcn directory PR, Project screenshots / demo clips, Sponsor offer, Testimonials page, PR body (+2 more)
 
@@ -325,52 +320,60 @@ Nodes (10): After launch, Future work (not now), npm package, Official shadcn di
 Cohesion: 0.40
 Nodes (4): homepage, items, name, $schema
 
-### Community 64 - "projects/[slug].astro"
-Cohesion: 0.18
-Nodes (8): clone, { project }, Props, related, stars, starsAsOf, statusLabel, backLinks
+### Community 64 - "christmas-theme.ts"
+Cohesion: 0.24
+Nodes (8): reducedMotion, sync(), toggle, Flake, newFlake(), startSnow(), draw(), resize()
 
-### Community 65 - "Comparison: aditya-verma.me vs akoder.xyz"
-Cohesion: 0.29
-Nodes (7): 1. Who each site serves, 3. What you have that Akoder does not, 4. What your components page has now, 5. How `npx shadcn@latest add @akoder/github-map` works, 6. What to copy, and what not to copy, 7. Strategic recommendation, Comparison: aditya-verma.me vs akoder.xyz
+### Community 65 - "check-links.mjs"
+Cohesion: 0.22
+Nodes (8): DIST, htmlFiles, isFile(), problems, resolveTarget(), SKIP_EXTENSIONS, SKIP_PREFIXES, walk()
 
-### Community 70 - "Growth plan: get installs and attention"
-Cohesion: 0.29
-Nodes (7): After the plans, Channels and how to use them, Growth plan: get installs and attention, Launch assets checklist, Metrics that matter, Positioning, Rules to keep trust
+### Community 70 - "PortfolioSection"
+Cohesion: 0.22
+Nodes (6): Props, { section }, Props, { section }, Props, PortfolioSection
 
-### Community 71 - "Questions for you (32)"
-Cohesion: 0.29
-Nodes (6): Build, access, and process, Goals and identity, Questions for you (32), Quick decisions I need most, Registry and components, Site design and content
+### Community 71 - "ProjectCard.astro"
+Cohesion: 0.25
+Nodes (7): { project, showBlurb = true, liveStars, starsAsOf }, Props, stars, statusLabel, statusMark, repoFullName(), resolveStars()
 
-### Community 72 - "2. What Akoder has that you do not"
+### Community 72 - "components/Bookmarks.astro"
 Cohesion: 0.33
-Nodes (6): 2. What Akoder has that you do not, Component detail pages, Docs made for agents, Installable registry (the big gap), Product funnel on the homepage, Sponsors and social proof
+Nodes (3): { limit, filterable = false }, Props, tags
 
-### Community 73 - "Portfolio plans: Akoder comparison and component registry"
-Cohesion: 0.33
-Nodes (6): Files, First moves after your answers, Notes and limits, Portfolio plans: Akoder comparison and component registry, The short version, Why this folder
+### Community 73 - "FeaturedProjects.astro"
+Cohesion: 0.29
+Nodes (6): featured, Props, rest, { section }, sixUp, starsAsOf
 
-### Community 75 - "1. Navigation and homepage"
+### Community 74 - "build-registry.mjs"
+Cohesion: 0.40
+Nodes (3): catalog, check, outputs
+
+### Community 75 - "GitHub.astro"
+Cohesion: 0.40
+Nodes (4): curatedStars, Props, { section }, loadGitHubData()
+
+### Community 77 - "RecentNotes.astro"
 Cohesion: 0.50
-Nodes (4): 1. Navigation and homepage, Add Components to the main nav, Homepage hierarchy, Honest copy
+Nodes (3): notes, Props, { section }
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `astro/tsconfigs/strict`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 505 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 509 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `identity` connect `identity` to `github.ts`, `shell.ts`, `sections.ts`, `ref_astro_content`, `Layout.astro`, `profile.ts`, `Section.astro`, `projects/[slug].astro`, `rss.xml.ts`?**
+- **Why does `identity` connect `identity` to `ProjectExplorer.astro`, `github.ts`, `shell.ts`, `sections.ts`, `ref_astro_content`, `Layout.astro`, `Bookshelf.astro`, `profile.ts`, `Section.astro`, `PortfolioSection`, `components/Bookmarks.astro`?**
   _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **What connects `astro/tsconfigs/strict` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `projects/[slug].astro` be split into smaller, more focused modules?**
-  _Cohesion score 0.06306306306306306 - nodes in this community are weakly interconnected._
+- **Should `ProjectExplorer.astro` be split into smaller, more focused modules?**
+  _Cohesion score 0.06477732793522267 - nodes in this community are weakly interconnected._
 - **Why does `scripts` connect `scripts` to `package.json`?**
   _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **Should `github.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.05551020408163265 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.14761904761904762 - nodes in this community are weakly interconnected._
 - **Should `palette.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.08292682926829269 - nodes in this community are weakly interconnected._
 - **Should `linux.ts` be split into smaller, more focused modules?**
