@@ -94,7 +94,7 @@ export const usesCategories: UsesCategory[] = [
     items: [
       { name: 'Docker + Compose', detail: 'Containerized services & isolated build environments' },
       { name: 'GitHub Actions', detail: 'CI/CD, static link auditing, AUR/release automation' },
-      { name: 'Astro 5 + Vanilla CSS', detail: 'This site — zero client framework bloat, 14 themes' },
+      { name: 'Astro 5 + Vanilla CSS', detail: 'This site — zero client framework bloat, 12 themes' },
       { name: 'Netlify + Static Edge', detail: 'Strict CSP headers, zero-JS-required static delivery' },
     ],
   },
