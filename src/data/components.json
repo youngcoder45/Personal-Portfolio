@@ -240,6 +240,150 @@
       "a11y": "Open with Cmd/Ctrl+K or /. Use the arrow keys and Enter to select. Escape closes the dialog and restores focus.",
       "usage": "import { CommandPalette } from \"./components/command-palette\";\n\n<CommandPalette items={[{ label: \"Projects\", href: \"/projects/\", group: \"Pages\" }]} />",
       "docs": "https://aditya-verma.me/components/command-palette/"
+    },
+    {
+      "slug": "bookshelf",
+      "installName": "@youngcoder45/bookshelf",
+      "version": "1.0.0",
+      "status": "Stable",
+      "category": "Books / Media",
+      "title": "Bookshelf",
+      "summary": "A single-row shelf of spine artwork with in-place cover reveals, hover lift, keyboard selection, and horizontal scrolling.",
+      "dependencies": [],
+      "props": [
+        {
+          "name": "books",
+          "description": "Books in render order. Each book needs id, title, author, cover { src, width, height, alt }, and spine { src, height, width }."
+        },
+        {
+          "name": "defaultBookId",
+          "description": "Initially open book id. Missing or unknown ids start with every book closed."
+        },
+        {
+          "name": "label",
+          "description": "Accessible name for the shelf. Defaults to Bookshelf."
+        },
+        {
+          "name": "emptyMessage",
+          "description": "Text shown when the books array is empty."
+        },
+        {
+          "name": "coverUnavailableMessage",
+          "description": "Fallback text shown with the title and author when a cover fails to load. Defaults to Cover unavailable."
+        },
+        {
+          "name": "liftAmount",
+          "description": "Closed-book hover lift in pixels, clamped from 0 to 20. Defaults to 10."
+        },
+        {
+          "name": "className",
+          "description": "Optional CSS class for the root element."
+        }
+      ],
+      "a11y": "Click, tap, Enter or Space opens a book; activate it again to close it. Escape or a pointer press outside the shelf closes it. Buttons expose the title and author and aria-pressed state. Fine-pointer hover lifts closed books; reduced motion and touch disable movement. Narrow rows scroll horizontally and selecting a book brings it into view without moving the page.",
+      "usage": "import { Bookshelf } from \"./components/bookshelf\";\n\nconst books = [\n  {\n    id: \"design-notes\",\n    title: \"Design notes\",\n    author: \"Maya Chen\",\n    cover: {\n      src: \"/books/design-notes.svg\",\n      width: 600,\n      height: 900,\n      alt: \"Design notes by Maya Chen, blue cover\",\n    },\n    spine: { src: \"/books/design-notes-spine.svg\", height: 260, width: 36 },\n  },\n];\n\n<Bookshelf books={books} defaultBookId=\"design-notes\" />",
+      "docs": "https://aditya-verma.me/components/bookshelf/"
+    },
+    {
+      "slug": "copy-command",
+      "installName": "@youngcoder45/copy-command",
+      "version": "1.0.0",
+      "status": "Stable",
+      "category": "Developer tools",
+      "title": "Copy Command",
+      "summary": "Package manager tabs with a copy button, saved tab preference, and polite copy feedback.",
+      "dependencies": [],
+      "props": [
+        {
+          "name": "commands",
+          "description": "Array of { label, command } tabs. The selected command is copied to the clipboard."
+        },
+        {
+          "name": "defaultValue",
+          "description": "Tab label selected when no saved preference exists. Defaults to the first command."
+        },
+        {
+          "name": "storageKey",
+          "description": "localStorage key for the last selected tab. Set to null to disable saving."
+        },
+        {
+          "name": "label",
+          "description": "Accessible name for the command group. Defaults to Commands."
+        },
+        {
+          "name": "className",
+          "description": "Optional CSS class for the root element."
+        }
+      ],
+      "a11y": "Tabs are a native radio group. Tab into the group, use the arrow keys to switch package managers, then press the copy button. Copy success or failure is announced through a polite status region. The clipboard call falls back to a temporary text area when the Clipboard API is unavailable.",
+      "usage": "import { CopyCommand } from \"./components/copy-command\";\n\n<CopyCommand\n  commands={[\n    { label: \"npm\", command: \"npx shadcn@latest add @youngcoder45/bookshelf\" },\n    { label: \"pnpm\", command: \"pnpm dlx shadcn@latest add @youngcoder45/bookshelf\" },\n  ]}\n/>",
+      "docs": "https://aditya-verma.me/components/copy-command/"
+    },
+    {
+      "slug": "theme-switcher",
+      "installName": "@youngcoder45/theme-switcher",
+      "version": "1.0.0",
+      "status": "Stable",
+      "category": "Theming",
+      "title": "Theme Switcher",
+      "summary": "A compact theme menu with colour swatches, controlled or uncontrolled selection, and full keyboard navigation.",
+      "dependencies": [],
+      "props": [
+        {
+          "name": "themes",
+          "description": "Theme options with id, name, optional mode (light or dark), and optional swatch colours."
+        },
+        {
+          "name": "value",
+          "description": "Controlled theme id."
+        },
+        {
+          "name": "defaultValue",
+          "description": "Initial theme id when uncontrolled. Defaults to the first theme."
+        },
+        {
+          "name": "onChange",
+          "description": "Called with the new theme id when the selection changes. Apply data-theme or CSS variables here."
+        },
+        {
+          "name": "label",
+          "description": "Accessible label for the trigger button. Defaults to Choose theme."
+        },
+        {
+          "name": "className",
+          "description": "Optional CSS class for the root element."
+        }
+      ],
+      "a11y": "The trigger is a button with aria-haspopup=listbox and aria-expanded. The menu exposes options with aria-selected. Arrow keys, Home, and End move between options; Escape closes the menu and returns focus to the trigger. Clicking outside closes it. The component only reports the chosen id; the host applies the theme.",
+      "usage": "import { ThemeSwitcher } from \"./components/theme-switcher\";\n\n<ThemeSwitcher\n  themes={[\n    { id: \"day\", name: \"Day\", mode: \"light\", swatch: [\"#f4f1ea\", \"#17191c\", \"#186f3d\", \"#cfc7b2\"] },\n    { id: \"night\", name: \"Night\", mode: \"dark\", swatch: [\"#0a0e1a\", \"#edf2fb\", \"#5ee0a0\", \"#1e2a44\"] },\n  ]}\n  defaultValue=\"night\"\n  onChange={(id) => {\n    document.documentElement.dataset.theme = id;\n  }}\n/>",
+      "docs": "https://aditya-verma.me/components/theme-switcher/"
+    },
+    {
+      "slug": "section-rail",
+      "installName": "@youngcoder45/section-rail",
+      "version": "1.0.0",
+      "status": "Stable",
+      "category": "Navigation",
+      "title": "Section Rail",
+      "summary": "A fixed side rail that tracks the section in view and jumps to anchors with scroll-aware active states.",
+      "dependencies": [],
+      "props": [
+        {
+          "name": "sections",
+          "description": "Sections in page order. Each section needs id plus label, and optional index and path tooltip."
+        },
+        {
+          "name": "label",
+          "description": "Accessible name for the navigation landmark. Defaults to Page sections."
+        },
+        {
+          "name": "className",
+          "description": "Optional CSS class for the root element."
+        }
+      ],
+      "a11y": "The rail is a nav landmark with links to #id anchors. The active link carries aria-current=location. Vertical tab order follows page order; labels appear on hover and keyboard focus. It hides below 1100px so small screens are not covered.",
+      "usage": "import { SectionRail } from \"./components/section-rail\";\n\n<SectionRail\n  sections={[\n    { id: \"about\", index: \"01\", label: \"about\", path: \"~/about\" },\n    { id: \"projects\", index: \"02\", label: \"projects\", path: \"~/projects\" },\n  ]}\n/>",
+      "docs": "https://aditya-verma.me/components/section-rail/"
     }
   ]
 }

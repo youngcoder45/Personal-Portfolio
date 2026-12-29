@@ -1,6 +1,9 @@
 ---
+import { books } from '../data/books';
+
 const { slug } = Astro.props as { slug: string };
 const activity = [0, 1, 0, 3, 2, 0, 1, 1, 2, 4, 0, 2, 0, 0, 2, 3, 4, 1, 0, 0, 1, 0, 4, 3, 1, 2, 0, 1, 1, 0, 2, 3, 1, 0, 0, 2, 4, 2, 1, 1, 0, 2];
+const shelf = books.slice(0, 3);
 ---
 <figure>
   {slug === 'github-activity' ? (
@@ -12,6 +15,48 @@ const activity = [0, 1, 0, 3, 2, 0, 1, 1, 2, 4, 0, 2, 0, 0, 2, 3, 4, 1, 0, 0, 1,
       <span>archlinux<small>i use arch btw</small></span>
       <span>neovim<small>lua + lsp</small></span>
       <span>rust + c<small>zero bloat</small></span>
+    </div>
+  ) : slug === 'bookshelf' ? (
+    <div class="bs-demo" role="img" aria-label="Mini bookshelf with one open cover and two spines">
+      <div class="bs-demo-books">
+        {shelf.map((book, index) =>
+          index === 0 ? (
+            <img class="bs-demo-cover" src={book.cover.src} width={book.cover.width} height={book.cover.height} alt="" loading="lazy" />
+          ) : (
+            <img class="bs-demo-spine" src={book.spine.src} width={book.spine.width} height={book.spine.height} alt="" loading="lazy" />
+          ),
+        )}
+      </div>
+      <div class="bs-demo-ledge"></div>
+    </div>
+  ) : slug === 'copy-command' ? (
+    <div class="cc-demo" role="img" aria-label="Copy command block with npm and pnpm tabs">
+      <div class="cc-tabs"><span class="is-active">npm</span><span>pnpm</span><span>bun</span></div>
+      <div class="cc-row"><code>npx shadcn@latest add @youngcoder45/bookshelf</code><span class="cc-copy">copy</span></div>
+    </div>
+  ) : slug === 'theme-switcher' ? (
+    <div class="ts-demo" role="img" aria-label="Theme switcher menu with Day and Night options">
+      <div class="ts-trigger" aria-hidden="true">☾</div>
+      <div class="ts-menu">
+        <div class="ts-option">
+          <span class="ts-swatches"><i style="background:#f4f1ea"></i><i style="background:#17191c"></i><i style="background:#186f3d"></i><i style="background:#cfc7b2"></i></span>
+          Day
+        </div>
+        <div class="ts-option is-active">
+          <span class="ts-swatches"><i style="background:#0a0e1a"></i><i style="background:#edf2fb"></i><i style="background:#5ee0a0"></i><i style="background:#1e2a44"></i></span>
+          Night <span class="ts-check">✓</span>
+        </div>
+      </div>
+    </div>
+  ) : slug === 'section-rail' ? (
+    <div class="sr-demo" role="img" aria-label="Section rail with four page sections">
+      <span class="sr-head">fd</span>
+      <ol>
+        <li class="is-active"><span>01</span>about</li>
+        <li><span>02</span>projects</li>
+        <li><span>03</span>notes</li>
+        <li><span>04</span>contact</li>
+      </ol>
     </div>
   ) : (
     <div class="palette-example">
@@ -39,4 +84,31 @@ const activity = [0, 1, 0, 3, 2, 0, 1, 1, 2, 4, 0, 2, 0, 0, 2, 3, 4, 1, 0, 0, 1,
   .palette-example > * { padding: .25rem .5rem; }
   .palette-example kbd { float: right; color: var(--fg-dim); }
   .selected { background: var(--bg); border: 1px solid var(--border-hi); border-radius: var(--radius); }
+  .bs-demo { width: min(100%, 22rem); }
+  .bs-demo-books { display: flex; align-items: flex-end; gap: 3px; padding: 0 1rem; }
+  .bs-demo-cover, .bs-demo-spine { display: block; height: 132px; width: auto; border-radius: 2px; }
+  .bs-demo-cover { box-shadow: 0 6px 16px rgba(0, 0, 0, .35); }
+  .bs-demo-spine { border-radius: 1px; }
+  .bs-demo-ledge { height: 6px; margin: 0 .6rem; border-radius: 99px; background: linear-gradient(180deg, var(--border-hi), var(--border)); }
+  .cc-demo { display: grid; gap: .4rem; width: min(100%, 28rem); font-size: .78rem; }
+  .cc-tabs { display: flex; gap: .3rem; }
+  .cc-tabs span { padding: .1rem .55rem; border: 1px solid var(--border); border-radius: 999px; color: var(--fg-dim); font-size: .68rem; }
+  .cc-tabs .is-active { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .cc-row { display: flex; align-items: center; gap: .6rem; padding: .5rem .6rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-inset); }
+  .cc-row code { flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--fg); font-family: var(--font-mono); }
+  .cc-copy { flex: none; padding: .1rem .5rem; border: 1px solid var(--border-hi); border-radius: var(--radius); color: var(--fg-dim); font-size: .68rem; }
+  .ts-demo { position: relative; display: flex; align-items: flex-start; gap: .6rem; }
+  .ts-trigger { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-2); color: var(--fg-dim); font-size: 1rem; }
+  .ts-menu { display: grid; gap: 2px; width: 170px; padding: 5px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-2); font-size: .72rem; }
+  .ts-option { display: flex; align-items: center; gap: .45rem; padding: .28rem .4rem; border: 1px solid transparent; border-radius: 2px; color: var(--fg); }
+  .ts-option.is-active { border-color: var(--border-hi); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .ts-swatches { display: inline-flex; gap: 2px; }
+  .ts-swatches i { width: 10px; height: 10px; border-radius: 2px; border: 1px solid var(--border); }
+  .ts-check { margin-left: auto; color: var(--accent); }
+  .sr-demo { display: flex; flex-direction: column; width: 148px; padding: .6rem .5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-2); font-size: .7rem; }
+  .sr-head { color: var(--fg-dim); font-size: .58rem; letter-spacing: .18em; text-transform: uppercase; }
+  .sr-demo ol { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: 2px; }
+  .sr-demo li { display: flex; gap: .45rem; padding: .18rem .25rem; border-left: 1px solid var(--border); color: var(--fg-dim); }
+  .sr-demo li span { color: var(--fg-faint); font-variant-numeric: tabular-nums; }
+  .sr-demo li.is-active { color: var(--accent); border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
 </style>

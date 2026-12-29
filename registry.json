@@ -77,6 +77,112 @@
         "source": "https://github.com/youngcoder45/Personal-Portfolio/tree/main/registry/youngcoder45/command-palette"
       },
       "docs": "Documentation: https://aditya-verma.me/components/command-palette/"
+    },
+    {
+      "name": "bookshelf",
+      "type": "registry:component",
+      "title": "Bookshelf",
+      "description": "A single-row shelf of spine artwork with in-place cover reveals, hover lift, keyboard selection, and horizontal scrolling.",
+      "author": "Aditya Verma <https://aditya-verma.me>",
+      "categories": [
+        "books",
+        "animation",
+        "interactive",
+        "accessibility"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/youngcoder45/bookshelf/bookshelf.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0",
+        "license": "MIT",
+        "docs": "https://aditya-verma.me/components/bookshelf/",
+        "source": "https://github.com/youngcoder45/Personal-Portfolio/tree/main/registry/youngcoder45/bookshelf"
+      },
+      "docs": "Documentation: https://aditya-verma.me/components/bookshelf/"
+    },
+    {
+      "name": "copy-command",
+      "type": "registry:component",
+      "title": "Copy Command",
+      "description": "Package manager tabs with a copy button, saved tab preference, and polite copy feedback.",
+      "author": "Aditya Verma <https://aditya-verma.me>",
+      "categories": [
+        "devtools",
+        "clipboard"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/youngcoder45/copy-command/copy-command.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0",
+        "license": "MIT",
+        "docs": "https://aditya-verma.me/components/copy-command/",
+        "source": "https://github.com/youngcoder45/Personal-Portfolio/tree/main/registry/youngcoder45/copy-command"
+      },
+      "docs": "Documentation: https://aditya-verma.me/components/copy-command/"
+    },
+    {
+      "name": "theme-switcher",
+      "type": "registry:component",
+      "title": "Theme Switcher",
+      "description": "A compact theme menu with colour swatches, controlled or uncontrolled selection, and full keyboard navigation.",
+      "author": "Aditya Verma <https://aditya-verma.me>",
+      "categories": [
+        "theming",
+        "accessibility"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/youngcoder45/theme-switcher/theme-switcher.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0",
+        "license": "MIT",
+        "docs": "https://aditya-verma.me/components/theme-switcher/",
+        "source": "https://github.com/youngcoder45/Personal-Portfolio/tree/main/registry/youngcoder45/theme-switcher"
+      },
+      "docs": "Documentation: https://aditya-verma.me/components/theme-switcher/"
+    },
+    {
+      "name": "section-rail",
+      "type": "registry:component",
+      "title": "Section Rail",
+      "description": "A fixed side rail that tracks the section in view and jumps to anchors with scroll-aware active states.",
+      "author": "Aditya Verma <https://aditya-verma.me>",
+      "categories": [
+        "navigation",
+        "scroll"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/youngcoder45/section-rail/section-rail.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "1.0.0",
+        "license": "MIT",
+        "docs": "https://aditya-verma.me/components/section-rail/",
+        "source": "https://github.com/youngcoder45/Personal-Portfolio/tree/main/registry/youngcoder45/section-rail"
+      },
+      "docs": "Documentation: https://aditya-verma.me/components/section-rail/"
     }
   ]
 }

@@ -76,6 +76,10 @@ community TheCodeVerseHub. His motto: Code. Study. Research. Repeat.
 - [GitHub Activity Grid](https://aditya-verma.me/components/github-activity.md): Contribution calendar with counts, streaks, and keyboard navigation.
 - [88×31 Badge Wall](https://aditya-verma.me/components/badge-wall.md): Retro badges with optional links and icons.
 - [Command Palette](https://aditya-verma.me/components/command-palette.md): Keyboard driven fuzzy search for pages and actions.
+- [Bookshelf](https://aditya-verma.me/components/bookshelf.md): Spine-art shelf with flat cover reveals, hover lift, and keyboard selection.
+- [Copy Command](https://aditya-verma.me/components/copy-command.md): Package manager tabs with a copy button and saved preference.
+- [Theme Switcher](https://aditya-verma.me/components/theme-switcher.md): Swatch theme menu with controlled selection and keyboard navigation.
+- [Section Rail](https://aditya-verma.me/components/section-rail.md): Fixed section rail that tracks the section in view.
 
 Install any item with `npx shadcn@latest add https://aditya-verma.me/r/<slug>.json`.
 The `@youngcoder45` registry contains MIT licensed React and TypeScript source.
