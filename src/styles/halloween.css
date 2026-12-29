@@ -39,6 +39,8 @@
   max-width: 100%;
   padding: .45rem clamp(.7rem, 3vw, 1.35rem);
   overflow: hidden;
+  cursor: pointer;
+  text-align: start;
   border: 1px solid #69442e;
   border-radius: var(--radius);
   background: radial-gradient(ellipse at 20% 120%, #4e2919 4%, transparent 70%), var(--bg-inset);
@@ -58,13 +60,15 @@
   pointer-events: none;
 }
 
-.halloween-treat p {
+.halloween-treat-label {
   margin: 0;
   color: var(--fg-strong);
   font: 700 clamp(.84rem, 3vw, 1.05rem)/1.4 var(--font-mono);
 }
 
-.halloween-treat p span { color: var(--accent); }
+.halloween-treat-label span { color: var(--accent); }
+.halloween-treat:hover { border-color: var(--accent); }
+.halloween-play { margin-inline-start: .2em; }
 
 .halloween-scene {
   flex: none;

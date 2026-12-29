@@ -2,7 +2,7 @@ export type SearchItem = {
   label: string;
   icon: string;
   href?: string;
-  action?: 'view-source' | 'copy' | 'open-rss' | 'cycle-theme' | 'play-snake' | 'open-terminal';
+  action?: 'view-source' | 'copy' | 'open-rss' | 'cycle-theme' | 'play-snake' | 'play-trick-or-treat' | 'open-terminal';
   /** extra haystack fields for fuzzy matching (stack, tags, category, ...) */
   keywords?: string[];
 };
@@ -42,6 +42,7 @@ export const SEARCH_GROUPS: SearchGroup[] = [
   {
     title: 'Actions',
     items: [
+      { label: 'Trick or treat', icon: 'terminal', action: 'play-trick-or-treat', keywords: ['Halloween', 'candy', 'game'] },
       { label: 'Play Snake · hidden game', icon: 'terminal', action: 'play-snake', keywords: ['snake', 'game', 'arcade'] },
       { label: 'Open Interactive Terminal', icon: 'terminal', action: 'open-terminal', keywords: ['shell', 'tty', 'cli'] },
       { label: 'View Source', icon: 'terminal', action: 'view-source' },

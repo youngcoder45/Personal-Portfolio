@@ -1,0 +1,106 @@
+<dialog class="treat-dialog" id="trickOrTreat" aria-labelledby="treat-title" aria-describedby="treat-instructions">
+  <header>
+    <h2 id="treat-title">Trick or treat!</h2>
+    <button class="btn" type="button" data-treat-close aria-label="Close Trick or treat">×</button>
+  </header>
+  <p id="treat-instructions">Swipe or tap candy to fill your bag with 12 treats. Ghosts, bats and clowns cost a heart.</p>
+  <div class="treat-hud">
+    <span>Candy <strong data-treat-score>0 / 12</strong></span>
+    <span>Hearts <strong data-treat-hearts>3</strong></span>
+    <span data-treat-clock></span>
+  </div>
+  <div class="treat-arena" data-treat-arena aria-label="Candy and tricks" role="group"></div>
+  <p class="treat-status" data-treat-status role="status">Ready for a round?</p>
+  <div class="treat-controls">
+    <button class="btn primary" type="button" data-treat-start autofocus>Start round</button>
+    <label><input type="checkbox" data-treat-still /> Stationary targets, no timer</label>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#trickOrTreat');
+
+  async function openGame() {
+    if (!dialog || dialog.open || document.documentElement.dataset.theme !== 'halloween') return;
+    const { initTrickOrTreat } = await import('../scripts/trick-or-treat');
+    if (dialog.open || document.documentElement.dataset.theme !== 'halloween') return;
+    initTrickOrTreat(dialog);
+    dialog.showModal();
+  }
+
+  const close = dialog?.querySelector<HTMLButtonElement>('[data-treat-close]');
+  close?.addEventListener('click', () => dialog?.close());
+  close?.addEventListener('pointerup', (event) => {
+    if (event.pointerType === 'touch') dialog?.close();
+  });
+  document.querySelector('[data-trick-or-treat]')?.addEventListener('click', openGame);
+  window.addEventListener('aditya:open-trick-or-treat', openGame);
+</script>
+
+<style>
+  :global(html:has(#trickOrTreat[open])) { overflow: hidden; }
+
+  .treat-dialog {
+    width: min(36rem, calc(100% - 1rem));
+    max-height: calc(100dvh - 1rem);
+    margin: auto;
+    padding: clamp(.75rem, 4vw, 1.2rem);
+    border: 1px solid var(--border-hi);
+    border-radius: 10px;
+    background: var(--bg-2);
+    color: var(--fg);
+    box-shadow: var(--shadow);
+    overscroll-behavior: contain;
+  }
+
+  .treat-dialog::backdrop { background: #0b0911dc; }
+  .treat-dialog header, .treat-controls, .treat-hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .8rem;
+  }
+
+  .treat-dialog header { justify-content: space-between; }
+  .treat-dialog h2 { color: var(--fg-strong); margin: 0; font-size: clamp(1.35rem, 6vw, 2rem); }
+  .treat-dialog p { margin: .45rem 0; }
+  .treat-dialog .btn { min-height: 44px; min-width: 44px; justify-content: center; cursor: pointer; touch-action: manipulation; }
+  .treat-hud { font: .8rem/1.5 var(--font-mono); margin-block: .65rem .4rem; }
+  .treat-hud strong { color: var(--fg-strong); }
+  .treat-status { min-height: 1.6em; color: var(--fg-strong); }
+  .treat-controls label { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; }
+  .treat-arena {
+    position: relative;
+    height: clamp(155px, 36dvh, 320px);
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    border: 1px solid var(--border-hi);
+    border-radius: var(--radius);
+    background:
+      radial-gradient(circle at 79% 20%, #cb916c 0 7%, transparent 7.4%),
+      linear-gradient(0deg, #301c2b, transparent 75%),
+      var(--bg-inset);
+  }
+
+  .treat-arena :global(.treat-target) {
+    position: absolute;
+    inset: 0 auto auto 0;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 1px solid #e7a75d;
+    border-radius: 50%;
+    background: #422b23;
+    color: var(--fg-strong);
+    font-size: 1.65rem;
+    cursor: crosshair;
+  }
+
+  .treat-arena :global(.treat-target--trick) {
+    border-color: #bca0d5;
+    background: #35273e;
+  }
+</style>

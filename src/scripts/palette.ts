@@ -206,6 +206,7 @@ export function initCommandPalette(): void {
     const addGroup = (title: string, list: SearchItem[]) => {
       const entries: Entry[] = [];
       for (const item of list) {
+        if (item.action === 'play-trick-or-treat' && (!q || document.documentElement.dataset.theme !== 'halloween')) continue;
         const m = q === '' ? { score: 0, indices: new Set<number>() } : fuzzyMatch(q, item.label, item.keywords);
         if (q !== '' && !m) continue;
         entries.push({ item, score: m?.score ?? 0, indices: m?.indices ?? new Set<number>() });
@@ -266,6 +267,8 @@ export function initCommandPalette(): void {
       const idx = themes.findIndex((t) => t.id === current);
       const next = themes[(idx + 1) % themes.length];
       applyTheme(next.id);
+    } else if (name === 'play-trick-or-treat') {
+      window.dispatchEvent(new Event('aditya:open-trick-or-treat'));
     } else if (name === 'play-snake') {
       window.dispatchEvent(new CustomEvent('aditya:open-snake'));
     } else if (name === 'open-terminal') {
@@ -302,7 +305,7 @@ export function initCommandPalette(): void {
     const action = item.dataset.action as SearchItem['action'] | undefined;
     const label = item.textContent?.trim() ?? '';
     if (action) {
-      pushRecent({ label, icon: 'file', action });
+      if (action !== 'play-trick-or-treat') pushRecent({ label, icon: 'file', action });
       runAction(action);
     } else {
       pushRecent({ label, icon: 'file', href: item.getAttribute('href') ?? '/' });
