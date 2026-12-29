@@ -21,9 +21,9 @@
   const dialog = document.querySelector<HTMLDialogElement>('#trickOrTreat');
 
   async function openGame() {
-    if (!dialog || dialog.open || document.documentElement.dataset.theme !== 'halloween') return;
+    if (!dialog || dialog.open) return;
     const { initTrickOrTreat } = await import('../scripts/trick-or-treat');
-    if (dialog.open || document.documentElement.dataset.theme !== 'halloween') return;
+    if (dialog.open) return;
     initTrickOrTreat(dialog);
     dialog.showModal();
   }

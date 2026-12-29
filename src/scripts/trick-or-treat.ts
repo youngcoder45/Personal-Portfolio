@@ -197,9 +197,6 @@ export function initTrickOrTreat(dialog: HTMLDialogElement) {
     status.textContent = 'Ready for a round?';
     start.textContent = 'Start round';
   });
-  new MutationObserver(() => {
-    if (dialog.open && document.documentElement.dataset.theme !== 'halloween') dialog.close();
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   dialog.addEventListener('keydown', (event) => {
     if (event.key === '/' || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k')) {
       event.preventDefault();

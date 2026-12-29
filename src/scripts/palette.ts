@@ -207,7 +207,6 @@ export function initCommandPalette(): void {
       const entries: Entry[] = [];
       for (const item of list) {
         if (item.action === 'toggle-snowfall' && (document.documentElement.dataset.theme !== 'christmas' || matchMedia('(prefers-reduced-motion: reduce)').matches)) continue;
-        if (item.action === 'play-trick-or-treat' && (!q || document.documentElement.dataset.theme !== 'halloween')) continue;
         const m = q === '' ? { score: 0, indices: new Set<number>() } : fuzzyMatch(q, item.label, item.keywords);
         if (q !== '' && !m) continue;
         entries.push({ item, score: m?.score ?? 0, indices: m?.indices ?? new Set<number>() });
@@ -308,7 +307,7 @@ export function initCommandPalette(): void {
     const action = item.dataset.action as SearchItem['action'] | undefined;
     const label = item.textContent?.trim() ?? '';
     if (action) {
-      if (action !== 'play-trick-or-treat') pushRecent({ label, icon: 'file', action });
+      pushRecent({ label, icon: 'file', action });
       runAction(action);
     } else {
       pushRecent({ label, icon: 'file', href: item.getAttribute('href') ?? '/' });
