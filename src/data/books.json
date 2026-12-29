@@ -10,8 +10,17 @@
       "note": null,
       "color": "#e8d8c8",
       "spineColor": "#b7a18f",
-      "cover": "images/books/atomic-habits.jpg",
-      "spine": "images/books/atomic-habits.jpg",
+      "cover": {
+        "src": "/images/books/atomic-habits.jpg",
+        "width": 360,
+        "height": 487,
+        "alt": "Cover of Atomic Habits by James Clear"
+      },
+      "spine": {
+        "src": "/books/atomic-habits-spine.svg",
+        "height": 260,
+        "width": 36
+      },
       "coverSourceUrl": "https://openlibrary.org/covers/atomic-habits",
       "status": "read"
     },
@@ -25,8 +34,17 @@
       "note": "Mental conditioning, self-discipline, and deep subconscious alignment for persistent problem-solving.",
       "color": "#ab955a",
       "spineColor": "#1a1a7a",
-      "cover": "images/books/power-of-subconscious-mind.jpg",
-      "spine": "images/books/power-of-subconscious-mind.jpg",
+      "cover": {
+        "src": "/images/books/power-of-subconscious-mind.jpg",
+        "width": 360,
+        "height": 608,
+        "alt": "Cover of The Power of Your Subconscious Mind by Joseph Murphy"
+      },
+      "spine": {
+        "src": "/books/power-of-subconscious-mind-spine.svg",
+        "height": 260,
+        "width": 36
+      },
       "coverSourceUrl": "https://openlibrary.org/covers/power-of-subconscious-mind",
       "status": "read"
     },
@@ -40,8 +58,17 @@
       "note": "Long-term intent, self-mastery, organized planning, and resilience across setbacks.",
       "color": "#b56a3c",
       "spineColor": "#541416",
-      "cover": "images/books/think-and-grow-rich.jpg",
-      "spine": "images/books/think-and-grow-rich.jpg",
+      "cover": {
+        "src": "/images/books/think-and-grow-rich.jpg",
+        "width": 360,
+        "height": 588,
+        "alt": "Cover of Think and Grow Rich by Napoleon Hill"
+      },
+      "spine": {
+        "src": "/books/think-and-grow-rich-spine.svg",
+        "height": 260,
+        "width": 36
+      },
       "coverSourceUrl": "https://openlibrary.org/covers/think-and-grow-rich",
       "status": "read"
     },
@@ -55,8 +82,17 @@
       "note": "Moral courage, perspective-taking, quiet integrity, and principled defense of justice.",
       "color": "#ad250a",
       "spineColor": "#151110",
-      "cover": "images/books/to-kill-a-mockingbird.jpg",
-      "spine": "images/books/to-kill-a-mockingbird.jpg",
+      "cover": {
+        "src": "/images/books/to-kill-a-mockingbird.jpg",
+        "width": 360,
+        "height": 534,
+        "alt": "Cover of To Kill a Mockingbird by Harper Lee"
+      },
+      "spine": {
+        "src": "/books/to-kill-a-mockingbird-spine.svg",
+        "height": 260,
+        "width": 36
+      },
       "coverSourceUrl": "https://openlibrary.org/covers/to-kill-a-mockingbird",
       "status": "read"
     },
@@ -70,8 +106,17 @@
       "note": "Power dynamics, resource scarcity, surveillance mechanics, and asymmetric strategy.",
       "color": "#c8a86b",
       "spineColor": "#191615",
-      "cover": "images/books/the-hunger-games.jpg",
-      "spine": "images/books/the-hunger-games.jpg",
+      "cover": {
+        "src": "/images/books/the-hunger-games.jpg",
+        "width": 360,
+        "height": 548,
+        "alt": "Cover of The Hunger Games by Suzanne Collins"
+      },
+      "spine": {
+        "src": "/books/the-hunger-games-spine.svg",
+        "height": 260,
+        "width": 36
+      },
       "coverSourceUrl": "https://openlibrary.org/covers/the-hunger-games",
       "status": "read"
     },
@@ -85,8 +130,17 @@
       "note": "Sharp social commentary, interpersonal dynamics, human observation, and cognitive bias.",
       "color": "#d5783f",
       "spineColor": "#9f1312",
-      "cover": "images/books/pride-and-prejudice.jpg",
-      "spine": "images/books/pride-and-prejudice.jpg",
+      "cover": {
+        "src": "/images/books/pride-and-prejudice.jpg",
+        "width": 360,
+        "height": 575,
+        "alt": "Cover of Pride and Prejudice by Jane Austen"
+      },
+      "spine": {
+        "src": "/books/pride-and-prejudice-spine.svg",
+        "height": 260,
+        "width": 36
+      },
       "coverSourceUrl": "https://openlibrary.org/covers/pride-and-prejudice",
       "status": "read"
     }
