@@ -10,6 +10,20 @@ const recentNotes = (await getCollection('notes'))
   .filter((n) => !n.data.draft)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
+
+const timeZone = 'Asia/Kolkata';
+const istHour = (date: Date) =>
+  Number(new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', hourCycle: 'h23' }).format(date)) % 24;
+const greetingFor = (hour: number) =>
+  hour >= 5 && hour < 12 ? 'Good Morning' : hour >= 12 && hour < 17 ? 'Good Afternoon' : 'Good Evening';
+const now = new Date();
+const greeting = greetingFor(istHour(now));
+const istTime = new Intl.DateTimeFormat('en-GB', {
+  timeZone,
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+}).format(now);
 ---
 
 <Layout
@@ -24,6 +38,15 @@ const recentNotes = (await getCollection('notes'))
   </nav>
 
   <h1 class="sr-only">Now · {identity.name}</h1>
+
+  <header class="now-hero">
+    <p class="now-hero-greeting" data-now-greeting data-timezone={timeZone}>{greeting}</p>
+    <span class="now-hero-rule" aria-hidden="true"></span>
+    <p class="now-hero-time">
+      <span class="now-hero-dot" aria-hidden="true"></span>
+      Mumbai · IST · <time data-now-time>{istTime}</time>
+    </p>
+  </header>
 
   <Section index="01" title="now" path="~/var/run/aditya/now.md">
     <div class="win">
@@ -125,3 +148,78 @@ const recentNotes = (await getCollection('notes'))
     </div>
   </Section>
 </Layout>
+
+<script>
+  const greetingEl = document.querySelector<HTMLElement>('[data-now-greeting]');
+  const timeEl = document.querySelector<HTMLElement>('[data-now-time]');
+  if (greetingEl) {
+    const timeZone = greetingEl.dataset.timezone || 'Asia/Kolkata';
+    const hourFmt = new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', hourCycle: 'h23' });
+    const timeFmt = new Intl.DateTimeFormat('en-GB', {
+      timeZone,
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    });
+    const update = () => {
+      const now = new Date();
+      const hour = Number(hourFmt.format(now)) % 24;
+      greetingEl.textContent =
+        hour >= 5 && hour < 12 ? 'Good Morning' : hour >= 12 && hour < 17 ? 'Good Afternoon' : 'Good Evening';
+      if (timeEl) timeEl.textContent = timeFmt.format(now);
+    };
+    update();
+    window.setInterval(update, 30_000);
+  }
+</script>
+
+<style>
+  .now-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: clamp(220px, 36vh, 360px);
+    padding: clamp(1rem, 3vw, 2.5rem) 1rem 0.75rem;
+    text-align: center;
+  }
+  .now-hero-greeting {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: clamp(2.7rem, 8.5vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    color: var(--fg-strong);
+    text-wrap: balance;
+  }
+  .now-hero-rule {
+    display: block;
+    width: 56px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .now-hero-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+  }
+  .now-hero-time time {
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+  }
+  .now-hero-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+</style>
