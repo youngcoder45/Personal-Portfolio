@@ -5,7 +5,7 @@ const root = document.documentElement;
 const metas = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
 
 function current(): string {
-  return (root.dataset.theme as string | undefined) || 'paper';
+  return (root.dataset.theme as string | undefined) || 'christmas';
 }
 
 function syncIcon(t: string) {

@@ -1,6 +1,6 @@
 (function () {
   var ids = document.currentScript.dataset.themes.split(' ');
-  var t = 'paper';
+  var t = 'christmas';
   document.documentElement.classList.add('js');
   try {
     var stored = localStorage.getItem('av-theme');
