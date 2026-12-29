@@ -18,4 +18,5 @@ export const themes: Theme[] = [
   { id: 'forest', name: 'Forest', mode: 'dark', swatch: ['#171d1b', '#e3ece7', '#7a9e80', '#2f3b36'] },
   { id: 'retro', name: 'Retro', mode: 'light', swatch: ['#f0e6d3', '#2d1b0e', '#6b4c2a', '#d4c5a9'] },
   { id: 'coffee', name: 'Coffee', mode: 'dark', swatch: ['#20161f', '#e6d5c3', '#a88d6d', '#3a2c37'] },
+  { id: 'hacker', name: 'Hacker', mode: 'dark', swatch: ['#000500', '#7dffa0', '#00ff41', '#0b4d1c'] },
 ] as const;

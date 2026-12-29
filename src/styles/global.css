@@ -408,6 +408,38 @@
   --glow: 0 0 0 1px var(--border-hi);
 }
 
+/* ---------- tokens : hacker ---------- */
+[data-theme="hacker"] {
+  color-scheme: dark;
+  --bg: #000500;
+  --bg-2: #020d04;
+  --bg-3: #041a08;
+  --bg-inset: #000300;
+  --grid: rgba(0, 255, 65, 0.07);
+  --border: #0b4d1c;
+  --border-hi: #00c832;
+  --fg: #7dffa0;
+  --fg-strong: #c8ffd6;
+  --fg-dim: #3dbf62;
+  --fg-faint: #2d8a48;
+
+  --green: #00ff41;
+  --green-dim: #073a12;
+  --amber: #d7ff5c;
+  --red: #ff3b5c;
+  --blue: #31d7ff;
+  --cyan: #00ffe1;
+  --magenta: #d980ff;
+
+  --accent: #00ff41;
+  --sel: rgba(0, 255, 65, 0.25);
+  --shadow: 0 16px 46px rgba(0, 0, 0, 0.78);
+  --glow: 0 0 0 1px rgba(0, 255, 65, 0.55), 0 0 22px rgba(0, 255, 65, 0.14);
+  --font-heading: var(--font-mono);
+  --font-body: var(--font-mono);
+  --radius: 0px;
+}
+
 .christmas-snow {
   position: fixed;
   inset: 0;
