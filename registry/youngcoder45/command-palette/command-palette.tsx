@@ -65,8 +65,10 @@ type Group = {
 
 const RECENTS_CAP = 5;
 
-function keyOf(item: CommandPaletteItem, index: number): string {
-  return item.id ?? `${item.label}-${index}`;
+function keyOf(item: CommandPaletteItem): string {
+  // Recents persist keys across reloads, so the fallback must not depend on
+  // list position: commands can be reordered without explicit ids.
+  return item.id ?? item.label;
 }
 
 function isTypingTarget(target: EventTarget | null): boolean {
@@ -204,7 +206,7 @@ export function CommandPalette({
 
   const keyedItems = useMemo<KeyedItem[]>(
     () => (items ?? suppliedGroups?.flatMap(({ title, items }) => items.map((item) => ({ ...item, group: title }))) ?? [])
-      .map((item, index) => ({ item, key: keyOf(item, index) })),
+      .map((item) => ({ item, key: keyOf(item) })),
     [items, suppliedGroups],
   );
 
@@ -343,8 +345,12 @@ export function CommandPalette({
     return { groups: outGroups, flat: outFlat };
   }, [keyedItems, maxResults, query, recentsKey, recentKeys]);
 
-  const selectedEntry =
-    selected >= 0 && selected < flat.length ? flat[selected] : null;
+  const selectedEntry = useMemo<Entry | null>(() => {
+    const current =
+      selected >= 0 && selected < flat.length ? flat[selected] : null;
+    if (current && !current.item.disabled) return current;
+    return flat.find((entry) => !entry.item.disabled) ?? null;
+  }, [flat, selected]);
 
   const pushRecent = useCallback(
     (key: string) => {
@@ -388,9 +394,11 @@ export function CommandPalette({
   const moveSelection = (direction: 1 | -1) => {
     const enabled = flat.filter((entry) => !entry.item.disabled);
     if (enabled.length === 0) return;
-    const currentPos = enabled.findIndex(
-      (entry) => entry.flatIndex === selected,
-    );
+    const currentPos = selectedEntry
+      ? enabled.findIndex(
+          (entry) => entry.flatIndex === selectedEntry.flatIndex,
+        )
+      : -1;
     const nextPos =
       direction === 1
         ? (currentPos + 1 + enabled.length) % enabled.length
@@ -512,7 +520,7 @@ export function CommandPalette({
                   const icon = renderIcon?.(entry.item) ?? entry.item.icon;
                   return (
                     <div
-                      key={entry.key}
+                      key={`${entry.flatIndex}-${entry.key}`}
                       id={`yc-cp-${uid}-${entry.flatIndex}`}
                       className={`yc-cp-item${isSelected ? " is-selected" : ""}${
                         entry.item.disabled ? " is-disabled" : ""

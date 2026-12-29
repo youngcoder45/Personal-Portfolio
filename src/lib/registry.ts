@@ -26,7 +26,7 @@ export function componentMarkdown(component: RegistryComponent) {
   return [
     `# ${title}`, summary, `Version ${version} · MIT · React and TypeScript`,
     '## Install', ...installExamples(slug).map(({ manager, command }) => `### ${manager}\n\n\`\`\`sh\n${command}\n\`\`\``),
-    '## Usage', `\`\`tsx\n${usage}\n\`\`\``,
+    '## Usage', `\`\`\`tsx\n${usage}\n\`\`\``,
     '## Props', props.map(({ name, description }) => `- \`${name}\` — ${description}`).join('\n'),
     '## Accessibility', a11y,
     '## Manual install', `${manualInstall(slug)} [Source](${registrySource(slug)}).`,
