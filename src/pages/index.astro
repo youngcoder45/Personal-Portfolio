@@ -1,5 +1,6 @@
 ---
 import Layout from '../components/Layout.astro';
+import ChristmasSnowyard from '../components/ChristmasSnowyard.astro';
 import SectionRail from '../components/SectionRail.astro';
 import MobileSectionIndex from '../components/MobileSectionIndex.astro';
 import ManPage from '../components/home/ManPage.astro';
@@ -37,7 +38,7 @@ const sectionComponents: Record<SectionId, typeof ManPage> = {
     <section class="hero-label">boot /dev/aditya · systems-first</section>
 
     <h1 class="hero-title">
-      Aditya <span class="ac">Verma</span>
+      Aditya <span class="ac christmas-perch">Verma<span class="christmas-hat christmas-hat--hero" aria-hidden="true"></span></span>
     </h1>
     <p class="hero-sub">
       <b>{identity.title}</b> in Mumbai - <b>C</b>, <b>Rust</b> and <b>Python</b> at
@@ -62,6 +63,8 @@ const sectionComponents: Record<SectionId, typeof ManPage> = {
       ))}
     </div>
   </header>
+
+  <ChristmasSnowyard />
 
   <MobileSectionIndex />
 

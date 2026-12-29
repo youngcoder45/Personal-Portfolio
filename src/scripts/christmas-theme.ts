@@ -17,14 +17,14 @@ async function sync() {
     toggle.textContent = paused ? 'Resume snowfall' : 'Pause snowfall';
   }
 
-  if (!selected || paused || reducedMotion.matches || document.hidden) {
+  if (!selected || paused || reducedMotion.matches) {
     stop?.();
     stop = undefined;
     return;
   }
 
   startSnow ??= (await import('./snow')).startSnow;
-  if (theme.dataset.theme === 'christmas' && !paused && !reducedMotion.matches && !document.hidden) {
+  if (theme.dataset.theme === 'christmas' && !paused && !reducedMotion.matches) {
     stop ??= startSnow();
   }
 }
@@ -36,5 +36,4 @@ toggle?.addEventListener('click', () => {
 });
 new MutationObserver(sync).observe(theme, { attributes: true, attributeFilter: ['data-theme'] });
 reducedMotion.addEventListener('change', sync);
-document.addEventListener('visibilitychange', sync);
 void sync();

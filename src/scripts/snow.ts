@@ -1,3 +1,5 @@
+import { setupSnowyard } from './snowyard';
+
 type Flake = { x: number; y: number; size: number; speed: number; drift: number; phase: number };
 
 function newFlake(width: number, height = 0): Flake {
@@ -30,6 +32,8 @@ export function startSnow(): () => void {
   let last = 0;
   let pointerX: number | undefined;
   const footer = document.querySelector('.ubar');
+  const yard = document.querySelector<HTMLElement>('[data-snowyard]');
+  const snowyard = yard ? setupSnowyard(yard) : undefined;
 
   function resize() {
     width = window.innerWidth;
@@ -99,6 +103,7 @@ export function startSnow(): () => void {
     }
     ctx.lineTo(width + cell, floor);
     ctx.fill();
+    snowyard?.draw(dt);
   }
 
   resize();
@@ -109,6 +114,7 @@ export function startSnow(): () => void {
     cancelAnimationFrame(frame);
     window.removeEventListener('resize', resize);
     window.removeEventListener('pointermove', brush);
+    snowyard?.destroy();
     canvas.remove();
   };
 }

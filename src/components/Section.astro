@@ -7,12 +7,14 @@ interface Props {
 }
 
 const { id, index, title, path } = Astro.props as Props;
+const decoration = { projects: 'tree', notes: 'ornament', environment: 'candy', contact: 'gift' } as const;
+const ornament = id ? decoration[id as keyof typeof decoration] : undefined;
 ---
 
 <section class="sec" {id}>
   <header class="sec-head">
     <span class="sec-index">[{index}]</span>
-    <h2 class="sec-title"><span class="underline">~/</span>{title}</h2>
+    <h2 class="sec-title"><span class="underline">~/</span>{title}{ornament && <span class={`christmas-decoration christmas-decoration--${ornament}`} aria-hidden="true"></span>}</h2>
     <span class="sec-path">{path}</span>
   </header>
   <slot />

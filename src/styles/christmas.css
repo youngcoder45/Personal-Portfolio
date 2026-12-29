@@ -1,0 +1,123 @@
+.christmas-hat,
+.christmas-decoration,
+.christmas-snowyard[hidden] { display: none; }
+
+[data-theme="christmas"] .christmas-perch { position: relative; }
+
+[data-theme="christmas"] .christmas-hat {
+  --hat-size: .95rem;
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  bottom: 70%;
+  right: -25%;
+  width: var(--hat-size);
+  height: var(--hat-size);
+  isolation: isolate;
+  transform: rotate(22deg);
+  background: radial-gradient(circle at 80% 30%, #fff7e8 0 16%, transparent 19%);
+}
+
+.christmas-hat::before {
+  content: '';
+  position: absolute;
+  inset: 0 5% 10%;
+  background: linear-gradient(120deg, #fa716d, #a62335);
+  clip-path: polygon(4% 89%, 20% 43%, 41% 8%, 62% 9%, 83% 35%, 60% 35%, 88% 88%);
+}
+
+.christmas-hat::after {
+  content: '';
+  position: absolute;
+  inset: 72% 8% 8%;
+  background: #fff7e8;
+  border-radius: 100% 90% 65% 55%;
+}
+
+[data-theme="christmas"] .christmas-hat--hero {
+  --hat-size: clamp(1.25rem, 3vw, 1.8rem);
+  right: -.1em;
+  bottom: 64%;
+}
+
+[data-theme="christmas"] .christmas-hat--terminal {
+  --hat-size: 1.35rem;
+  right: -5%;
+  bottom: 78%;
+}
+
+[data-theme="christmas"] .christmas-decoration {
+  display: inline-block;
+  position: relative;
+  margin-inline-start: .6em;
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -.1em;
+  pointer-events: none;
+}
+
+.christmas-decoration--tree {
+  background: linear-gradient(135deg, #90d5a4, #327657);
+  clip-path: polygon(50% 0, 73% 31%, 63% 31%, 86% 58%, 72% 58%, 98% 85%, 60% 85%, 60% 100%, 39% 100%, 39% 85%, 2% 85%, 28% 58%, 14% 58%, 37% 31%, 27% 31%);
+}
+
+.christmas-decoration--ornament {
+  border-top: .12em solid #efca83;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 29%, #ffd7be, #d84854 21%, #8d203e 80%);
+  transform: scale(.78) rotate(13deg);
+}
+
+.christmas-decoration--candy {
+  border: .2em solid #f9efe4;
+  border-bottom: 0;
+  border-radius: .48em .48em 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% 57%, 65% 57%, 65% 100%, 0 100%);
+  width: .68em;
+  background: repeating-linear-gradient(35deg, #dd5159 0 2px, #fae8df 2px 4px);
+  background-clip: border-box;
+  border-color: transparent;
+  transform: rotate(-25deg);
+}
+
+.christmas-decoration--gift {
+  height: .85em;
+  border-radius: .12em;
+  background: linear-gradient(90deg, transparent 39%, #eed18b 39% 61%, transparent 61%),
+    linear-gradient(0deg, #a92745 67%, #e45561 67%);
+  box-shadow: inset 0 1px #f8817f;
+}
+
+.christmas-snowyard {
+  margin: 1rem 0 1.6rem;
+  max-width: 37rem;
+  border: 1px solid var(--border-hi);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  overflow: hidden;
+}
+
+.snowyard-heading { padding: .65rem .85rem 0; }
+.snowyard-heading h2 { font-size: 1rem; margin: 0; }
+.snowyard-heading p { color: var(--fg-dim); font-size: .82rem; margin: .15rem 0 .5rem; }
+
+.snowyard-canvas {
+  display: block;
+  width: 100%;
+  height: 160px;
+  background:
+    radial-gradient(ellipse at 15% 120%, #284936 0, transparent 55%),
+    radial-gradient(ellipse at 100% 155%, #4d252d 0, transparent 65%),
+    var(--bg-inset);
+  touch-action: none;
+  cursor: grab;
+}
+
+.snowyard-canvas:active { cursor: grabbing; }
+
+.snowyard-actions { display: flex; flex-wrap: wrap; gap: .35rem; padding: .45rem .6rem; }
+.snowyard-actions .btn { min-height: 44px; cursor: pointer; }
+
+@media print {
+  [data-theme="christmas"] :is(.christmas-hat, .christmas-decoration, .christmas-snowyard) { display: none; }
+}
