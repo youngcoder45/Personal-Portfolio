@@ -143,6 +143,78 @@
       },
       "coverSourceUrl": "https://openlibrary.org/covers/pride-and-prejudice",
       "status": "read"
+    },
+    {
+      "id": "almanack-naval-ravikant",
+      "title": "The Almanack of Naval Ravikant",
+      "author": "Eric Jorgenson",
+      "year": 2020,
+      "category": "Wealth & Happiness",
+      "tag": "philosophy",
+      "note": "Wealth, leverage, long-term thinking, and choosing what to work on.",
+      "color": "#e9e6e0",
+      "spineColor": "#e9e6e0",
+      "cover": {
+        "src": "/images/books/almanack-naval-ravikant.jpg",
+        "width": 324,
+        "height": 500,
+        "alt": "Cover of The Almanack of Naval Ravikant by Eric Jorgenson"
+      },
+      "spine": {
+        "src": "/books/almanack-naval-ravikant-spine.svg",
+        "height": 260,
+        "width": 36
+      },
+      "coverSourceUrl": "https://openlibrary.org/books/OL28206803M",
+      "status": "read"
+    },
+    {
+      "id": "the-alchemist",
+      "title": "The Alchemist",
+      "author": "Paulo Coelho",
+      "year": 1988,
+      "category": "Philosophical Fiction",
+      "tag": "fiction",
+      "note": "Following a personal legend, reading omens, and trusting the journey.",
+      "color": "#d9772b",
+      "spineColor": "#9e2b1b",
+      "cover": {
+        "src": "/images/books/the-alchemist.jpg",
+        "width": 226,
+        "height": 342,
+        "alt": "Cover of The Alchemist by Paulo Coelho"
+      },
+      "spine": {
+        "src": "/books/the-alchemist-spine.svg",
+        "height": 260,
+        "width": 36
+      },
+      "coverSourceUrl": "https://openlibrary.org/books/OL27293942M",
+      "status": "read"
+    },
+    {
+      "id": "llm-from-scratch",
+      "title": "Build a Large Language Model (From Scratch)",
+      "author": "Sebastian Raschka",
+      "year": 2024,
+      "category": "AI & Machine Learning",
+      "tag": "ai",
+      "note": "How a transformer LLM is built from first principles: tokens, attention, training and fine-tuning.",
+      "color": "#e3c63f",
+      "spineColor": "#1c1622",
+      "cover": {
+        "src": "/images/books/llm-from-scratch.jpg",
+        "width": 239,
+        "height": 300,
+        "alt": "Cover of Build a Large Language Model (From Scratch) by Sebastian Raschka"
+      },
+      "spine": {
+        "src": "/books/llm-from-scratch-spine.svg",
+        "height": 260,
+        "width": 36
+      },
+      "coverSourceUrl": "https://openlibrary.org/books/OL51104296M",
+      "status": "read"
     }
   ]
 }
