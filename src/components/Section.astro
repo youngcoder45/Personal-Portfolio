@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { id, index, title, path } = Astro.props as Props;
-const decoration = { projects: 'tree', notes: 'ornament', environment: 'candy', contact: 'gift' } as const;
+const decoration = { about: 'snowflake', toolchain: 'snowflake', projects: 'tree', notes: 'ornament', environment: 'candy', contact: 'gift' } as const;
 const ornament = id ? decoration[id as keyof typeof decoration] : undefined;
 ---
 

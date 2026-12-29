@@ -1,6 +1,65 @@
+.christmas-illustration,
 .christmas-hat,
 .christmas-decoration,
 .christmas-snowyard[hidden] { display: none; }
+
+[data-theme="christmas"] {
+  --christmas-ice: #c5ddd5;
+  --christmas-flake:
+    linear-gradient(90deg, transparent 45%, var(--christmas-ice) 45% 55%, transparent 55%) center / 100% 96%,
+    linear-gradient(30deg, transparent 45%, var(--christmas-ice) 45% 55%, transparent 55%) center / 83% 88%,
+    linear-gradient(150deg, transparent 45%, var(--christmas-ice) 45% 55%, transparent 55%) center / 83% 88%;
+}
+
+[data-theme="christmas"] .topbar::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 5px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #ff8989 0 1px, transparent 2px) 0 0 / 48px 5px,
+    radial-gradient(circle, #8fd9a7 0 1px, transparent 2px) 16px 0 / 48px 5px,
+    radial-gradient(circle, #f4ce90 0 1px, transparent 2px) 32px 0 / 48px 5px;
+}
+
+[data-theme="christmas"] .christmas-illustration {
+  position: relative;
+  display: block;
+  width: min(100%, 15rem);
+  aspect-ratio: 4 / 3;
+  margin: .7rem auto 0;
+  background: url('/images/christmas-vignette.webp') center / contain no-repeat;
+  pointer-events: none;
+}
+
+.christmas-illustration::before,
+.christmas-illustration::after {
+  position: absolute;
+  content: '';
+  width: .85rem;
+  aspect-ratio: 1;
+  background: var(--christmas-flake);
+  background-repeat: no-repeat;
+  opacity: .58;
+}
+
+.christmas-illustration::before { inset: 12% auto auto 8%; transform: rotate(12deg); }
+.christmas-illustration::after { inset: 35% 2% auto auto; transform: rotate(24deg) scale(.65); }
+
+@media (min-width: 850px) {
+  [data-theme="christmas"] .hero {
+    position: relative;
+    padding-inline-end: calc(min(34%, 20rem) + 1.2rem);
+  }
+
+  [data-theme="christmas"] .christmas-illustration {
+    position: absolute;
+    inset: auto 0 0 auto;
+    width: min(34%, 20rem);
+    margin: 0;
+  }
+}
 
 [data-theme="christmas"] .christmas-perch { position: relative; }
 
@@ -54,6 +113,12 @@
   height: 1.05em;
   vertical-align: -.1em;
   pointer-events: none;
+}
+
+.christmas-decoration--snowflake {
+  background: var(--christmas-flake);
+  background-repeat: no-repeat;
+  transform: rotate(15deg) scale(.8);
 }
 
 .christmas-decoration--tree {
@@ -119,5 +184,7 @@
 .snowyard-actions .btn { min-height: 44px; cursor: pointer; }
 
 @media print {
-  [data-theme="christmas"] :is(.christmas-hat, .christmas-decoration, .christmas-snowyard) { display: none; }
+  [data-theme="christmas"] .topbar::after,
+  [data-theme="christmas"] :is(.christmas-hat, .christmas-decoration, .christmas-snowyard, .christmas-illustration) { display: none; }
+  [data-theme="christmas"] .hero { padding-inline-end: 0; }
 }
