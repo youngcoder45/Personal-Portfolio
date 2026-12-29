@@ -1,9 +1,11 @@
-.halloween-treat { display: none; }
+.halloween-display,
+.halloween-spider { display: none; }
 
 [data-theme="halloween"] {
   --halloween-web:
     repeating-radial-gradient(circle at 0 0, transparent 0 9px, #d2c7dd 10px 11px, transparent 12px 14px),
     repeating-conic-gradient(from 0deg at 0 0, #d2c7dd 0deg 1.5deg, transparent 2deg 18deg);
+  --halloween-bat: polygon(0 0, 22% 28%, 39% 33%, 44% 11%, 50% 19%, 56% 11%, 61% 33%, 78% 28%, 100% 0, 96% 78%, 75% 60%, 50% 100%, 25% 60%, 4% 78%);
   --halloween-corner: polygon(0 0, 100% 0, 68% 24%, 49% 49%, 23% 70%, 0 100%);
 }
 
@@ -19,14 +21,22 @@
   pointer-events: none;
 }
 
-[data-theme="halloween"] .halloween-treat {
+[data-theme="halloween"] .halloween-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .6rem;
+  width: min(100%, 33rem);
+  margin-block-start: 1.15rem;
+}
+
+.halloween-treat {
   position: relative;
   isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: clamp(.6rem, 3vw, 1.4rem);
   max-width: 100%;
-  margin-block-start: 1.15rem;
   padding: .45rem clamp(.7rem, 3vw, 1.35rem);
   overflow: hidden;
   border: 1px solid #69442e;
@@ -139,11 +149,142 @@
   margin-inline-start: .45em;
   vertical-align: .02em;
   background: var(--magenta);
-  clip-path: polygon(0 0, 22% 28%, 39% 33%, 44% 11%, 50% 19%, 56% 11%, 61% 33%, 78% 28%, 100% 0, 96% 78%, 75% 60%, 50% 100%, 25% 60%, 4% 78%);
+  clip-path: var(--halloween-bat);
+}
+
+.halloween-panorama {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1 1 11.5rem;
+  min-width: min(11.5rem, 100%);
+  min-height: 4rem;
+  border: 1px solid #654758;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 20% 24%, #e5b99a 0 1px, transparent 1.5px),
+    radial-gradient(circle at 40% 37%, #e5b99a 0 1px, transparent 1.5px),
+    radial-gradient(circle at 90% 21%, #e5b99a 0 1px, transparent 1.5px),
+    linear-gradient(#201525, #503043);
+}
+
+.halloween-panorama::after {
+  content: '';
+  position: absolute;
+  inset: auto -12% -1.4rem;
+  height: 2.35rem;
+  border-radius: 64% 48% 0 0;
+  background: #241722;
+}
+
+.halloween-moon {
+  position: absolute;
+  right: 23%;
+  top: .45rem;
+  width: 2.1rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 34%, #dd9a71 0 9%, transparent 10%),
+    radial-gradient(circle at 67% 60%, #e6ab7a 0 14%, transparent 15%),
+    radial-gradient(circle at 24% 76%, #e6ab7a 0 6%, transparent 7%),
+    #ffc98c;
+  box-shadow: 0 0 .85rem #ffab6b65;
+}
+
+.halloween-bat {
+  position: absolute;
+  z-index: 1;
+  top: 24%;
+  right: 40%;
+  width: 1.25rem;
+  height: .85rem;
+  background: #211422;
+  clip-path: var(--halloween-bat);
+  transform: rotate(-14deg);
+}
+
+.halloween-bat + .halloween-bat {
+  top: 43%;
+  right: 26%;
+  transform: scale(.7) rotate(20deg);
+}
+
+.halloween-grave {
+  position: absolute;
+  z-index: 1;
+  bottom: .35rem;
+  left: 19%;
+  width: .62rem;
+  height: 1rem;
+  border: 1px solid #967788;
+  border-top-left-radius: 65%;
+  border-top-right-radius: 65%;
+  background:
+    linear-gradient(#a48592, #a48592) center 38% / .29rem 1px no-repeat,
+    linear-gradient(#a48592, #a48592) center 40% / 1px .42rem no-repeat,
+    #44303f;
+  transform: rotate(-12deg);
+}
+
+.halloween-grave + .halloween-grave { left: 28%; transform: scale(.8) rotate(8deg); }
+.halloween-grave:last-child { left: 75%; transform: scale(.72) rotate(-6deg); }
+
+[data-theme="halloween"] .halloween-spider {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  width: 1.4rem;
+  height: .94rem;
+  inset: calc(100% + 1.2rem) max(.45rem, calc((100vw - var(--maxw)) / 4)) auto auto;
+  background:
+    radial-gradient(circle at 46% 46%, #e1ad89 0 3%, transparent 4%),
+    radial-gradient(circle at 54% 46%, #e1ad89 0 3%, transparent 4%),
+    radial-gradient(ellipse at center, #53394d 0 34%, transparent 36%);
+}
+
+.halloween-spider::before {
+  content: '';
+  position: absolute;
+  inset: -1.2rem 50% 60%;
+  width: 1px;
+  background: #947986;
+}
+
+.halloween-spider::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #946c87;
+  clip-path: polygon(0 0, 23% 5%, 46% 44%, 54% 44%, 77% 5%, 100% 0, 78% 18%, 64% 48%, 80% 32%, 100% 35%, 80% 45%, 68% 53%, 82% 61%, 99% 75%, 80% 70%, 62% 62%, 76% 78%, 87% 100%, 71% 86%, 56% 69%, 44% 69%, 29% 86%, 13% 100%, 24% 78%, 38% 62%, 20% 70%, 1% 75%, 18% 61%, 32% 53%, 20% 45%, 0 35%, 20% 32%, 36% 48%, 22% 18%);
+}
+
+.halloween-pumpkin--terminal { display: none; }
+[data-theme="halloween"] .halloween-pumpkin--terminal {
+  display: grid;
+  position: absolute;
+  inset: auto 0 78% auto;
+  transform-origin: bottom right;
+  transform: scale(.65) rotate(12deg);
+  pointer-events: none;
+}
+
+[data-theme="halloween"] :is(#toolchain, #environment) .sec-title::after {
+  content: '';
+  display: inline-block;
+  width: .76em;
+  height: .82em;
+  margin-inline-start: .48em;
+  border-radius: 45% 45% 20% 20%;
+  background: linear-gradient(#fff0ca 32%, #f2822f 32% 67%, #f1c257 67%);
+  clip-path: polygon(47% 0, 61% 5%, 100% 95%, 0 95%, 39% 5%);
+  transform: rotate(12deg);
 }
 
 @media print {
-  [data-theme="halloween"] .halloween-treat,
+  [data-theme="halloween"] .halloween-display,
+  [data-theme="halloween"] .halloween-spider,
+  [data-theme="halloween"] .halloween-pumpkin--terminal,
   [data-theme="halloween"] .topbar::before,
   [data-theme="halloween"] .sec-title::after { display: none; }
 }
