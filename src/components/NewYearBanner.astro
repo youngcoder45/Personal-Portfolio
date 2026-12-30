@@ -9,7 +9,7 @@
     <span>New Year in</span>
     <b data-newyear-countdown>—</b>
   </span>
-  <span class="newyear-banner-hint">click anywhere for fireworks</span>
+  {Astro.url.pathname === '/' && <span class="newyear-banner-hint">click anywhere for fireworks</span>}
 </div>
 
 <script>

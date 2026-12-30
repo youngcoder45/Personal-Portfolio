@@ -209,7 +209,11 @@ export function initCommandPalette(): void {
       const entries: Entry[] = [];
       for (const item of list) {
         if (item.action === 'toggle-snowfall' && (document.documentElement.dataset.theme !== 'christmas' || matchMedia('(prefers-reduced-motion: reduce)').matches)) continue;
-        if (item.action === 'launch-fireworks' && (document.documentElement.dataset.theme !== 'newyear' || matchMedia('(prefers-reduced-motion: reduce)').matches)) continue;
+        if (item.action === 'launch-fireworks' && (
+          window.location.pathname !== '/' ||
+          document.documentElement.dataset.theme !== 'newyear' ||
+          matchMedia('(prefers-reduced-motion: reduce)').matches
+        )) continue;
         const m = q === '' ? { score: 0, indices: new Set<number>() } : fuzzyMatch(q, item.label, item.keywords);
         if (q !== '' && !m) continue;
         entries.push({ item, score: m?.score ?? 0, indices: m?.indices ?? new Set<number>() });

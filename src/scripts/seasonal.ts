@@ -25,7 +25,7 @@ const loaders: Record<SeasonalTheme, () => Promise<unknown>> = {
   halloween: () => loadCss(cssUrls.halloween),
   newyear: async () => {
     await loadCss(cssUrls.newyear);
-    await import('./newyear-theme');
+    if (window.location.pathname === '/') await import('./newyear-theme');
   },
   hacker: async () => {
     await loadCss(cssUrls.hacker);

@@ -1,7 +1,7 @@
 # Graph Report - Portfolio  (2026-12-30)
 
 ## Corpus Check
-- 177 files · ~107,434 words
+- 177 files · ~107,449 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .woff2 3, .example 1, (none) 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5a5e9be4`
+- Built from commit: `2b9613e0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -129,12 +129,12 @@
   src/pages/components/[slug].md.ts → src/lib/registry.ts
 - `run()` --calls--> `runLinux()`  [EXTRACTED]
   src/scripts/shell.ts → src/scripts/linux.ts
+- `initCommandPalette()` --calls--> `apply()`  [EXTRACTED]
+  src/scripts/palette.ts → src/scripts/theme.ts
 - `helpCmd()` --calls--> `linuxHelp()`  [EXTRACTED]
   src/scripts/shell.ts → src/scripts/linux.ts
 - `startSnow()` --calls--> `setupSnowyard()`  [EXTRACTED]
   src/scripts/snow.ts → src/scripts/snowyard.ts
-- `initCommandPalette()` --calls--> `apply()`  [EXTRACTED]
-  src/scripts/palette.ts → src/scripts/theme.ts
 
 ## Import Cycles
 - None detected.
@@ -409,7 +409,7 @@ Nodes (3): cacheFile(), readCache(), writeCache()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `scripts` connect `scripts` to `package.json`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `setupSnowyard()` (e.g. with `draw()` and `grab()`) actually correct?**
   _`setupSnowyard()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `astro/tsconfigs/strict` to the rest of the system?**
