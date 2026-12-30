@@ -5,7 +5,7 @@ import GitHubActivity from '../components/GitHubActivity.astro';
 import NowPlaying from '../components/NowPlaying.astro';
 import { identity } from '../lib/profile';
 import { loadGitHubData } from '../lib/github';
-import { nowData, learningLog, recentlyShipped } from '../data/extra';
+import { nowData, learningLog } from '../data/extra';
 import { books } from '../data/books';
 import { getCollection } from 'astro:content';
 
@@ -15,14 +15,6 @@ const recentNotes = (await getCollection('notes'))
   .slice(0, 3);
 const gh = await loadGitHubData();
 const curatedStars = (await getCollection('projects')).reduce((sum, p) => sum + p.data.stars, 0);
-const dayFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-const shipDate = (date: string) => {
-  try {
-    return dayFmt.format(new Date(`${date}T00:00:00Z`));
-  } catch {
-    return date;
-  }
-};
 
 const timeZone = 'Asia/Kolkata';
 const istHour = (date: Date) =>
@@ -157,21 +149,24 @@ const istTime = new Intl.DateTimeFormat('en-GB', {
         <span class="dot r" aria-hidden="true"></span>
         <span class="dot a" aria-hidden="true"></span>
         <span class="dot g" aria-hidden="true"></span>
-        <span class="title">changelog · latest updates</span>
-        <span class="meta">real site commits</span>
+        <span class="title">public GitHub activity</span>
+        <span class="meta">default-branch commits &amp; pull requests</span>
       </div>
       <div class="win-body">
-        <ol class="ship-list">
-          {recentlyShipped.map((item) => (
-            <li class="ship-item">
-              <time datetime={item.date}>{shipDate(item.date)}</time>
-              <div class="ship-body">
-                <h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
-                {item.detail && <p>{item.detail}</p>}
-              </div>
-            </li>
-          ))}
-        </ol>
+        <ol class="ship-list" id="shipped-list" aria-label="Recent public commits and pull requests"></ol>
+        <template id="shipped-item">
+          <li class="ship-item">
+            <time></time>
+            <div class="ship-body">
+              <h3><a></a></h3>
+              <p></p>
+            </div>
+          </li>
+        </template>
+        <p class="dim-line">
+          <span id="shipped-status" role="status"></span>
+          <a href={identity.github}>View GitHub profile ↗</a>
+        </p>
       </div>
     </div>
   </Section>
@@ -257,6 +252,40 @@ const istTime = new Intl.DateTimeFormat('en-GB', {
     };
     update();
     window.setInterval(update, 30_000);
+  }
+
+  const shippedList = document.getElementById('shipped-list');
+  const shippedItem = document.querySelector<HTMLTemplateElement>('#shipped-item');
+  const shippedStatus = document.getElementById('shipped-status');
+
+  if (shippedList && shippedItem && shippedStatus) {
+    shippedStatus.textContent = 'Loading GitHub activity… ';
+    fetch('/.netlify/functions/recently-shipped', { signal: AbortSignal.timeout(7000) })
+      .then(response => {
+        if (!response.ok) throw new Error('GitHub activity unavailable');
+        return response.json();
+      })
+      .then(({ items, partial }) => {
+        const dateFormat = new Intl.DateTimeFormat('en-GB', {
+          day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata',
+        });
+        const rows = items.map((item: { href: string; title: string; date: string; kind: string; repo: string }) => {
+          const row = shippedItem.content.cloneNode(true) as DocumentFragment;
+          const date = row.querySelector('time')!;
+          const link = row.querySelector('a')!;
+          date.dateTime = item.date;
+          date.textContent = dateFormat.format(new Date(item.date));
+          link.href = item.href;
+          link.textContent = item.title;
+          row.querySelector('p')!.textContent = `${item.kind} · ${item.repo}`;
+          return row;
+        });
+        shippedList.replaceChildren(...rows);
+        shippedStatus.textContent = partial
+          ? 'Some GitHub activity could not be loaded. '
+          : rows.length ? '' : 'No recent public activity found. ';
+      })
+      .catch(() => { shippedStatus.textContent = 'GitHub activity is temporarily unavailable. '; });
   }
 </script>
 
@@ -381,7 +410,7 @@ const istTime = new Intl.DateTimeFormat('en-GB', {
   }
   .ship-item {
     display: grid;
-    grid-template-columns: 6.5rem 1fr;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
     gap: 0.9rem;
     padding: 0.65rem 0;
     border-bottom: 1px dashed var(--border);
@@ -406,6 +435,7 @@ const istTime = new Intl.DateTimeFormat('en-GB', {
   .ship-body h3 a {
     color: var(--fg-strong);
   }
+  .ship-body { overflow-wrap: anywhere; }
   .ship-body h3 a:hover {
     color: var(--accent);
   }

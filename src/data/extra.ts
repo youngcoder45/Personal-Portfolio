@@ -88,57 +88,6 @@ export const learningLog: LearningTopic[] = [
   },
 ];
 
-export type ShippedItem = {
-  date: string;
-  title: string;
-  detail?: string;
-  href?: string;
-};
-
-/** Dated updates from this site's real commit history. */
-export const recentlyShipped: ShippedItem[] = [
-  {
-    date: '2026-12-30',
-    title: 'Added the /now/ greeting hero',
-    detail: 'Large IST-aware greeting, accent rule and live clock at the top of this page.',
-  },
-  {
-    date: '2026-12-30',
-    title: 'Published 4 new registry components',
-    detail: 'Bookshelf, Copy Command, Theme Switcher and Section Rail join the @youngcoder45 registry.',
-    href: '/components/',
-  },
-  {
-    date: '2026-12-30',
-    title: 'Bookshelf added to the homepage',
-    detail: '13-book shelf now sits below the environment section and opens covers in place.',
-    href: '/#reading',
-  },
-  {
-    date: '2026-12-30',
-    title: 'Added MongoDB, NASA and Anthropic certificates',
-    detail: 'Code Agents with MongoDB, NASA Open Science 101 and Anthropic MCP now sit with the Linux Foundation certificate.',
-    href: '/about/#certifications',
-  },
-  {
-    date: '2026-12-29',
-    title: 'Night theme palette refreshed',
-    detail: 'Deeper midnight blues, softer mint accent and stronger text contrast across the site.',
-  },
-  {
-    date: '2026-12-29',
-    title: 'Expanded all 4 field notes',
-    detail: 'Each note grew past 2,000 words with deeper sections, clearer examples and corrected ESP32 APIs.',
-    href: '/notes/',
-  },
-  {
-    date: '2026-12-29',
-    title: 'Added Linux Foundation LFD102 certificate',
-    detail: 'Open Source Software Development (LFD102) added to the certifications list on the about page.',
-    href: '/about/#certifications',
-  },
-];
-
 export type UsesCategory = {
   id: string;
   title: string;
