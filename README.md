@@ -13,7 +13,7 @@ Terminal-flavoured personal website and digital garden for **Aditya Verma** (`yo
 - **Interactive Shell (`aditya-shell`):** Floating terminal dock supporting `help`, `whoami`, `neofetch`, `env`, `now`, `uses`, `hireme`, `pings`, `guestbook`, `status`, `snake`, `open <page>`, and POSIX-style commands.
 - **Command Palette (`Cmd+K` / `Ctrl+K`):** Fuzzy search across all pages, projects, field notes, social links, theme cycling, and easter eggs.
 - **Pages & Content:**
-  - `/` - Hero, `man aditya`, interactive toolchain, featured projects, recent notes, `/proc/aditya/environ`, GitHub activity, and contact directory
+  - `/` - Hero, `man aditya`, interactive toolchain, featured projects, installable components and `~/bin` shortcuts, recent notes, GitHub activity, and contact directory
   - `/about/` - Long-form `man(1)` datasheet, education, experience, and bookshelf
   - `/now/` - Living snapshot of current builds, explorations, and reading
   - `/uses/` - OS (`Arch Linux`, `Void / EclipseLinux`), `niri` Wayland setup, editors, and hardware (`ESP32`, `Arduino`, `Raspberry Pi`)

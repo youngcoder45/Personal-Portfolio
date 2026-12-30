@@ -221,7 +221,7 @@ const PAGE_ROUTES: Record<string, string> = {
   resume: '/resume/',
   cv: '/resume/',
   toolchain: '/#toolchain',
-  environment: '/#environment',
+  environment: '/uses/',
   activity: '/#github',
   contact: '/#contact',
 };

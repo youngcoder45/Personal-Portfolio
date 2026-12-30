@@ -187,7 +187,7 @@
   pointer-events: none;
 }
 
-[data-theme="halloween"] :is(#toolchain, #environment) .sec-title::after {
+[data-theme="halloween"] #toolchain .sec-title::after {
   content: '';
   display: inline-block;
   width: .76em;

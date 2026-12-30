@@ -1,5 +1,7 @@
 ---
 import Section from '../Section.astro';
+import Demo from '../Demo.astro';
+import { components } from '../../data/components.json';
 import { installExamples, registry } from '../../lib/registry';
 import type { PortfolioSection } from '../../data/sections';
 
@@ -21,12 +23,30 @@ const { section } = Astro.props as { section: PortfolioSection };
     })}
   </ul>
   <a class="btn" href="/components/">Browse components →</a>
+  <div class="tools">
+    <span>~/bin</span>
+    {components.filter(c => ['terminal', 'command-palette', 'theme-picker'].includes(c.id)).map(c => (
+      <Demo {...c}>{c.title}</Demo>
+    ))}
+  </div>
 </Section>
 
 <style>
   .component-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: .75rem; }
   .component-cards h3, .component-cards p { margin: 0 0 .55rem; }
   .component-cards code { display: block; overflow-wrap: anywhere; margin-block: .5rem; font-size: .78rem; }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .7rem;
+    margin-top: 1rem;
+    font: .85rem var(--font-mono);
+  }
+  .tools span { color: var(--fg-dim); }
+  @media (max-width: 520px) {
+    .tools { display: grid; }
+  }
 </style>
 <script>
   import '../../scripts/copy';
