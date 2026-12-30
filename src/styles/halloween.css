@@ -177,7 +177,6 @@
   clip-path: polygon(0 0, 23% 5%, 46% 44%, 54% 44%, 77% 5%, 100% 0, 78% 18%, 64% 48%, 80% 32%, 100% 35%, 80% 45%, 68% 53%, 82% 61%, 99% 75%, 80% 70%, 62% 62%, 76% 78%, 87% 100%, 71% 86%, 56% 69%, 44% 69%, 29% 86%, 13% 100%, 24% 78%, 38% 62%, 20% 70%, 1% 75%, 18% 61%, 32% 53%, 20% 45%, 0 35%, 20% 32%, 36% 48%, 22% 18%);
 }
 
-.halloween-pumpkin--terminal { display: none; }
 [data-theme="halloween"] .halloween-pumpkin--terminal {
   display: grid;
   position: absolute;

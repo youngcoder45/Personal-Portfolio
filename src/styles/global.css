@@ -977,14 +977,14 @@ section {
   right: 1.1rem;
   bottom: 3rem;
   z-index: 60;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   display: grid;
   place-items: center;
   border: 1px solid var(--border-hi);
-  border-radius: 13px;
-  background: color-mix(in srgb, var(--bg-2) 86%, transparent);
-  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  background: var(--bg-2);
   color: var(--accent);
   cursor: pointer;
   box-shadow: var(--shadow);
@@ -4018,8 +4018,6 @@ h1, h2, h3, h4, h5, h6,
   .term-toggle {
     right: 0.75rem;
     bottom: calc(3.3rem + env(safe-area-inset-bottom));
-    width: 46px;
-    height: 46px;
   }
   .term-panel {
     left: 0.55rem;
@@ -4163,6 +4161,7 @@ h1, h2, h3, h4, h5, h6,
 .christmas-hat,
 .christmas-decoration,
 .christmas-snowyard[hidden],
+.halloween-pumpkin--terminal,
 .halloween-treat,
 .halloween-spider,
 .newyear-banner,

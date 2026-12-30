@@ -1,7 +1,7 @@
 # Graph Report - Portfolio  (2026-12-30)
 
 ## Corpus Check
-- 177 files · ~108,069 words
+- 177 files · ~108,057 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .woff2 3, .example 1, (none) 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8acef1f6`
+- Built from commit: `aee9a678`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -118,14 +118,14 @@
 10. `loadGitHubData()` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `run()` --calls--> `runLinux()`  [EXTRACTED]
-  src/scripts/shell.ts → src/scripts/linux.ts
 - `GET()` --calls--> `componentMarkdown()`  [EXTRACTED]
   src/pages/components/[slug].md.ts → src/lib/registry.ts
-- `helpCmd()` --calls--> `linuxHelp()`  [EXTRACTED]
+- `run()` --calls--> `runLinux()`  [EXTRACTED]
   src/scripts/shell.ts → src/scripts/linux.ts
 - `initCommandPalette()` --calls--> `apply()`  [EXTRACTED]
   src/scripts/palette.ts → src/scripts/theme.ts
+- `helpCmd()` --calls--> `linuxHelp()`  [EXTRACTED]
+  src/scripts/shell.ts → src/scripts/linux.ts
 - `startSnow()` --calls--> `setupSnowyard()`  [EXTRACTED]
   src/scripts/snow.ts → src/scripts/snowyard.ts
 
@@ -385,6 +385,8 @@ Nodes (7): { project, showBlurb = true, liveStars, starsAsOf }, Props, stars, st
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
+- **Why does `identity` connect `profile.ts` to `components/Bookmarks.astro`, `github.ts`, `palette.ts`, `shell.ts`, `pages/index.astro`, `ref_astro_content`, `now.astro`, `Layout.astro`, `Term.astro`, `projects/[slug].astro`, `ProjectExplorer.astro`?**
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `setupSnowyard()` (e.g. with `draw()` and `grab()`) actually correct?**
   _`setupSnowyard()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `astro/tsconfigs/strict` to the rest of the system?**
@@ -397,5 +399,3 @@ _Questions this graph is uniquely positioned to answer:_
   _Cohesion score 0.12804878048780488 - nodes in this community are weakly interconnected._
 - **Should `shell.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.07777777777777778 - nodes in this community are weakly interconnected._
-- **Should `pages/index.astro` be split into smaller, more focused modules?**
-  _Cohesion score 0.05297532656023222 - nodes in this community are weakly interconnected._
