@@ -7,7 +7,7 @@ const { section } = Astro.props as { section: PortfolioSection };
 ---
 <Section id={section.id} index={section.index} title={section.title} path={section.path}>
   <ul class="component-cards">
-    {registry.map(({ slug, title, summary }) => {
+    {registry.slice(0, 4).map(({ slug, title, summary }) => {
       const [{ command }] = installExamples(slug);
       return (
         <li class="win win-body" data-copy-group>
