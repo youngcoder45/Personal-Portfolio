@@ -4,17 +4,19 @@ import Section from '../components/Section.astro';
 import { identity } from '../lib/profile';
 import data from '../data/sponsors.json';
 
-const tier = data.tier;
-const hasQr = Boolean(data.upiQr);
-const qrSrc = data.upiQr ? (data.upiQr.startsWith('/') ? data.upiQr : `/${data.upiQr}`) : '';
-const amount = `${tier.currency === 'INR' ? '₹' : tier.currency + ' '}${tier.price}`;
-const sponsors = data.sponsors as { name: string; url?: string }[];
+const { tier, upiId, upiQr } = data;
+const amount = `₹${tier.price}`;
+const upiLink = upiId ? `upi://pay?${new URLSearchParams({
+  pa: upiId, pn: identity.name, am: tier.price.toFixed(2), cu: tier.currency,
+})}` : '';
+const email = `mailto:${identity.email}?subject=Open-source%20sponsorship`;
+const sponsors: { name: string; url?: string }[] = data.sponsors;
 ---
 
 <Layout
   path="/sponsor/"
   title="Sponsor Aditya Verma | Support Open-Source Work"
-  description="Support Aditya Verma's open-source work on Linux, Rust, embedded hardware and free software. One tier: 100 rupees per month via UPI."
+  description={`Support Aditya Verma's open-source work with a ${amount} one-time UPI payment.`}
 >
   <nav class="crumb" aria-label="breadcrumb">
     <a href="/">~</a>
@@ -22,222 +24,173 @@ const sponsors = data.sponsors as { name: string; url?: string }[];
     <span class="cw">sponsor</span>
   </nav>
 
-  <h1 class="sr-only">Sponsor · {identity.name}</h1>
+  <header class="win sponsor-hero">
+    <div class="win-bar">
+      <span class="dot r" aria-hidden="true"></span>
+      <span class="dot a" aria-hidden="true"></span>
+      <span class="dot g" aria-hidden="true"></span>
+      <span class="title">~/sponsor</span>
+    </div>
+    <div class="win-body sponsor-intro">
+      <div>
+        <h1>Support my open-source work.</h1>
+        <p>Help me keep building Linux tools, maintaining AUR packages, and writing about what I learn along the way.</p>
+        <p>Your name and an optional link can appear on the homepage and this page.</p>
+      </div>
+      <div class="sponsor-offer">
+        <p class="sponsor-price"><strong>{amount}</strong> <span>{tier.period}</span></p>
+        <a class="btn primary" href="#payment">Become a supporter <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </header>
 
-  <Section index="01" title="be a sponsor" path="~/.local/share/aditya/sponsor">
-    <div class="win">
-      <div class="win-bar">
-        <span class="dot r" aria-hidden="true"></span>
-        <span class="dot a" aria-hidden="true"></span>
-        <span class="dot g" aria-hidden="true"></span>
-        <span class="title">support foss work</span>
-        <span class="meta">via UPI · {tier.currency}</span>
-      </div>
-      <div class="win-body">
-        <p class="lead-line">{data.note}</p>
-        <p class="dim-line">
-          Your support pays for build time on niri-utils, AUR packages, embedded experiments and free
-          tools for the community. No subscription lock-in. Cancel whenever you like.
-        </p>
-      </div>
+  <Section index="01" title="supporters" path="~/var/log/sponsors.list">
+    <div class="win win-body">
+      {sponsors.length ? (
+        <ul class="sponsor-list" aria-label="Current supporters">
+          {sponsors.map(({ name, url }) => (
+            <li>{url ? <a href={url}>{name}</a> : name}</li>
+          ))}
+        </ul>
+      ) : <p class="empty-list">Be the first name on the supporter list.</p>}
     </div>
   </Section>
 
-  <Section index="02" title="sponsor tier" path="~/etc/aditya/sponsor.conf">
-    <div class="sponsor-grid">
-      <article class="win sponsor-card">
-        <div class="win-bar">
-          <span class="dot r" aria-hidden="true"></span>
-          <span class="dot a" aria-hidden="true"></span>
-          <span class="dot g" aria-hidden="true"></span>
-          <span class="title">{tier.name}</span>
-          <span class="meta">basic tier</span>
-        </div>
-        <div class="win-body">
-          <p class="sponsor-price">
-            <b>{amount}</b><span>/ {tier.period}</span>
-          </p>
-          <ul class="sponsor-perks">
-            <li><span class="nl" aria-hidden="true">❯</span> Name on the sponsor list</li>
-            <li><span class="nl" aria-hidden="true">❯</span> Priority replies on issues and pull requests</li>
-            <li><span class="nl" aria-hidden="true">❯</span> Vote on the next tool or experiment</li>
-            <li><span class="nl" aria-hidden="true">❯</span> Good karma for open-source work</li>
-          </ul>
-          <p class="dim-line" style="margin-bottom:0">
-            Monthly, manual UPI transfer. Send the payment and a note so I can add you to the list.
-          </p>
-        </div>
-      </article>
+  <Section index="02" title="what you support" path="~/dev">
+    <dl class="sponsor-reasons">
+      <div>
+        <dt>Open-source maintenance</dt>
+        <dd>Fixes, releases, and documentation for projects like <a href="/projects/niri-utils/">niri-utils</a> and my AUR packages.</dd>
+      </div>
+      <div>
+        <dt>Site upkeep</dt>
+        <dd>Domain costs and time spent publishing field notes and maintaining the component registry.</dd>
+      </div>
+      <div>
+        <dt>New experiments</dt>
+        <dd>Time to prototype Wayland tools, test ESP32 ideas, and share the results.</dd>
+      </div>
+    </dl>
+  </Section>
 
-      <article class="win sponsor-card">
+  <Section id="payment" index="03" title="how it works" path="~/sponsor/upi">
+    <div class="sponsor-checkout">
+      <ol class="win win-body sponsor-steps">
+        <li><div><strong>Send {amount} via UPI</strong><p>Make a {tier.period} payment using the QR or your UPI app.</p></div></li>
+        <li><div><strong>Send me the name you want listed</strong><p><a href={email}>Email me</a> your UPI transaction reference and an optional link to your site or profile.</p></div></li>
+        <li><div><strong>Join the supporter list</strong><p>I’ll add your name to the homepage and this page after I confirm the payment.</p></div></li>
+      </ol>
+
+      <div class="win sponsor-payment">
         <div class="win-bar">
           <span class="dot r" aria-hidden="true"></span>
           <span class="dot a" aria-hidden="true"></span>
           <span class="dot g" aria-hidden="true"></span>
           <span class="title">pay via UPI</span>
-          <span class="meta">{hasQr ? 'scan to pay' : 'qr pending'}</span>
         </div>
-        <div class="win-body sponsor-pay">
-          {hasQr ? (
+        <div class="win-body">
+          {upiQr && (
             <>
-              <img
-                class="sponsor-qr"
-                src={qrSrc}
-                alt={data.upiId ? `UPI QR code for ${data.upiId}` : 'UPI QR code for sponsoring Aditya Verma'}
-                width="220"
-                height="220"
-                loading="lazy"
-              />
-              {data.upiId && (
-                <p class="sponsor-upi"><span class="dim">UPI ID:</span> <code>{data.upiId}</code></p>
-              )}
-              <p class="dim-line">Scan with any UPI app. Set the amount to {amount}.</p>
-            </>
-          ) : (
-            <>
-              <div class="sponsor-qr-placeholder" aria-hidden="true">
-                <span>UPI</span>
-                <span>QR</span>
-              </div>
-              <p class="sponsor-upi"><span class="dim">UPI ID:</span> <code>not set yet</code></p>
-              <p class="dim-line">
-                The QR code slot is ready. The UPI ID and QR image are still missing. Email me at{' '}
-                <a href={`mailto:${identity.email}?subject=Sponsor`}>{identity.email}</a> to sponsor
-                right now, or add the UPI ID and QR to <code>src/data/sponsors.json</code>.
-              </p>
+              <img class="sponsor-qr" src={upiQr} alt="Scan to pay Aditya Verma via UPI" width="371" height="374" loading="lazy" />
+              <p>Scan the QR and enter {amount}.</p>
             </>
           )}
+          {upiLink && (
+            <>
+              <a class="btn" href={upiLink}>Pay {amount} in a UPI app <span aria-hidden="true">↗</span></a>
+              <p>UPI ID <code>{upiId}</code></p>
+            </>
+          )}
+          {!upiQr && !upiLink && <p><a href={email}>Email me for payment details.</a></p>}
         </div>
-      </article>
+      </div>
     </div>
   </Section>
-
-  {
-    sponsors.length > 0 && (
-      <Section index="03" title="sponsors" path="~/var/log/sponsors.list">
-        <div class="win">
-          <div class="win-bar">
-            <span class="dot r" aria-hidden="true"></span>
-            <span class="dot a" aria-hidden="true"></span>
-            <span class="dot g" aria-hidden="true"></span>
-            <span class="title">thank you</span>
-            <span class="meta">{sponsors.length} supporters</span>
-          </div>
-          <div class="win-body">
-            <ul class="sponsor-list">
-              {sponsors.map((s) => (
-                <li>
-                  {s.url ? (
-                    <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>
-                  ) : (
-                    s.name
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Section>
-    )
-  }
 </Layout>
 
 <style>
-  .sponsor-grid {
+  .sponsor-hero { margin: 0 0 clamp(2rem, 5vw, 4rem); }
+
+  .sponsor-intro {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-  }
-  @media (max-width: 760px) {
-    .sponsor-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-  .sponsor-price {
-    margin: 0 0 0.75rem;
-    font-family: var(--font-heading);
-    color: var(--fg-strong);
-    font-size: 1rem;
-  }
-  .sponsor-price b {
-    font-size: 1.8rem;
-    color: var(--accent);
-  }
-  .sponsor-price span {
-    color: var(--fg-dim);
-    font-family: var(--font-body);
-    font-size: 0.8rem;
-    margin-left: 0.25rem;
-  }
-  .sponsor-perks {
-    list-style: none;
-    margin: 0 0 0.9rem;
-    padding: 0;
-    display: grid;
-    gap: 0.4rem;
-    font-size: 0.84rem;
-  }
-  .sponsor-perks .nl {
-    color: var(--accent);
-    margin-right: 0.35rem;
-  }
-  .sponsor-pay {
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    text-align: center;
-    gap: 0.6rem;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    padding: clamp(1.25rem, 5vw, 3.5rem);
+    background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--accent) 10%, transparent), transparent 65%);
   }
-  .sponsor-qr {
-    width: 220px;
-    height: 220px;
-    max-width: 100%;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: transparent;
-    padding: 0;
-    display: block;
+
+  .sponsor-intro h1 {
+    margin: 0 0 1rem;
+    max-width: 18ch;
+    color: var(--fg-strong);
+    font: 800 clamp(2rem, 5vw, 4.3rem)/1.08 var(--font-heading);
+    text-wrap: balance;
   }
-  .sponsor-qr-placeholder {
-    display: grid;
-    place-items: center;
-    width: 180px;
-    height: 180px;
-    border: 1px dashed var(--border-hi);
-    border-radius: var(--radius);
-    background:
-      repeating-conic-gradient(var(--bg-3) 0% 25%, var(--bg-2) 0% 50%) 50% / 18px 18px;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.16em;
-    color: var(--fg-dim);
-    line-height: 1.4;
+
+  .sponsor-intro p,
+  .sponsor-reasons dd,
+  .sponsor-steps p,
+  .sponsor-payment p,
+  .empty-list { color: var(--fg-dim); }
+
+  .sponsor-intro p { max-width: 51ch; margin: 0.6rem 0 0; }
+
+  .sponsor-offer {
+    padding: 0 0 0 clamp(1rem, 3vw, 2rem);
+    border-inline-start: 1px dashed var(--border-hi);
   }
-  .sponsor-upi {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--fg);
-  }
-  .sponsor-upi .dim {
-    color: var(--fg-faint);
-  }
-  .sponsor-upi code {
-    color: var(--accent);
-  }
-  .sponsor-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+
+  .sponsor-offer .sponsor-price {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin: 0 0 0.7rem;
+    font: 0.8rem var(--font-mono);
   }
-  .sponsor-list li {
+
+  .sponsor-price strong { color: var(--accent); font-size: clamp(2.5rem, 5vw, 4rem); }
+  .empty-list { margin: 0; }
+
+  .sponsor-list,
+  .sponsor-reasons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  .sponsor-list { padding: 0; list-style: none; }
+  .sponsor-list li,
+  .sponsor-reasons div {
+    padding: 0.85rem 1rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 0.25rem 0.6rem;
     background: var(--bg-2);
-    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+  }
+
+  .sponsor-reasons dt { color: var(--fg-strong); font-weight: 700; }
+  .sponsor-reasons dd { margin: 0.45rem 0 0; }
+
+  .sponsor-checkout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.6fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .sponsor-steps { display: grid; gap: 1.15rem; margin: 0; padding-inline-start: 2.6rem; }
+  .sponsor-steps li { padding-inline-start: 0.3rem; }
+  .sponsor-steps li::marker { color: var(--accent); font-family: var(--font-mono); }
+  .sponsor-steps p { margin: 0.25rem 0 0; }
+  .sponsor-payment .win-body { display: grid; justify-items: center; gap: 0.65rem; text-align: center; }
+  .sponsor-payment p { margin: 0; overflow-wrap: anywhere; }
+  .sponsor-qr { width: min(100%, 185px); height: auto; border-radius: var(--radius); }
+
+  @media (max-width: 42rem) {
+    .sponsor-intro, .sponsor-checkout { grid-template-columns: minmax(0, 1fr); }
+    .sponsor-offer { padding: 1rem 0 0; border-inline-start: 0; border-top: 1px dashed var(--border-hi); }
   }
 </style>

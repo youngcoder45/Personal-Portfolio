@@ -28,7 +28,7 @@ community TheCodeVerseHub. His motto: Code. Study. Research. Repeat.
 - Projects: https://aditya-verma.me/projects/
 - Notes: https://aditya-verma.me/notes/
 - Resume: https://aditya-verma.me/resume/
-- Sponsor (UPI, 100 rupees per month): https://aditya-verma.me/sponsor/
+- Sponsor (one-time UPI payment): https://aditya-verma.me/sponsor/
 
 ## Notes (technical writing)
 

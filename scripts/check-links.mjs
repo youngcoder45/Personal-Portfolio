@@ -5,7 +5,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 
 const DIST = resolve('dist');
-const SKIP_PREFIXES = ['http://', 'https://', '//', 'mailto:', 'tel:', 'data:', 'javascript:'];
+const SKIP_PREFIXES = ['http://', 'https://', '//', 'mailto:', 'tel:', 'upi:', 'data:', 'javascript:'];
 const SKIP_EXTENSIONS = new Set([
   '.png', '.jpg', '.jpeg', '.gif', '.webp', '.avif', '.svg', '.ico',
   '.woff', '.woff2', '.ttf', '.otf', '.mp4', '.webm', '.pdf',

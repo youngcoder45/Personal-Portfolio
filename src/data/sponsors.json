@@ -1,12 +1,10 @@
 {
   "tier": {
-    "name": "Supporter",
-    "price": 100,
+    "price": 250,
     "currency": "INR",
-    "period": "month"
+    "period": "one-time"
   },
   "upiId": "adityayc@fam",
   "upiQr": "/images/qr.png",
-  "note": "Sponsor my open-source work. One simple tier: 100 rupees per month.",
   "sponsors": []
 }
