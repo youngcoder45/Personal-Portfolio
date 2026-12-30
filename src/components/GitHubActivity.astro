@@ -166,34 +166,37 @@ const newRepos = data?.newRepos?.slice(0, 5) ?? [];
           {asOf && <span class="gh-range"> · fetched {asOf}</span>}
           <span class="gh-range"> · {calendarIsLive ? 'token data · private contributions show only when the token can read them' : 'public snapshot · excludes private contributions'}</span>
         </p>
-        <div class="gh-scroll">
-          <div class="gh-grid-wrap" data-gh-wrap>
-            <div class="gh-months" aria-hidden="true" style={`grid-template-columns: repeat(${weekCount}, 11px)`}>
-              {monthLabels.map((m) => <span style={`grid-column:${m.col + 1}`}>{m.label}</span>)}
-            </div>
-            <div class="gh-grid-row">
-              <div class="gh-weekdays" aria-hidden="true">
-                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        <div class:list={{ "gh-calendar-with-aside": Astro.slots.has("calendar-aside") }}>
+          <div class="gh-scroll">
+            <div class="gh-grid-wrap" data-gh-wrap>
+              <div class="gh-months" aria-hidden="true" style={`grid-template-columns: repeat(${weekCount}, 11px)`}>
+                {monthLabels.map((m) => <span style={`grid-column:${m.col + 1}`}>{m.label}</span>)}
               </div>
-              <ul class="gh-cal" aria-label="Contribution calendar" data-cal>
-                {cells.map((c, i) =>
-                  c ? (
-                    <li
-                      class="gh-cell"
-                      data-level={c.level}
-                      data-date={c.date}
-                      data-count={c.count}
-                      aria-label={dayLabel(c.date, c.count)}
-                      tabindex={i === firstReal ? 0 : -1}
-                    />
-                  ) : (
-                    <li class="gh-cell gh-pad" aria-hidden="true" />
-                  ),
-                )}
-              </ul>
+              <div class="gh-grid-row">
+                <div class="gh-weekdays" aria-hidden="true">
+                  <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <ul class="gh-cal" aria-label="Contribution calendar" data-cal>
+                  {cells.map((c, i) =>
+                    c ? (
+                      <li
+                        class="gh-cell"
+                        data-level={c.level}
+                        data-date={c.date}
+                        data-count={c.count}
+                        aria-label={dayLabel(c.date, c.count)}
+                        tabindex={i === firstReal ? 0 : -1}
+                      />
+                    ) : (
+                      <li class="gh-cell gh-pad" aria-hidden="true" />
+                    ),
+                  )}
+                </ul>
+              </div>
+              <div class="gh-tip" data-gh-tip aria-hidden="true"></div>
             </div>
-            <div class="gh-tip" data-gh-tip aria-hidden="true"></div>
           </div>
+          <slot name="calendar-aside" />
         </div>
         <p class="gh-legend">
           <span>less</span>
@@ -229,11 +232,14 @@ const newRepos = data?.newRepos?.slice(0, 5) ?? [];
         }
       </div>
     ) : (
-      <p class="gh-missing" role="note">
-        <span aria-hidden="true">∅</span> contribution calendar unavailable - it needs a{' '}
-        <code>GITHUB_TOKEN</code> at build time or a bundled snapshot. Every figure above is labelled with
-        its origin; nothing here is padded with zeros.
-      </p>
+      <>
+        <p class="gh-missing" role="note">
+          <span aria-hidden="true">∅</span> contribution calendar unavailable - it needs a{' '}
+          <code>GITHUB_TOKEN</code> at build time or a bundled snapshot. Every figure above is labelled with
+          its origin; nothing here is padded with zeros.
+        </p>
+        <slot name="calendar-aside" />
+      </>
     )
   }
 </div>
@@ -334,6 +340,17 @@ const newRepos = data?.newRepos?.slice(0, 5) ?? [];
 </script>
 
 <style>
+  .gh-calendar-with-aside {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+  .gh-calendar-with-aside .gh-scroll { max-width: 100%; }
+  .gh-calendar-with-aside > :global(:not(.gh-scroll)) {
+    flex: 1 1 13rem;
+    margin-top: 0;
+  }
   .gh-scroll {
     overflow-x: auto;
     padding-bottom: 0.15rem;

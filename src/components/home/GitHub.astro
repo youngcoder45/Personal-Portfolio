@@ -1,6 +1,7 @@
 ---
 import Section from '../Section.astro';
 import GitHubActivity from '../GitHubActivity.astro';
+import NowPlaying from '../NowPlaying.astro';
 import { loadGitHubData } from '../../lib/github';
 import type { PortfolioSection } from '../../data/sections';
 
@@ -16,5 +17,7 @@ const curatedStars = (await getCollection('projects')).reduce((sum, p) => sum + 
 ---
 
 <Section id={section.id} index={section.index} title={section.title} path={section.path}>
-  <GitHubActivity data={gh} curatedStars={curatedStars} />
+  <GitHubActivity data={gh} curatedStars={curatedStars}>
+    <NowPlaying slot="calendar-aside" />
+  </GitHubActivity>
 </Section>
