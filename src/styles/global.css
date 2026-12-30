@@ -3811,27 +3811,19 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .b88-wrap {
-  display: inline-block;
-  line-height: 0;
-  border-radius: 7px;
-  transition: transform var(--transition-fast), filter var(--transition-fast);
+  position: relative;
+  display: block;
+  overflow: hidden;
 }
 
-.b88-wrap:hover {
-  text-decoration: none;
-  transform: translateY(-1px);
-  filter: brightness(1.1);
+.b88-wrap img {
+  display: block;
+  image-rendering: pixelated;
 }
 
 .b88-wrap:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .b88-wrap { transition: none; }
-  .b88-wrap:hover { transform: none; }
-  .b88-cursor { animation: none !important; }
 }
 
 .b88-btn {
@@ -3841,42 +3833,25 @@ h1, h2, h3, h4, h5, h6,
   cursor: pointer;
 }
 
-.b88-term {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 88px;
-  height: 31px;
-  background: #000;
-  border: 0;
-  box-sizing: border-box;
-  text-decoration: none;
-  line-height: 1;
+@media (prefers-reduced-motion: no-preference) {
+  .b88-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, #fff5 50%, transparent 70%);
+    transform: translateX(-100%);
+  }
+  .b88-wrap:focus-visible::after { animation: badge-shine .6s ease-out both; }
+  @media (hover: hover) {
+    .b88-wrap { transition: transform var(--transition-fast); }
+    .b88-wrap:hover { transform: translateY(-2px); }
+    .b88-wrap:hover::after { animation: badge-shine .6s ease-out both; }
+  }
 }
 
-/* Keep the badge backgrounds and icons, but drop the outline border. */
-.retro-grid svg rect[stroke] {
-  stroke: none;
-}
-
-.b88-term:hover {
-  text-decoration: none;
-}
-
-.b88-term-txt {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-@keyframes b88-blink {
-  0%, 45% { opacity: 1; }
-  50%, 95% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
-.b88-cursor {
-  animation: b88-blink 1s step-end infinite;
+@keyframes badge-shine {
+  to { transform: translateX(100%); }
 }
 
 .snake-modal {

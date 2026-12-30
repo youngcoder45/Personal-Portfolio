@@ -20,7 +20,7 @@ Terminal-flavoured personal website and digital garden for **Aditya Verma** (`yo
   - `/projects/` & `/notes/` - Filterable MDX collections with syntax highlighting (`Shiki`) and RSS feed (`/rss.xml`)
   - `/hire/` & `/pings/` - Collaboration offerings, printable résumé (`/resume/`), and async ping policy
   - `/guestbook/` & `/status/` - Local/GitHub terminal guestbook and live self-origin endpoint probes
-- **88×31 Retro Badges & Snake:** Self-contained SVG web badges at the bottom of the page, including a playable `~/games/snake.tty` modal.
+- **88×31 Retro Badges & Snake:** Pixel-art web badges with a hover and keyboard-focus sheen, including a playable `~/games/snake.tty` modal.
 
 ---
 

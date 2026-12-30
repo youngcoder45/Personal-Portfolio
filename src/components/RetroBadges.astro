@@ -1,221 +1,45 @@
 ---
+const badges = [
+  { image: 'terminal', href: '/', label: 'aditya@arch home', title: 'aditya@arch — home' },
+  { image: 'niri', href: '/notes/why-niri/', label: 'niri scrolling wayland compositor', title: 'niri wm — scrolling wayland' },
+  { image: 'arch', href: 'https://archlinux.org/', label: 'Arch Linux', title: 'Arch Linux' },
+  { image: 'fedora', href: 'https://fedoraproject.org/', label: 'Fedora Linux', title: 'Fedora Linux' },
+  { image: 'void', href: 'https://voidlinux.org/', label: 'Void Linux', title: 'Void Linux (EclipseLinux base)' },
+  { image: 'neovim', href: '/uses/', label: 'Edited with Neovim', title: 'Edited with Neovim + Lua' },
+  { image: 'rust-c', href: '/projects/niri-utils/', label: 'Built with Rust and C', title: 'Built with Rust & C' },
+  { image: 'esp32', href: '/notes/esp32-registers/', label: 'ESP32 bare-metal registers', title: 'ESP32 bare-metal registers' },
+  { image: 'arduino', href: 'https://www.arduino.cc/', label: 'Arduino', title: 'Arduino' },
+  { image: 'gcc', href: 'https://gcc.gnu.org/ai-policy.html', label: 'GNU GCC AI Policy', title: 'GCC GNU AI Policy' },
+  { image: 'firefox', href: 'https://www.mozilla.org/firefox/', label: 'Firefox', title: 'Firefox' },
+  { image: 'repair', href: 'https://www.repair.org/', label: 'I support right to repair', title: 'I support Right to Repair' },
+  { image: 'free-speech', href: 'https://www.eff.org/issues/free-speech', label: 'Free speech online', title: 'EFF · Free Speech' },
+  { image: 'codeverse', href: 'https://github.com/TheCodeVerseHub', label: 'TheCodeVerseHub', title: '@TheCodeVerseHub FOSS community' },
+  { image: 'ping', href: '/pings/', label: 'My ping policy', title: 'Ping policy — anytime' },
+  { image: 'guestbook', href: '/guestbook/', label: 'Sign guestbook', title: 'Sign the terminal guestbook' },
+  { image: 'spotify', href: 'https://open.spotify.com/', label: 'Spotify', title: 'Spotify' },
+  { image: 'last-fm', href: 'https://www.last.fm/user/Youngcoder45', label: 'Last.fm profile', title: 'last.fm/user/Youngcoder45' },
+  { image: 'kde', href: 'https://kde.org/', label: 'KDE Community', title: 'KDE Plasma & FOSS' },
+  { image: 'hollow', href: 'https://hollowmeridian.netlify.app', label: 'Hollow Meridian', title: 'Hollow Meridian' },
+  { image: 'tones', href: 'https://after-the-tones.netlify.app', label: 'After the Tones', title: 'After the Tones' },
+];
 ---
 
 <aside class="retro-wall" aria-label="88x31 web badges">
   <div class="retro-grid">
-    <!-- aditya@arch_ with blinking cursor -->
-    <a class="b88-wrap b88-term" href="/" aria-label="aditya@arch home" title="aditya@arch — home">
-      <span class="b88-term-txt">
-        <span style="color:#e6e7e8">aditya</span><span style="color:#4c4e51">@</span><span style="color:#4ade80">arch</span><span class="b88-cursor" style="color:#fff">_</span>
-      </span>
-    </a>
-
-    <!-- niri wayland -->
-    <a class="b88-wrap" href="/notes/why-niri/" aria-label="niri scrolling wayland compositor" title="niri wm — scrolling wayland">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#0b0d10" stroke="#57c7c7"></rect>
-        <text x="44" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="9" font-weight="700" fill="#57c7c7">niri wm</text>
-        <text x="44" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7.5" fill="#8b93a1">wayland strip</text>
-      </svg>
-    </a>
-
-    <!-- archlinux -->
-    <a class="b88-wrap" href="https://archlinux.org/" target="_blank" rel="noopener noreferrer" aria-label="Arch Linux" title="Arch Linux">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#0f172a" stroke="#1793d1"></rect>
-        <polygon points="13,7 18,22 15,20 13,15 11,20 8,22" fill="#1793d1"></polygon>
-        <text x="53" y="13" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="8.5" font-weight="700" fill="#e2e8f0">archlinux</text>
-        <text x="53" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="6.8" fill="#38bdf8">i use arch btw</text>
-      </svg>
-    </a>
-
-    <!-- fedora -->
-    <a class="b88-wrap" href="https://fedoraproject.org/" target="_blank" rel="noopener noreferrer" aria-label="Fedora Linux" title="Fedora Linux">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#14233c" stroke="#51a2da"></rect>
-        <circle cx="14" cy="15.5" r="6" fill="#3c6eb4" stroke="#51a2da" stroke-width="1"></circle>
-        <text x="14" y="18.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="9" font-weight="700" fill="#ffffff">f</text>
-        <text x="53" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="9" font-weight="700" fill="#ffffff">fedora</text>
-        <text x="53" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7" fill="#7cc4f5">workstation</text>
-      </svg>
-    </a>
-
-    <!-- void linux -->
-    <a class="b88-wrap" href="https://voidlinux.org/" target="_blank" rel="noopener noreferrer" aria-label="Void Linux" title="Void Linux (EclipseLinux base)">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#0d1712" stroke="#478061"></rect>
-        <text x="44" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="9" font-weight="700" fill="#d1fae5">void linux</text>
-        <text x="44" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7" fill="#6ee7b7">runit + xbps</text>
-      </svg>
-    </a>
-
-    <!-- edited with neovim -->
-    <a class="b88-wrap" href="/uses/" aria-label="Edited with Neovim" title="Edited with Neovim + Lua">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#0e1a14" stroke="#4ade80"></rect>
-        <polygon points="10,7 14,7 20,24 16,24" fill="#4ade80"></polygon>
-        <polygon points="18,7 22,7 22,24 18,17" fill="#67a7f0"></polygon>
-        <text x="54" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="8.5" font-weight="700" fill="#e7edf3">neovim</text>
-        <text x="54" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7.5" fill="#4ade80">lua + lsp</text>
-      </svg>
-    </a>
-
-    <!-- rust + c -->
-    <a class="b88-wrap" href="/projects/niri-utils/" aria-label="Built with Rust and C" title="Built with Rust & C">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#1c110b" stroke="#ea580c"></rect>
-        <text x="44" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="9" font-weight="700" fill="#fed7aa">rust + c</text>
-        <text x="44" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7.5" fill="#fb923c">zero bloat</text>
-      </svg>
-    </a>
-
-    <!-- esp32 silicon -->
-    <a class="b88-wrap" href="/notes/esp32-registers/" aria-label="ESP32 bare-metal registers" title="ESP32 bare-metal registers">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#18140b" stroke="#e7c66b"></rect>
-        <rect x="7" y="9" width="12" height="13" rx="2" fill="none" stroke="#e7c66b" stroke-width="1.2"></rect>
-        <rect x="10" y="12" width="6" height="7" fill="#e7c66b"></rect>
-        <text x="53" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="9" font-weight="700" fill="#fef3c7">esp32</text>
-        <text x="53" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7.5" fill="#e7c66b">registers</text>
-      </svg>
-    </a>
-
-    <!-- arduino -->
-    <a class="b88-wrap" href="https://www.arduino.cc/" target="_blank" rel="noopener noreferrer" aria-label="Arduino" title="Arduino">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#072224" stroke="#00979d"></rect>
-        <text x="44" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="9" font-weight="700" fill="#ccfbf1">arduino</text>
-        <text x="44" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7" fill="#2dd4bf">avr + serial</text>
-      </svg>
-    </a>
-
-    <!-- gcc gnu ai policy -->
-    <a class="b88-wrap" href="https://gcc.gnu.org/ai-policy.html" target="_blank" rel="noopener noreferrer" aria-label="GNU GCC AI Policy" title="GCC GNU AI Policy">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#17111a" stroke="#a855f7"></rect>
-        <text x="44" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="8.5" font-weight="700" fill="#f3e8ff">gcc ai policy</text>
-        <text x="44" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="6.8" fill="#d8b4fe">gnu.org</text>
-      </svg>
-    </a>
-
-    <!-- firefox -->
-    <a class="b88-wrap" href="https://www.mozilla.org/firefox/" target="_blank" rel="noopener noreferrer" aria-label="Firefox" title="Firefox">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#1e1026" stroke="#ff7139"></rect>
-        <text x="44" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="9" font-weight="700" fill="#ffedd5">firefox</text>
-        <text x="44" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7" fill="#fb923c">open browser</text>
-      </svg>
-    </a>
-
-    <!-- right to repair -->
-    <a class="b88-wrap" href="https://www.repair.org/" target="_blank" rel="noopener noreferrer" aria-label="I support right to repair" title="I support Right to Repair">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#1e40af" stroke="#60a5fa"></rect>
-        <text x="44" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="8.5" font-weight="700" fill="#ffffff">RIGHT TO</text>
-        <text x="44" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="8.5" font-weight="700" fill="#bfdbfe">REPAIR</text>
-      </svg>
-    </a>
-
-    <!-- free speech / foss -->
-    <a class="b88-wrap" href="https://www.eff.org/issues/free-speech" target="_blank" rel="noopener noreferrer" aria-label="Free speech online" title="EFF · Free Speech">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#131624" stroke="#818cf8"></rect>
-        <text x="44" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="8.5" font-weight="700" fill="#e0e7ff">Free Speech</text>
-        <text x="44" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7.5" fill="#a5b4fc">open web</text>
-      </svg>
-    </a>
-
-    <!-- @TheCodeVerseHub -->
-    <a class="b88-wrap" href="https://github.com/TheCodeVerseHub" target="_blank" rel="noopener noreferrer" aria-label="TheCodeVerseHub" title="@TheCodeVerseHub FOSS community">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#191024" stroke="#c780dd"></rect>
-        <text x="44" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="8.5" font-weight="700" fill="#f3e8ff">codeverse</text>
-        <text x="44" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7.5" fill="#c780dd">foss org</text>
-      </svg>
-    </a>
-
-    <!-- ping me anytime -->
-    <a class="b88-wrap" href="/pings/" aria-label="My ping policy" title="Ping policy — anytime">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#0b0d10" stroke="#54c8a2"></rect>
-        <text x="44" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="9" font-weight="700" fill="#54c8a2">ping me</text>
-        <text x="44" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7.5" fill="#8b93a1">anytime</text>
-      </svg>
-    </a>
-
-    <!-- guestbook -->
-    <a class="b88-wrap" href="/guestbook/" aria-label="Sign guestbook" title="Sign the terminal guestbook">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#0b0d10" stroke="#e7c66b"></rect>
-        <text x="44" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="9" font-weight="700" fill="#e7c66b">guestbook</text>
-        <text x="44" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7.5" fill="#8b93a1">sign here</text>
-      </svg>
-    </a>
-
-    <!-- spotify -->
-    <a class="b88-wrap" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#0b1810" stroke="#1db954"></rect>
-        <circle cx="14" cy="15.5" r="5.5" fill="#1db954"></circle>
-        <path d="M11 14c2-0.7 4.2-0.5 6 0.5 M11.5 16c1.6-0.5 3.4-0.4 4.8 0.4 M12 18c1.2-0.3 2.5-0.2 3.5 0.3" stroke="#0b1810" stroke-width="1.1" fill="none" stroke-linecap="round"></path>
-        <text x="53" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="9" font-weight="700" fill="#dcfce7">spotify</text>
-        <text x="53" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7" fill="#4ade80">now playing</text>
-      </svg>
-    </a>
-
-    <!-- last.fm -->
-    <a class="b88-wrap" href="https://www.last.fm/user/Youngcoder45" target="_blank" rel="noopener noreferrer" aria-label="Last.fm profile" title="last.fm/user/Youngcoder45">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#1c0909" stroke="#d51007"></rect>
-        <text x="44" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="9" font-weight="700" fill="#fee2e2">last.fm</text>
-        <text x="44" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7" fill="#f87171">Youngcoder45</text>
-      </svg>
-    </a>
-
-    <!-- kde -->
-    <a class="b88-wrap" href="https://kde.org/" target="_blank" rel="noopener noreferrer" aria-label="KDE Community" title="KDE Plasma & FOSS">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#0d1824" stroke="#1d99f3"></rect>
-        <circle cx="14" cy="15.5" r="5.5" fill="none" stroke="#1d99f3" stroke-width="1.3"></circle>
-        <text x="14" y="18.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="8.5" font-weight="700" fill="#1d99f3">K</text>
-        <text x="53" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="9" font-weight="700" fill="#e0f2fe">kde</text>
-        <text x="53" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7" fill="#38bdf8">plasma + qt</text>
-      </svg>
-    </a>
-
-    <!-- hollow meridian -->
-    <a class="b88-wrap" href="https://hollowmeridian.netlify.app" target="_blank" rel="noopener noreferrer" aria-label="Hollow Meridian" title="Hollow Meridian">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#131024" stroke="#a78bfa"></rect>
-        <circle cx="13" cy="15.5" r="6" fill="none" stroke="#a78bfa"></circle>
-        <path d="M13 7v17M6 15.5h14" stroke="#a78bfa" stroke-width="0.7"></path>
-        <text x="54" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="8" font-weight="700" fill="#ede9fe">hollow</text>
-        <text x="54" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7.5" fill="#c4b5fd">meridian</text>
-      </svg>
-    </a>
-
-    <!-- after the tones -->
-    <a class="b88-wrap" href="https://after-the-tones.netlify.app" target="_blank" rel="noopener noreferrer" aria-label="After the Tones" title="After the Tones">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#1c140b" stroke="#fbbf24"></rect>
-        <path d="M7 13v5M11 9v13M15 12v7M19 7v17" stroke="#fbbf24" stroke-width="2"></path>
-        <text x="55" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="7.5" font-weight="700" fill="#fef3c7">after the</text>
-        <text x="55" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="8" fill="#fbbf24">tones</text>
-      </svg>
-    </a>
-
-    <!-- PLAY SNAKE -->
+    {badges.map(({ image, href, label, title }) => (
+      <a
+        class="b88-wrap"
+        href={href}
+        aria-label={label}
+        title={title}
+        target={href.startsWith('https://') ? '_blank' : undefined}
+        rel={href.startsWith('https://') ? 'noopener noreferrer' : undefined}
+      >
+        <img src={`/images/badges/${image}.png`} width="88" height="31" alt="" loading="lazy" />
+      </a>
+    ))}
     <button type="button" id="snakeBadgeBtn" class="b88-wrap b88-btn" aria-label="Play a hidden game of snake" title="Play Snake in your browser">
-      <svg width="88" height="31" viewBox="0 0 88 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="87" height="30" rx="6" fill="#0a0a0b" stroke="#5fd15c"></rect>
-        <rect x="6" y="15" width="4.5" height="4.5" fill="#5fd15c"></rect>
-        <rect x="10.5" y="15" width="4.5" height="4.5" fill="#5fd15c"></rect>
-        <rect x="15" y="15" width="4.5" height="4.5" fill="#5fd15c"></rect>
-        <rect x="15" y="10.5" width="4.5" height="4.5" fill="#5fd15c"></rect>
-        <rect x="24" y="10.5" width="4.5" height="4.5" fill="#e05a4f"></rect>
-        <text x="58" y="12.5" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="8" font-weight="700" fill="#e6e7e8">PLAY SNAKE</text>
-        <text x="58" y="23" text-anchor="middle" font-family="var(--font-mono), monospace" font-size="6.8" fill="#8c8f93">in browser</text>
-      </svg>
+      <img src="/images/badges/snake.png" width="88" height="31" alt="" loading="lazy" />
     </button>
   </div>
 </aside>
