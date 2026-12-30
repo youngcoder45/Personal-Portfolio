@@ -2,6 +2,7 @@
 import Layout from '../components/Layout.astro';
 import Section from '../components/Section.astro';
 import GitHubActivity from '../components/GitHubActivity.astro';
+import NowPlaying from '../components/NowPlaying.astro';
 import { identity } from '../lib/profile';
 import { loadGitHubData } from '../lib/github';
 import { nowData, learningLog, recentlyShipped } from '../data/extra';
@@ -58,6 +59,7 @@ const istTime = new Intl.DateTimeFormat('en-GB', {
       <span class="now-hero-dot" aria-hidden="true"></span>
       Mumbai · IST · <time data-now-time>{istTime}</time>
     </p>
+    <NowPlaying />
   </header>
 
   <Section index="01" title="now" path="~/var/run/aditya/now.md">

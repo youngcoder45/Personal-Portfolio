@@ -67,6 +67,12 @@ src/
 - **CI (`.github/workflows/ci.yml`):** Runs on every push and pull request to `main` - executes `astro check`, `astro build`, and `check:links` on Node 24.
 - **Hosting (Netlify):** Configured via [netlify.toml](netlify.toml) (`npm run build` → `dist/`), enforcing strict CSP headers (`default-src 'self'`), `X-Frame-Options: DENY`, and immutable caching on `/_astro/*` and `/fonts/*`.
 
+### Live listening on `/now/`
+
+Join the [Lanyard Discord server](https://discord.gg/lanyard), enable activity sharing in Discord, and set `DISCORD_USER_ID` in Netlify with Functions scope. To copy the numeric ID, enable Developer Mode in Discord and use **Copy User ID** on your profile. Redeploy to apply the setting, or use `netlify dev` with the variable set locally.
+
+The card shows Spotify or music apps that publish a Discord Listening activity. For Amazon Music in a browser, use the [PreMiD activity](https://premid.app/library/amazon%20music). Lanyard makes your shared Discord presence publicly accessible. The portfolio only displays music activity.
+
 ---
 
 ## License

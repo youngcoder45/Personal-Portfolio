@@ -1,22 +1,22 @@
 # Graph Report - Portfolio  (2026-12-30)
 
 ## Corpus Check
-- 174 files · ~106,689 words
+- 177 files · ~107,425 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .woff2 3, .example 1, (none) 1)
 
 ## Summary
-- 1066 nodes · 1535 edges · 103 communities (66 shown, 37 thin omitted)
+- 1075 nodes · 1545 edges · 99 communities (64 shown, 35 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 32 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d2f983d4`
+- Built from commit: `9a473667`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- components/Bookmarks.astro
+- Section.astro
 - github.ts
 - palette.ts
 - package.json
@@ -82,10 +82,10 @@
 - command-palette/README.md
 - github-activity/README.md
 - explorer.ts
-- NewYearHidden.astro
+- check-links.mjs
 - theme-switcher.json
 - seasonal.ts
-- generate-og.mjs
+- build-registry.mjs
 - codeverse-compositor.mdx
 - codeverselinuxdistro.mdx
 - discord-bot-in-python.mdx
@@ -98,22 +98,18 @@
 - nusty.mdx
 - schrodinger.mdx
 - sunhelm.mdx
-- ref_node_fs
-- check-links.mjs
-- profile.ts
-- ProjectCard.astro
 - github-activity.tsx
+- initCommandPalette
+- profile.ts
+- generate-og.mjs
+- theme.ts
 - bookshelf/README.md
 - copy-command/README.md
 - section-rail/README.md
 - theme-switcher/README.md
 - skills.md
-- Section.astro
-- pages/index.astro
 - projects/index.astro
-- Environment.astro
-- RecentNotes.astro
-- sponsor.astro
+- NewYearHidden.astro
 
 ## God Nodes (most connected - your core abstractions)
 1. `r()` - 34 edges
@@ -130,10 +126,10 @@
 ## Surprising Connections (you probably didn't know these)
 - `GET()` --calls--> `componentMarkdown()`  [EXTRACTED]
   src/pages/components/[slug].md.ts → src/lib/registry.ts
-- `run()` --calls--> `runLinux()`  [EXTRACTED]
-  src/scripts/shell.ts → src/scripts/linux.ts
 - `initCommandPalette()` --calls--> `apply()`  [EXTRACTED]
   src/scripts/palette.ts → src/scripts/theme.ts
+- `run()` --calls--> `runLinux()`  [EXTRACTED]
+  src/scripts/shell.ts → src/scripts/linux.ts
 - `helpCmd()` --calls--> `linuxHelp()`  [EXTRACTED]
   src/scripts/shell.ts → src/scripts/linux.ts
 - `startSnow()` --calls--> `setupSnowyard()`  [EXTRACTED]
@@ -142,19 +138,19 @@
 ## Import Cycles
 - None detected.
 
-## Communities (103 total, 37 thin omitted)
+## Communities (99 total, 35 thin omitted)
 
-### Community 0 - "components/Bookmarks.astro"
-Cohesion: 0.33
-Nodes (3): { limit, filterable = false }, Props, tags
+### Community 0 - "Section.astro"
+Cohesion: 0.16
+Nodes (8): { limit, filterable = false }, Props, tags, Props, { section }, decoration, { id, index, title, path }, Props
 
 ### Community 1 - "github.ts"
 Cohesion: 0.15
 Nodes (16): BUNDLED, bundledData(), CalDay, ContributionCalendar, fetchCalendar(), fetchPublicRepos(), fetchRepoStars(), ghFetch() (+8 more)
 
 ### Community 2 - "palette.ts"
-Cohesion: 0.07
-Nodes (40): { path }, Props, PALETTE_HINT, SEARCH_GROUPS, SearchGroup, SearchItem, defaultTheme, Theme (+32 more)
+Cohesion: 0.15
+Nodes (15): PALETTE_HINT, SEARCH_GROUPS, SearchGroup, SearchItem, Entry, escapeHtml(), fuzzyMatch(), ICONS (+7 more)
 
 ### Community 3 - "package.json"
 Cohesion: 0.19
@@ -172,8 +168,8 @@ Nodes (40): close, focusInput(), loadShell(), open(), panel, Props, {
 }, toggle (+32 more)
 
 ### Community 6 - "sections.ts"
-Cohesion: 0.24
-Nodes (7): enabledSections, heroSection, portfolioSections, RailId, RailSection, railSections, links
+Cohesion: 0.12
+Nodes (15): Props, { section }, Props, { section }, Props, enabledSections, heroSection, PortfolioSection (+7 more)
 
 ### Community 7 - "GitHubActivity.astro"
 Cohesion: 0.09
@@ -184,12 +180,12 @@ Cohesion: 0.08
 Nodes (23): concurrency, cancel-in-progress, group, ASTRO_TELEMETRY_DISABLED, jobs, verify, name, on (+15 more)
 
 ### Community 9 - "ref_astro_content"
-Cohesion: 0.15
-Nodes (9): fmt, { note }, Props, notes, fmt, { note }, Props, selected (+1 more)
+Cohesion: 0.11
+Nodes (15): curatedStars, Props, { section }, notes, Props, { section }, fmt, { note } (+7 more)
 
 ### Community 10 - "now.astro"
-Cohesion: 0.10
-Nodes (17): hireOfferings, learningLog, LearningTopic, nowData, NowItem, pingRules, recentlyShipped, ShippedItem (+9 more)
+Cohesion: 0.08
+Nodes (20): card, label, trackLine, hireOfferings, learningLog, LearningTopic, nowData, NowItem (+12 more)
 
 ### Community 11 - "snake.js"
 Cohesion: 0.57
@@ -220,12 +216,12 @@ Cohesion: 0.29
 Nodes (6): Additional context, Describe the bug, Environment, Expected behaviour, Screenshots, To reproduce
 
 ### Community 19 - "Aditya Verma · Portfolio (`aditya-verma.me`)"
-Cohesion: 0.29
-Nodes (6): Aditya Verma · Portfolio (`aditya-verma.me`), CI/CD & Deployment, Features, Getting Started, License, Project Structure
+Cohesion: 0.25
+Nodes (7): Aditya Verma · Portfolio (`aditya-verma.me`), CI/CD & Deployment, Features, Getting Started, License, Live listening on `/now/`, Project Structure
 
 ### Community 20 - "Bookshelf.astro"
-Cohesion: 0.11
-Nodes (13): payload, Props, activity, shelf, { slug }, Book, books, BookshelfBook (+5 more)
+Cohesion: 0.10
+Nodes (15): payload, Props, Props, { section }, activity, shelf, { slug }, Book (+7 more)
 
 ### Community 22 - "dotfiles-infra.mdx"
 Cohesion: 0.18
@@ -304,20 +300,20 @@ Cohesion: 0.50
 Nodes (3): colors, leaves, shapes
 
 ### Community 52 - "projects/[slug].astro"
-Cohesion: 0.15
-Nodes (10): stackLabels, clone, { project }, projectSchema, Props, related, stars, starsAsOf (+2 more)
+Cohesion: 0.17
+Nodes (9): clone, { project }, projectSchema, Props, related, stars, starsAsOf, statusLabel (+1 more)
 
 ### Community 54 - "skills.ts"
-Cohesion: 0.21
-Nodes (11): levelFilterOptions, Props, { section }, LEVEL_TAGS, levelTag(), Skill, SkillEvidence, SkillGroup (+3 more)
+Cohesion: 0.19
+Nodes (12): levelFilterOptions, Props, { section }, LEVEL_TAGS, levelTag(), Skill, SkillEvidence, SkillGroup (+4 more)
 
 ### Community 55 - "copy-command.json"
 Cohesion: 0.12
 Nodes (16): author, categories, dependencies, description, docs, files, meta, docs (+8 more)
 
 ### Community 57 - "FeaturedProjects.astro"
-Cohesion: 0.29
-Nodes (6): featured, Props, rest, { section }, sixUp, starsAsOf
+Cohesion: 0.15
+Nodes (11): featured, Props, rest, { section }, sixUp, starsAsOf, { project, showBlurb = true, liveStars, starsAsOf }, Props (+3 more)
 
 ### Community 58 - "astro.config.mjs"
 Cohesion: 0.19
@@ -359,6 +355,10 @@ Nodes (3): 1.0.0, 1.1.0, Registry changelog
 Cohesion: 0.50
 Nodes (3): Dimension, DIMENSIONS, root
 
+### Community 71 - "check-links.mjs"
+Cohesion: 0.16
+Nodes (11): DIST, htmlFiles, isFile(), problems, resolveTarget(), SKIP_EXTENSIONS, SKIP_PREFIXES, walk() (+3 more)
+
 ### Community 72 - "theme-switcher.json"
 Cohesion: 0.12
 Nodes (16): author, categories, dependencies, description, docs, files, meta, docs (+8 more)
@@ -367,59 +367,47 @@ Nodes (16): author, categories, dependencies, description, docs, files, meta, do
 Cohesion: 0.10
 Nodes (13): target, reducedMotion, sync(), Column, glyph(), startMatrix(), draw(), resize() (+5 more)
 
-### Community 74 - "generate-og.mjs"
+### Community 74 - "build-registry.mjs"
+Cohesion: 0.25
+Nodes (4): nowPlaying(), catalog, check, outputs
+
+### Community 87 - "github-activity.tsx"
+Cohesion: 0.22
+Nodes (13): Cell, clampLevel(), ContributionDay, dayAriaLabel(), dayFmt, deriveLevel(), GitHubActivity(), GitHubActivityProps (+5 more)
+
+### Community 88 - "initCommandPalette"
+Cohesion: 0.25
+Nodes (13): initCommandPalette(), clearRecents(), close(), goBack(), isOpen(), makeItem(), open(), persistRecents() (+5 more)
+
+### Community 89 - "profile.ts"
+Cohesion: 0.10
+Nodes (18): Props, { section }, { path }, Props, directoryPages, usesCategories, extraLinks, identity (+10 more)
+
+### Community 90 - "generate-og.mjs"
 Cohesion: 0.21
 Nodes (8): boxes, contentCard(), escapeXml(), { items }, noteFiles, projectFiles, windowChrome(), wrapText()
 
-### Community 87 - "ref_node_fs"
-Cohesion: 0.22
-Nodes (6): catalog, check, outputs, cacheFile(), readCache(), writeCache()
-
-### Community 88 - "check-links.mjs"
-Cohesion: 0.22
-Nodes (8): DIST, htmlFiles, isFile(), problems, resolveTarget(), SKIP_EXTENSIONS, SKIP_PREFIXES, walk()
-
-### Community 89 - "profile.ts"
-Cohesion: 0.14
-Nodes (13): Props, { section }, directoryPages, usesCategories, extraLinks, identity, NavItem, neofetch (+5 more)
-
-### Community 90 - "ProjectCard.astro"
-Cohesion: 0.25
-Nodes (7): { project, showBlurb = true, liveStars, starsAsOf }, Props, stars, statusLabel, statusMark, repoFullName(), resolveStars()
-
-### Community 91 - "github-activity.tsx"
-Cohesion: 0.22
-Nodes (13): Cell, clampLevel(), ContributionDay, dayAriaLabel(), dayFmt, deriveLevel(), GitHubActivity(), GitHubActivityProps (+5 more)
+### Community 91 - "theme.ts"
+Cohesion: 0.29
+Nodes (9): defaultTheme, Theme, themes, apply(), current(), init(), metas, setOpen() (+1 more)
 
 ### Community 96 - "skills.md"
 Cohesion: 0.18
 Nodes (9): Commit and stage rule (mandatory), Graphify (code graph), Coding agent guide, Common changes, Find the source of truth, Finish locally, Stack and scope, Trace before editing (+1 more)
 
-### Community 97 - "Section.astro"
-Cohesion: 0.15
-Nodes (11): Props, { section }, Props, { section }, Props, { section }, Props, decoration (+3 more)
-
-### Community 98 - "pages/index.astro"
-Cohesion: 0.22
-Nodes (6): curatedStars, Props, { section }, SectionId, loadGitHubData(), sectionComponents
-
-### Community 99 - "projects/index.astro"
-Cohesion: 0.40
-Nodes (4): stars, fetchedOn(), githubStats, projects
-
-### Community 101 - "RecentNotes.astro"
-Cohesion: 0.50
-Nodes (3): notes, Props, { section }
+### Community 97 - "projects/index.astro"
+Cohesion: 0.28
+Nodes (7): stars, fetchedOn(), loadGitHubData(), repoFullName(), resolveStars(), githubStats, projects
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `astro/tsconfigs/strict`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 630 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **37 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 633 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **35 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `scripts` connect `scripts` to `package.json`?**
+- **Why does `initCommandPalette()` connect `initCommandPalette` to `palette.ts`, `theme.ts`?**
   _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `setupSnowyard()` (e.g. with `draw()` and `grab()`) actually correct?**
   _`setupSnowyard()` has 4 INFERRED edges - model-reasoned connections that need verification._
@@ -427,9 +415,9 @@ _Questions this graph is uniquely positioned to answer:_
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `github.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.14761904761904762 - nodes in this community are weakly interconnected._
-- **Should `palette.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.07342995169082125 - nodes in this community are weakly interconnected._
 - **Should `linux.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.12804878048780488 - nodes in this community are weakly interconnected._
 - **Should `shell.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.080338266384778 - nodes in this community are weakly interconnected._
+- **Should `sections.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.11692307692307692 - nodes in this community are weakly interconnected._
