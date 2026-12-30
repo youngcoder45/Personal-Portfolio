@@ -4,10 +4,27 @@ import Section from '../components/Section.astro';
 import Demo from '../components/Demo.astro';
 import RegistryInstall from '../components/RegistryInstall.astro';
 import { installExamples, registry } from '../lib/registry';
+import { identity } from '../lib/profile';
 import data from '../data/components.json';
 
 const site = data.components.filter((c) => c.origin === 'site');
 const external = data.components.filter((c) => c.origin !== 'site');
+const example = registry[0];
+const filters = [
+  { value: 'all', label: 'All', count: registry.length + site.length + external.length },
+  { value: 'installable', label: 'Installable', count: registry.length },
+  { value: 'site', label: 'Site widgets', count: site.length },
+  { value: 'external', label: 'External picks', count: external.length },
+];
+const glyphs: Record<string, string> = {
+  'github-activity': '▦',
+  'badge-wall': '88',
+  'command-palette': '⌘',
+  bookshelf: '▥',
+  'copy-command': '>_',
+  'theme-switcher': '◐',
+  'section-rail': '≡',
+};
 ---
 
 <Layout
@@ -21,163 +38,203 @@ const external = data.components.filter((c) => c.origin !== 'site');
     <span class="cw">components</span>
   </nav>
 
-  <header class="registry-hero">
-    <h1>Component registry</h1>
-    <p>Terminal and retro web components for React and TypeScript. Free under the MIT license.</p>
-    <p><a href="/r/registry.json">@youngcoder45 registry JSON</a></p>
-    <RegistryInstall slug={registry[0].slug} />
+  <header class="win registry-hero">
+    <div class="win-bar">
+      <span class="dot r" aria-hidden="true"></span>
+      <span class="dot a" aria-hidden="true"></span>
+      <span class="dot g" aria-hidden="true"></span>
+      <span class="title">@youngcoder45</span>
+      <span class="meta">MIT</span>
+    </div>
+    <div class="win-body registry-intro">
+      <div>
+        <h1>Component registry</h1>
+        <p>Open-source React and TypeScript components. Install with shadcn and edit the source in your project.</p>
+        <a class="registry-json" href="/r/registry.json">View registry JSON <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="registry-example">
+        <p class="example-label"><span aria-hidden="true">$</span> Install <a href={`/components/${example.slug}/`}>{example.title}</a></p>
+        <RegistryInstall slug={example.slug} />
+      </div>
+    </div>
   </header>
 
   <div class="component-list">
     <fieldset class="filters">
-      <legend>Filter components</legend>
-      {['all', 'installable', 'site', 'external'].map((value) => (
+      <legend class="sr-only">Filter components</legend>
+      {filters.map(({ value, label, count }) => (
         <label class="btn">
           <input class="sr-only" name="component-filter" type="radio" value={value} checked={value === 'all'} />
-          {{ all: 'All', installable: 'Installable', site: 'Site widgets', external: 'External picks' }[value]}
+          {label} <span class="filter-count" aria-hidden="true">{count}</span>
         </label>
       ))}
     </fieldset>
+
     <div data-component-group="installable">
       <Section index="01" title="installable components" path="~/registry/youngcoder45/*">
-        <ul class="comp-grid">
-          {registry.map((component) => (
-            <li>
-              <article class="win comp-card">
-                <div class="win-body" data-copy-group>
-                  <p class="comp-author">{component.category} · v{component.version}</p>
-                  <h2><a href={`/components/${component.slug}/`}>{component.title}</a></h2>
-                  <p class="comp-sum">{component.summary}</p>
-                  <div class="comp-links">
-                    <a class="btn" href={`/components/${component.slug}/`}>view component</a>
-                    <button hidden class="btn" type="button" data-copy={installExamples(component.slug)[0].command}><span data-copy-label>copy install</span></button>
-                    <span class="sr-only" role="status" data-copy-status></span>
-                  </div>
+        <ul class="win comp-grid">
+          {registry.map(({ slug, title, summary }) => (
+            <li class="comp-entry" data-copy-group>
+              <a class="comp-entry-link" href={`/components/${slug}/`}>
+                <span class="comp-glyph" aria-hidden="true">{glyphs[slug] ?? '[]'}</span>
+                <div class="comp-text">
+                  <h3>{title}</h3>
+                  <p>{summary}</p>
                 </div>
-              </article>
+                <span class="comp-arrow" aria-hidden="true">→</span>
+              </a>
+              <button hidden class="btn copy-install" type="button" data-copy={installExamples(slug)[0].command} aria-label={`Copy install command for ${title}`}>
+                <span data-copy-label>copy install</span>
+              </button>
+              <span class="sr-only" role="status" data-copy-status></span>
             </li>
           ))}
         </ul>
       </Section>
     </div>
 
-  <div data-component-group="site">
-  <Section index="02" title="used on this site" path="~/components/site/*">
-    <ul class="comp-grid">
-      {site.map((c) => (
-        <li>
-          <article class="win comp-card">
-            <div class="win-bar">
-              <span class="dot r" aria-hidden="true"></span>
-              <span class="dot a" aria-hidden="true"></span>
-              <span class="dot g" aria-hidden="true"></span>
-              <span class="title">{c.title}</span>
-              <span class="meta">{c.category}</span>
-            </div>
-            <div class="win-body">
-              <p class="comp-sum">{c.summary}</p>
+    <div data-component-group="site">
+      <Section index="02" title="used on this site" path="~/components/site/*">
+        <ul class="win comp-grid">
+          {site.map((c) => (
+            <li class="comp-entry comp-secondary">
+              <div class="comp-text">
+                <h3>{c.title}</h3>
+                <p>{c.summary}</p>
+              </div>
               <div class="comp-links">
                 <Demo {...c} />
-                {c.sourceUrl && (
-                  <a class="btn" href={c.sourceUrl} target="_blank" rel="noopener noreferrer">
-                    source ↗
-                  </a>
-                )}
+                {c.sourceUrl && <a class="btn" href={c.sourceUrl} target="_blank" rel="noopener noreferrer">source ↗</a>}
               </div>
-            </div>
-          </article>
-        </li>
-      ))}
-    </ul>
-  </Section>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </div>
 
-  </div>
-  <div data-component-group="external">
-  <Section index="03" title="from 21st.dev" path="~/components/registry/21st.dev.json">
-    <ul class="comp-grid">
-      {external.map((c) => (
-        <li>
-          <article class="win comp-card">
-            <div class="win-bar">
-              <span class="dot r" aria-hidden="true"></span>
-              <span class="dot a" aria-hidden="true"></span>
-              <span class="dot g" aria-hidden="true"></span>
-              <span class="title">{c.title}</span>
-              <span class="meta">{c.category}</span>
-            </div>
-            <div class="win-body">
-              <p class="comp-sum">{c.summary}</p>
-              {'author' in c && c.author && <p class="comp-author">by {c.author}</p>}
-              <div class="comp-links">
-                <a class="btn" href={c.demoUrl} target="_blank" rel="noopener noreferrer">
-                  preview ↗
-                </a>
-                <a class="btn" href={c.sourceUrl} target="_blank" rel="noopener noreferrer">
-                  source ↗
-                </a>
+    <div data-component-group="external">
+      <Section index="03" title="from 21st.dev" path="~/components/registry/21st.dev.json">
+        <ul class="win comp-grid">
+          {external.map((c) => (
+            <li class="comp-entry comp-secondary">
+              <div class="comp-text">
+                <h3>{c.title}</h3>
+                <p>{c.summary}</p>
+                {'author' in c && c.author && <p class="comp-author">by {c.author}</p>}
               </div>
-            </div>
-          </article>
-        </li>
-      ))}
-    </ul>
-  </Section>
+              <div class="comp-links">
+                <a class="btn" href={c.demoUrl} target="_blank" rel="noopener noreferrer">preview ↗</a>
+                <a class="btn" href={c.sourceUrl} target="_blank" rel="noopener noreferrer">source ↗</a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </div>
   </div>
-  </div>
-  <p>Questions? <a href="mailto:contact@aditya-verma.me">Email me</a> or <a href="https://github.com/youngcoder45/Personal-Portfolio/issues">report an issue on GitHub</a>.</p>
+
+  <p class="registry-contact">Have a component idea or found a bug? <a href={`mailto:${identity.email}`}>Email me</a> or <a href={identity.issues}>open a GitHub issue</a>.</p>
 </Layout>
 
 <style>
-  .registry-hero { margin-bottom: 1.8rem; }
-  .registry-hero h1, .comp-card h2 { margin: 0; }
-  .comp-card h2 { font-size: 1.05rem; }
-  .filters { border: 0; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .35rem; }
-  .filters legend { margin-bottom: .4rem; color: var(--fg-dim); }
-  .filters label { cursor: pointer; }
+  .registry-hero { margin-bottom: 1.5rem; }
+  .registry-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.2rem, 4vw, 3.2rem);
+    padding: clamp(1.1rem, 4vw, 2.7rem);
+    background: radial-gradient(ellipse at left top, color-mix(in srgb, var(--accent) 9%, transparent), transparent 64%);
+  }
+  .registry-intro h1 {
+    margin: 0 0 .55rem;
+    color: var(--fg-strong);
+    font: 800 clamp(2rem, 4.8vw, 3.8rem)/1.05 var(--font-heading);
+    text-wrap: balance;
+  }
+  .registry-intro p { margin: 0 0 .75rem; color: var(--fg-dim); }
+  .registry-json, .example-label { font: .8rem/1.5 var(--font-mono); }
+  .registry-example {
+    min-width: 0;
+    padding: .85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-inset);
+  }
+  .example-label span { color: var(--accent); }
+
+  .filters { border: 0; min-width: 0; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .45rem; }
+  .filters label { cursor: pointer; min-height: 44px; }
   .filters label:has(:checked), .filters label:has(:focus-visible) { border-color: var(--accent); color: var(--accent); }
+  .filters label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .filter-count { color: var(--fg-dim); font: .72rem var(--font-mono); }
+  .component-list :global(.sec) { margin-top: 2rem; }
   .component-list:has([value="installable"]:checked) [data-component-group]:not([data-component-group="installable"]),
   .component-list:has([value="site"]:checked) [data-component-group]:not([data-component-group="site"]),
   .component-list:has([value="external"]:checked) [data-component-group]:not([data-component-group="external"]) { display: none; }
+
   .comp-grid {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
-    gap: 0.9rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--border);
   }
-  .comp-card {
-    height: 100%;
+  .comp-entry {
     display: flex;
     flex-direction: column;
+    align-items: start;
+    min-width: 0;
+    background: var(--bg-2);
   }
-  .comp-card .win-body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    height: 100%;
-  }
-  .comp-sum {
-    margin: 0;
-    font-size: 0.84rem;
-    line-height: 1.55;
+  .comp-entry-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: .75rem;
+    width: 100%;
+    padding: .85rem 1rem .55rem;
     color: var(--fg);
   }
-  .comp-author {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--fg-faint);
+  .comp-entry-link:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--accent) 8%, var(--bg-2));
+    text-decoration: none;
   }
-  .comp-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
+  .comp-entry-link:focus-visible { outline-offset: -3px; }
+  .comp-glyph {
+    display: grid;
+    place-items: center;
+    width: 2.35rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--border-hi);
+    border-radius: var(--radius);
+    background: var(--bg-inset);
+    color: var(--accent);
+    font: 700 .95rem var(--font-mono);
+  }
+  .comp-arrow { color: var(--accent); }
+  .comp-text h3 { margin: 0 0 .25rem; font-size: 1rem; color: var(--fg-strong); }
+  .comp-text p { margin: 0; font-size: .83rem; line-height: 1.45; color: var(--fg-dim); }
+  .comp-text .comp-author { margin-top: .35rem; font-family: var(--font-mono); font-size: .7rem; }
+  .copy-install {
     margin-top: auto;
-    padding-top: 0.35rem;
+    margin-inline-start: 4.1rem;
+    margin-bottom: .6rem;
+    padding: .2rem .6rem;
+    min-height: 32px;
+    font: .72rem var(--font-mono);
+    cursor: pointer;
   }
-  .comp-links .btn {
-    font-size: 0.72rem;
-    padding: 0.25rem 0.55rem;
+  .copy-install[hidden] { display: none; }
+  .comp-secondary { gap: .6rem; padding: .85rem 1rem; }
+  .comp-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: auto; }
+  .comp-links .btn { font-size: .75rem; min-height: 36px; padding: .25rem .6rem; }
+  .registry-contact { margin-top: 1.4rem; color: var(--fg-dim); }
+
+  @media (max-width: 660px) {
+    .registry-intro, .comp-grid { grid-template-columns: minmax(0, 1fr); }
+    .registry-example :global(.install-tabs > label) { padding-inline: .55rem; }
   }
 </style>
