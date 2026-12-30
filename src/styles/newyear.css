@@ -214,6 +214,18 @@
   [data-theme="newyear"] .newyear-hidden-item:nth-child(n + 5) { display: none; }
 }
 
+@media (max-width: 720px), (hover: none) and (pointer: coarse) {
+  [data-theme="newyear"] body { background-attachment: scroll; }
+  [data-theme="newyear"] .topbar::after,
+  [data-theme="newyear"] .newyear-perch::before,
+  [data-theme="newyear"] .newyear-perch::after,
+  [data-theme="newyear"] .hero-title .ac,
+  [data-theme="newyear"] .newyear-hidden-item {
+    animation: none;
+  }
+  [data-theme="newyear"] .newyear-hidden-item { filter: none; }
+}
+
 @media print {
   [data-theme="newyear"] :is(.newyear-banner, .newyear-hidden, .newyear-fireworks) {
     display: none !important;

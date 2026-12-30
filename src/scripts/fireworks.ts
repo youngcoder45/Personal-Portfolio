@@ -11,7 +11,7 @@ type Particle = {
   life: number;
   maxLife: number;
   size: number;
-  color: Color;
+  color: string;
   gravity: number;
   drag: number;
   shimmer: boolean;
@@ -78,6 +78,9 @@ function pick<T>(list: readonly T[]): T {
 
 export function startFireworks(): () => void {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => undefined;
+  const compact = matchMedia('(max-width: 720px), (hover: none) and (pointer: coarse)').matches;
+  const density = compact ? 0.38 : 1;
+  const launchEvent = compact ? 'click' : 'pointerdown';
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d');
   if (!context) return () => undefined;
@@ -102,13 +105,14 @@ export function startFireworks(): () => void {
   function resize() {
     width = window.innerWidth;
     height = window.innerHeight;
-    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    const scale = compact ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.lineCap = 'round';
 
     stars.length = 0;
+    if (compact) return;
     const count = Math.min(90, Math.max(32, Math.round((width * height) / 26000)));
     for (let i = 0; i < count; i++) {
       stars.push({
@@ -134,7 +138,7 @@ export function startFireworks(): () => void {
     drag: number,
     shimmer: boolean,
   ) {
-    if (particles.length >= MAX_PARTICLES) return;
+    if (particles.length >= (compact ? 120 : MAX_PARTICLES)) return;
     particles.push({
       x,
       y,
@@ -145,7 +149,7 @@ export function startFireworks(): () => void {
       life,
       maxLife: life,
       size,
-      color,
+      color: `rgb(${color.join(',')})`,
       gravity,
       drag,
       shimmer,
@@ -153,7 +157,7 @@ export function startFireworks(): () => void {
   }
 
   function launchRocket(targetX?: number, targetY?: number) {
-    if (rockets.length >= 16 || width === 0) return;
+    if (rockets.length >= (compact ? 3 : 16) || width === 0) return;
     const tx = clamp(targetX ?? width * (0.14 + Math.random() * 0.72), 20, Math.max(20, width - 20));
     const ty = clamp(targetY ?? height * (0.14 + Math.random() * 0.34), 70, Math.max(70, height * 0.62));
     const startX = clamp(tx + (Math.random() - 0.5) * width * 0.12, 10, Math.max(10, width - 10));
@@ -175,11 +179,16 @@ export function startFireworks(): () => void {
       color: pick(COLORS),
       style: pick(STYLES),
     });
+    if (frame === 0) {
+      canvas.style.visibility = '';
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
   }
 
   function burst(x: number, y: number, color: Color, style: BurstStyle) {
     if (style === 'heart') {
-      const count = 70;
+      const count = Math.round(70 * density);
       const scale = 7.2 + Math.random() * 1.6;
       for (let i = 0; i < count; i++) {
         const t = (i / count) * Math.PI * 2;
@@ -203,7 +212,7 @@ export function startFireworks(): () => void {
     }
 
     if (style === 'ring') {
-      const count = 68;
+      const count = Math.round(68 * density);
       const speed = 130 + Math.random() * 45;
       for (let i = 0; i < count; i++) {
         const angle = (i / count) * Math.PI * 2;
@@ -225,7 +234,7 @@ export function startFireworks(): () => void {
     }
 
     if (style === 'willow') {
-      const count = 64;
+      const count = Math.round(64 * density);
       const base = 95 + Math.random() * 65;
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
@@ -247,7 +256,7 @@ export function startFireworks(): () => void {
     }
 
     if (style === 'palm') {
-      const count = 42;
+      const count = Math.round(42 * density);
       const base = 105 + Math.random() * 75;
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
@@ -269,7 +278,7 @@ export function startFireworks(): () => void {
     }
 
     if (style === 'chrysanthemum') {
-      const count = 96 + Math.floor(Math.random() * 20);
+      const count = Math.round((96 + Math.floor(Math.random() * 20)) * density);
       const base = 100 + Math.random() * 80;
       const second = pick(COLORS);
       for (let i = 0; i < count; i++) {
@@ -291,7 +300,7 @@ export function startFireworks(): () => void {
       return;
     }
 
-    const count = 78 + Math.floor(Math.random() * 24);
+    const count = Math.round((78 + Math.floor(Math.random() * 24)) * density);
     const base = 105 + Math.random() * 80;
     for (let i = 0; i < count; i++) {
       const angle = (i / count) * Math.PI * 2 + Math.random() * 0.12;
@@ -313,10 +322,13 @@ export function startFireworks(): () => void {
 
   function tick(now: number) {
     if (destroyed) return;
-    frame = requestAnimationFrame(tick);
-    const dt = Math.min(Math.max((now - last) / 1000, 0), 0.05);
+    const delta = now - last;
+    if (delta <= 0 || (compact && delta < 1000 / 30 - 2)) {
+      frame = requestAnimationFrame(tick);
+      return;
+    }
+    const dt = Math.min(delta / 1000, compact ? 0.1 : 0.05);
     last = now;
-    if (dt === 0) return;
 
     ctx.clearRect(0, 0, width, height);
 
@@ -330,13 +342,13 @@ export function startFireworks(): () => void {
     }
 
     elapsed += dt;
-    if (elapsed >= nextLaunch) {
+    if (!compact && elapsed >= nextLaunch) {
       launchRocket();
       if (Math.random() < 0.24) launchRocket();
       nextLaunch = elapsed + 0.55 + Math.random() * 0.85;
     }
 
-    ctx.globalCompositeOperation = 'lighter';
+    if (!compact) ctx.globalCompositeOperation = 'lighter';
 
     for (let i = rockets.length - 1; i >= 0; i--) {
       const rocket = rockets[i]!;
@@ -380,30 +392,43 @@ export function startFireworks(): () => void {
       particle.y += particle.vy * dt;
 
       const alpha = particle.life / particle.maxLife;
+      const radius = particle.size * (0.45 + alpha * 0.65);
+      ctx.fillStyle = particle.color;
+      if (compact) {
+        ctx.globalAlpha = alpha;
+        ctx.fillRect(particle.x - radius, particle.y - radius, radius * 2, radius * 2);
+        continue;
+      }
       const flicker = particle.shimmer
         ? Math.sin(particle.life * 42 + particle.px * 0.7) > 0.25
           ? 1
           : 0.3
         : 1;
-      const radius = particle.size * (0.45 + alpha * 0.65);
-
-      ctx.strokeStyle = rgba(particle.color, alpha * 0.55 * flicker);
+      ctx.globalAlpha = alpha * 0.55 * flicker;
+      ctx.strokeStyle = particle.color;
       ctx.lineWidth = radius * 1.1;
       ctx.beginPath();
       ctx.moveTo(particle.px, particle.py);
       ctx.lineTo(particle.x, particle.y);
       ctx.stroke();
-      ctx.fillStyle = rgba(particle.color, alpha * flicker);
+      ctx.globalAlpha = alpha * flicker;
       ctx.beginPath();
       ctx.arc(particle.x, particle.y, radius, 0, Math.PI * 2);
       ctx.fill();
     }
 
+    ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
+    if (compact && rockets.length === 0 && particles.length === 0) {
+      canvas.style.visibility = 'hidden';
+      frame = 0;
+    } else {
+      frame = requestAnimationFrame(tick);
+    }
   }
 
-  function onPointerDown(event: PointerEvent) {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
+  function onPointerLaunch(event: MouseEvent) {
+    if (event.button !== 0) return;
     const target = event.target;
     if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')) return;
     const x = clamp(event.clientX, 24, Math.max(24, width - 24));
@@ -412,23 +437,25 @@ export function startFireworks(): () => void {
   }
 
   function onLaunchRequest() {
-    for (let i = 0; i < 5; i++) {
-      const x = width * (0.14 + (i / 4) * 0.72) + (Math.random() - 0.5) * 60;
+    const count = compact ? 2 : 5;
+    for (let i = 0; i < count; i++) {
+      const x = width * (0.14 + (i / (count - 1)) * 0.72) + (Math.random() - 0.5) * 60;
       launchRocket(x, height * (0.16 + Math.random() * 0.28));
     }
   }
 
   resize();
   window.addEventListener('resize', resize);
-  window.addEventListener('pointerdown', onPointerDown, { passive: true });
+  window.addEventListener(launchEvent, onPointerLaunch, { passive: true });
   window.addEventListener('aditya:launch-fireworks', onLaunchRequest);
-  frame = requestAnimationFrame(tick);
+  if (compact) launchRocket();
+  else frame = requestAnimationFrame(tick);
 
   return () => {
     destroyed = true;
     cancelAnimationFrame(frame);
     window.removeEventListener('resize', resize);
-    window.removeEventListener('pointerdown', onPointerDown);
+    window.removeEventListener(launchEvent, onPointerLaunch);
     window.removeEventListener('aditya:launch-fireworks', onLaunchRequest);
     canvas.remove();
   };
